@@ -21,7 +21,7 @@ public class CloudinaryController {
 
     private final CloudinaryService cloudinaryService;
 
-    @PostMapping("/upload")
+    @PostMapping("/upload-photo")
     public ResponseEntity<?> uploadPhoto(@RequestParam("file") MultipartFile file) {
 
         try {
@@ -49,7 +49,7 @@ public class CloudinaryController {
         }
     }
 
-    @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/upload-document", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> uploadDocument(@RequestParam("file") MultipartFile file) throws Exception {
         return ResponseEntity.ok(cloudinaryService.uploadDocument(file));
     }

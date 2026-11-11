@@ -1,4 +1,4 @@
-package ph.com.tteh.controller.backend.admin;
+package ph.com.tteh.controller.backend.hris;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

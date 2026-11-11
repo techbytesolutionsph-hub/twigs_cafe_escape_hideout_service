@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import ph.com.tteh.dto.admin.AppUserResponse;
 import ph.com.tteh.dto.hris.ApplicantResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
+import ph.com.tteh.dto.staff.EmployeeResponse;
+import ph.com.tteh.entity.staff.generalinfo.AppEmployeeProfile;
+import ph.com.tteh.enums.hris.ApplicantStatus;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.service.api.front.PortalFrontService;
 import ph.com.tteh.service.util.logging.LoggingService;
@@ -125,6 +128,90 @@ public class PortalViewController {
         model.addAttribute("applicant", applicant);
 
         return "pages/portal/hr-admin/recruitment/candidate/edit/index";
+    }
+
+    @GetMapping(value = "/hr-recruitment/applicant-interview")
+    public String applicantInterviewMainPage(Model model) throws ServiceException {
+        this.setupPage(model, "recruitment", "Applicant Interview",
+                "Manage applicant interviews and track candidate evaluations.");
+
+        DashboardMetricsResponse kpi = portalFrontService.applicantInterviewKPIs();
+        loggingService.info("", this.getClass().getName(), "", "KPI's : " + kpi);
+        model.addAttribute("kpi", kpi);
+
+        List<ApplicantResponse> interviews = portalFrontService.findByAppliedStage(ApplicantStatus.INTERVIEW);
+        loggingService.info("", this.getClass().getName(), "", "interviews : " + interviews);
+        model.addAttribute("interviews", interviews);
+
+        List<ApplicantResponse> candidates = portalFrontService.getAllApplicants();
+        loggingService.info("", this.getClass().getName(), "", "candidates : " + candidates);
+        model.addAttribute("candidates", candidates);
+
+        List<EmployeeResponse> employees = portalFrontService.getEmployees();
+        loggingService.info("", this.getClass().getName(), "", "employees : " + employees);
+        model.addAttribute("employees", employees);
+
+        return "pages/portal/hr-admin/recruitment/interview/index";
+    }
+
+    @GetMapping(value = "/hr-recruitment/applicant-interview/add-schedule-interview")
+    public String addScheduleInterviewPage(Model model) {
+        this.setupPage(model, "recruitment", "Add Interview Schedule",
+                "Schedule interviews with applicants.");
+
+        List<ApplicantResponse> candidates = portalFrontService.getAllAppliedAndScheduledApplicants();
+        model.addAttribute("candidates", candidates);
+
+        List<EmployeeResponse> employees = portalFrontService.getEmployees();
+        model.addAttribute("employees", employees);
+
+        return "pages/portal/hr-admin/recruitment/interview/add/index";
+    }
+
+    @GetMapping(value = "/hr-management/employee-management")
+    public String employeeManagementPage(Model model) {
+        this.setupPage(model, "hris", "Employee Management",
+                "Manage employee records and information.");
+
+        List<EmployeeResponse> employees = portalFrontService.getEmployees();
+        model.addAttribute("employees", employees);
+
+        DashboardMetricsResponse kpi = portalFrontService.employeeRegistryKPIs();
+        model.addAttribute("kpi", kpi);
+
+        return "pages/portal/hr-admin/hr-management/management/index";
+    }
+
+    @GetMapping(value = "/hr-management/employee-management/add-employee")
+    public String addEmployeePage(Model model) {
+        this.setupPage(model, "hris", "Add Employee",
+                "Create a new employee record.");
+
+        return "pages/portal/hr-admin/hr-management/management/add/index";
+    }
+
+    @GetMapping(value = "/hr-management/employee-management/view-employee")
+    public String viewEmployeePage(Model model, @RequestParam("id") String employeeId) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        this.setupPage(model, "hris", "View Employee",
+                "View employee details and review employee information.");
+
+        AppEmployeeProfile employee = portalFrontService.getAppEmployeeProfile(uuid, employeeId);
+        model.addAttribute("employee", employee);
+
+        return "pages/portal/hr-admin/hr-management/management/view/index";
+    }
+
+    @GetMapping(value = "/hr-management/employee-management/edit-employee")
+    public String editEmployeePage(Model model, @RequestParam("id") String employeeId) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        this.setupPage(model, "hris", "Edit Employee",
+                "Update employee records and maintain accurate employee information.");
+
+        AppEmployeeProfile employee = portalFrontService.getAppEmployeeProfile(uuid, employeeId);
+        model.addAttribute("employee", employee);
+
+        return "pages/portal/hr-admin/hr-management/management/edit/index";
     }
     /* HR Management - END */
 

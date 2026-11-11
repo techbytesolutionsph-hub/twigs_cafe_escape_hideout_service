@@ -176,7 +176,7 @@ function initializeDocumentUpload() {
         formData.append('file', file);
 
         try {
-            const response = await fetch('/api/v1/cloudinary/upload', {
+            const response = await fetch('/api/v1/cloudinary/upload-document', {
                 method: 'POST',
                 body: formData
             });

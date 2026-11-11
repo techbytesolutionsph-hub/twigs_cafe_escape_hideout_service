@@ -6,13 +6,21 @@ import ph.com.tteh.dto.admin.AppUserResponse;
 import ph.com.tteh.dto.hris.ApplicantResponse;
 import ph.com.tteh.dto.response.DashboardCardResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
+import ph.com.tteh.dto.staff.EmployeeResponse;
+import ph.com.tteh.entity.staff.generalinfo.AppEmployeeProfile;
+import ph.com.tteh.enums.ScheduleStatus;
 import ph.com.tteh.enums.hris.ApplicantStatus;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.service.api.admin.UserAccountService;
 import ph.com.tteh.service.api.hris.RecruitmentService;
+import ph.com.tteh.service.api.management.EmploymentRegistryService;
+import ph.com.tteh.utils.LocalDateUtils;
 import ph.com.tteh.utils.ObjectUtils;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -21,6 +29,7 @@ public class PortalFrontService {
 
     private final UserAccountService userAccountService;
     private final RecruitmentService recruitmentService;
+    private final EmploymentRegistryService employmentRegistryService;
 
     public List<AppUserResponse> getAllUsers(){
         return userAccountService.getAllUsers();
@@ -36,6 +45,22 @@ public class PortalFrontService {
 
     public ApplicantResponse getApplicant(Long applicantId) throws ServiceException {
         return ObjectUtils.copyAs(recruitmentService.getApplicant(applicantId), ApplicantResponse.class);
+    }
+
+    public List<ApplicantResponse> findByAppliedStage(ApplicantStatus stage) {
+        return recruitmentService.findByAppliedStage(stage);
+    }
+
+    public List<EmployeeResponse> getEmployees() {
+        return employmentRegistryService.getEmployees();
+    }
+
+    public List<ApplicantResponse> getAllAppliedAndScheduledApplicants() {
+        return recruitmentService.getAllAppliedAndScheduledApplicants();
+    }
+
+    public AppEmployeeProfile getAppEmployeeProfile(String uuid, String employeeId) throws ServiceException {
+        return employmentRegistryService.getAppEmployeeProfile(uuid, employeeId);
     }
 
     public DashboardMetricsResponse candidateKPIs() {
@@ -82,6 +107,113 @@ public class PortalFrontService {
                 .totalInInterviews(totalInInterviews)
                 .totalOffered(totalOffered)
                 .totalHiredThisQuarter(totalHired)
+                .build();
+    }
+
+    public DashboardMetricsResponse applicantInterviewKPIs() {
+        LocalDate today = LocalDateUtils.getLocalDateTime().toLocalDate();
+        LocalDate thisWeekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        LocalDate thisWeekEnd = thisWeekStart.plusWeeks(1);
+
+        // Total applicants currently in the interview stage this week
+        long totalInterviewThisWeekCount = recruitmentService.countByInterviewDateGreaterThanEqualAndInterviewDateLessThan(
+                        thisWeekStart,
+                        thisWeekEnd
+                );
+
+        // This week's scheduled interviews
+        long thisWeekCount = recruitmentService.countByInterviewDateGreaterThanEqualAndInterviewDateLessThan(
+                        thisWeekStart,
+                        thisWeekEnd
+                );
+
+        // Last week's scheduled interviews
+        LocalDate lastWeekStart = thisWeekStart.minusWeeks(1);
+
+        long lastWeekCount = recruitmentService.countByInterviewDateGreaterThanEqualAndInterviewDateLessThan(
+                        lastWeekStart,
+                        thisWeekStart
+                );
+
+        long difference = thisWeekCount - lastWeekCount;
+
+        DashboardCardResponse totalInterviewThisWeek = DashboardCardResponse.builder()
+                .value(String.valueOf(totalInterviewThisWeekCount))
+                .message((difference > 0 ? "+" : "") + difference + " vs last week")
+                .build();
+
+        // Today's scheduled interviews
+        long totalInInterviewTodayCount = recruitmentService.countByInterviewDateGreaterThanEqualAndInterviewDateLessThan(
+                        today,
+                        today.plusDays(1)
+                );
+
+        // Today's interviews without results
+        long totalInterviewRemainingCount = recruitmentService.totalInterviewsRemainingCount(today);
+        DashboardCardResponse totalInInterviewToday = DashboardCardResponse.builder()
+                .value(String.valueOf(totalInInterviewTodayCount))
+                .message(totalInterviewRemainingCount + " interview"
+                        + (totalInterviewRemainingCount == 1 ? "" : "s")
+                        + " remaining")
+                .build();
+
+        // Total applicants offered
+        long totalPassedApplicants =
+                recruitmentService.countByAppliedStage(ApplicantStatus.OFFERED);
+
+        DashboardCardResponse totalPassedInterviews = DashboardCardResponse.builder()
+                .value(String.valueOf(totalPassedApplicants))
+                .message("Across all candidates")
+                .build();
+
+        // Rescheduled interviews without results
+        long totalInterviewRescheduledCount =
+                recruitmentService.totalApplicantForReschedule(ScheduleStatus.RESCHEDULED);
+
+        DashboardCardResponse totalInterviewRescheduled = DashboardCardResponse.builder()
+                .value(String.valueOf(totalInterviewRescheduledCount))
+                .message("Need new time slot")
+                .build();
+
+        return DashboardMetricsResponse.builder()
+                .totalInterviewThisWeek(totalInterviewThisWeek)
+                .totalInInterviewToday(totalInInterviewToday)
+                .totalPassedInterviews(totalPassedInterviews)
+                .totalInterviewRescheduled(totalInterviewRescheduled)
+                .build();
+    }
+
+    public DashboardMetricsResponse employeeRegistryKPIs(){
+
+        long employees = employmentRegistryService.getEmployeesCount();
+        DashboardCardResponse totalEmployees = DashboardCardResponse.builder()
+                .value(String.valueOf(employees))
+                .message("All Employees")
+                .build();
+
+        long activeEmployees = employmentRegistryService.getActiveEmployeeCount();
+        DashboardCardResponse totalActiveEmployees = DashboardCardResponse.builder()
+                .value(String.valueOf(activeEmployees))
+                .message("Currently Active")
+                .build();
+
+        long onLeaveEmployees = employmentRegistryService.getOnLeaveEmployeeCount();
+        DashboardCardResponse totalOnLeaveEmployees = DashboardCardResponse.builder()
+                .value(String.valueOf(onLeaveEmployees))
+                .message("On Leave")
+                .build();
+
+        long resignedEmployees = employmentRegistryService.getResignedEmployeeCount();
+        DashboardCardResponse totalResignedEmployees = DashboardCardResponse.builder()
+                .value(String.valueOf(resignedEmployees))
+                .message("Resigned Employees")
+                .build();
+
+        return DashboardMetricsResponse.builder()
+                .totalEmployees(totalEmployees)
+                .totalActiveEmployees(totalActiveEmployees)
+                .totalOnLeaveEmployees(totalOnLeaveEmployees)
+                .totalResignedEmployees(totalResignedEmployees)
                 .build();
     }
 }

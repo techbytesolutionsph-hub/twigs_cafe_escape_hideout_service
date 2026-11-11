@@ -8,7 +8,7 @@ import lombok.Getter;
 public enum EmployeePosition {
     SUPER_ADMIN("Super Admin"),
     IT_ADMINISTRATOR("IT Administrator"),
-    PARTNER("Partner"),
+    PARTNER("Business Partner"),
     OPERATIONS_MANAGER("Operations Manager"),
     HEAD_COOK("Head Cook"),
     KITCHEN_STAFF("Kitchen Staff"),

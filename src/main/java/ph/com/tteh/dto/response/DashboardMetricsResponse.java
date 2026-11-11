@@ -23,4 +23,9 @@ public class DashboardMetricsResponse {
     private DashboardCardResponse totalInInterviews;
     private DashboardCardResponse totalOffered;
     private DashboardCardResponse totalHiredThisQuarter;
+
+    private DashboardCardResponse totalInterviewThisWeek;
+    private DashboardCardResponse totalInInterviewToday;
+    private DashboardCardResponse totalPassedInterviews;
+    private DashboardCardResponse totalInterviewRescheduled;
 }

@@ -1,0 +1,281 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="hr-management-main(kpi, employees)">
+        <!-- HR Management - START -->
+        <div class="row kpi-cards">
+            <!-- Total Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/total-employees-icon.svg" width="45" height="45" alt="Total Employees">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder  mb-2">
+                                    Total Employees
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalEmployees.value}">
+                                    24
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge" th:text="${kpi.totalEmployees.message}">
+                                                All Employees
+                                            </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Currently Active Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/employed-icon.svg" width="45" height="45" alt="Total Employees">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Active
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalActiveEmployees.value}">
+                                    20
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge" th:text="${kpi.totalActiveEmployees.message}">
+                                                Currently Active
+                                            </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total On Leave Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/on-leave-icon.svg" width="45" height="45" alt="On Leave">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    On Leave
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalOnLeaveEmployees.value}">
+                                    2
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge" th:text="${kpi.totalOnLeaveEmployees.message}">
+                                                On Leave
+                                            </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Resigned Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/resigned-employee-icon.svg" width="45" height="45" alt="Total Employees">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Resigned
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalResignedEmployees.value}">
+                                    2
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge" th:text="${kpi.totalResignedEmployees.message}">
+                                                Resigned Employees
+                                            </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="default-card css-default-card">
+            <div class="css-default-card-header mb-2">
+                <div class="section-title">
+                    <div class="section-title-icon">
+                        <i class="fa-solid fa-id-card mr-2"></i>
+                    </div>
+                    <div>
+                        <h2>Employee Records</h2>
+                        <p>View, manage, and review employee records.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center ml-md-auto">
+                    <a th:href="@{/app/portal/employee-management/export}"
+                       class="btn-glossy-teal mr-2 mb-2 mb-md-0"
+                       id="export-btn"
+                       style="text-decoration: none">
+                        <i class="fa-solid fa-file-export mr-2"></i> Export
+                    </a>
+
+                    <a th:href="@{/app/portal/employee-management/filter}"
+                       class="btn-glossy-teal mr-2 mb-2 mb-md-0"
+                       id="filter-btn"
+                       style="text-decoration: none">
+                        <i class="fa-solid fa-filter mr-2"></i> Filter
+                    </a>
+
+                    <a th:href="@{/app/portal/hr-management/employee-management/add-employee}"
+                       class="btn-glossy-teal mb-2 mb-md-0"
+                       id="add-employee-btn"
+                       style="text-decoration: none">
+                        <i class="fa-solid fa-user-plus mr-2"></i> Add Employee
+                    </a>
+                </div>
+            </div>
+            <div class="reports-table-wrapper">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="employeesTable">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Employee Info</th>
+                            <th>Position</th>
+                            <th>Date Hired</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="employee : ${employees}">
+                            <td data-label="ID" th:text="${employee.employeeId}">1</td>
+                            <td data-label="Employee Info">
+                                <div class="d-flex align-items-center">
+                                    <!-- Profile Image -->
+                                    <img th:src="${employee.profileImageUrl != null ? employee.profileImageUrl : '/images/default-profile.png'}"
+                                         class="rounded-circle me-2"
+                                         style="width:45px;height:45px;object-fit:cover;"
+                                         alt="Profile">
+
+                                    <!-- Employee Details -->
+                                    <div>
+                                        <div class="fw-bold text-dark"
+                                             th:text="${employee.firstName + ' ' + employee.lastName}">
+                                            Maria Santos
+                                        </div>
+
+                                        <div class="text-muted small"
+                                             th:text="${employee.email}">
+                                            maria.santos@littleleaps.com
+                                        </div>
+
+                                        <div class="text-muted small"
+                                             th:text="${employee.phoneNumber}">
+                                            0917-123-4567
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Position" th:text="${employee.employmentInformation.position.displayPosition}">1</td>
+                            <td data-label="Date Hired" th:text="${employee.employmentInformation.dateHired}">1</td>
+                            <td data-label="Employment Status">
+                                <!-- Active -->
+                                <span class="status-badge badge-active"
+                                      th:if="${employee.employmentInformation.employmentStatus.name() == 'ACTIVE'}">
+                                        <i class="bi bi-check-circle-fill mr-1"></i> Active
+                                    </span>
+
+                                <!-- On Leave -->
+                                <span class="status-badge badge-warning"
+                                      th:if="${employee.employmentInformation.employmentStatus.name() == 'ON_LEAVE'}">
+                                        <i class="bi bi-calendar-x-fill mr-1"></i> On Leave
+                                    </span>
+
+                                <!-- Suspended -->
+                                <span class="status-badge badge-danger"
+                                      th:if="${employee.employmentInformation.employmentStatus.name() == 'SUSPENDED'}">
+                                        <i class="bi bi-pause-circle-fill mr-1"></i> Suspended
+                                    </span>
+
+                                <!-- Resigned -->
+                                <span class="status-badge badge-secondary"
+                                      th:if="${employee.employmentInformation.employmentStatus.name() == 'RESIGNED'}">
+                                        <i class="bi bi-box-arrow-right mr-1"></i> Resigned
+                                    </span>
+
+                                <!-- Terminated -->
+                                <span class="status-badge badge-dark"
+                                      th:if="${employee.employmentInformation.employmentStatus.name() == 'TERMINATED'}">
+                                        <i class="bi bi-x-circle-fill mr-1"></i> Terminated
+                                    </span>
+
+                                <!-- Retired -->
+                                <span class="status-badge badge-purple"
+                                      th:if="${employee.employmentInformation.employmentStatus.name() == 'RETIRED'}">
+                                        <i class="bi bi-award-fill mr-1"></i> Retired
+                                    </span>
+
+                                <!-- Deceased -->
+                                <span class="status-badge badge-black"
+                                      th:if="${employee.employmentInformation.employmentStatus.name() == 'DECEASED'}">
+                                        <i class="bi bi-heartbreak-fill mr-1"></i> Deceased
+                                    </span>
+
+                            </td>
+                            <td data-label="Actions" >
+                                <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
+                                    <a th:href="@{|/app/portal/hr-management/employee-management/view-employee?id=${employee.employeeId}|}"
+                                       class="btn-glossy-teal action-btn d-flex align-items-center">
+                                        <i class="bi bi-eye mr-1"></i> View
+                                    </a>
+                                    <a th:href="@{|/app/portal/hr-management/employee-management/edit-employee?id=${employee.employeeId}|}"
+                                       class="btn-glossy-teal action-btn d-flex align-items-center">
+                                        <i class="bi bi-pen mr-1"></i> Edit
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- HR Management - END -->
+    </div>
+</html>

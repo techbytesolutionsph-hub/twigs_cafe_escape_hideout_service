@@ -126,7 +126,7 @@ function initializeClientPhotoUpload() {
         formData.append('file', file);
 
         try {
-            const response = await fetch('/api/v1/cloudinary/upload', {
+            const response = await fetch('/api/v1/cloudinary/upload-photo', {
                 method: 'POST',
                 body: formData
             });

@@ -118,6 +118,24 @@ $(document).ready(function() {
         `
     }
   });
+
+
+  $('#employeesTable').DataTable({
+    pageLength: 5,
+    lengthMenu: [
+      [5, 10, 25, 50, 100],
+      [5, 10, 25, 50, 100]
+    ],
+    order: [[0, 'desc']],
+    language: {
+      emptyTable: `
+            <div class="icon-empty-state">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                <div>No employee records found</div>
+            </div>
+        `
+    }
+  });
   //
   //
   // $('#pendingInterviewTable').DataTable({
@@ -137,22 +155,22 @@ $(document).ready(function() {
   //   }
   // });
   //
-  // $('#scheduledInterviewTable').DataTable({
-  //   pageLength: 5,
-  //   lengthMenu: [
-  //     [5, 10, 25, 50, 100],
-  //     [5, 10, 25, 50, 100]
-  //   ],
-  //   order: [[0, 'desc']],
-  //   language: {
-  //     emptyTable: `
-  //           <div class="icon-empty-state">
-  //               <i class="fa-solid fa-file-circle-exclamation"></i>
-  //               <div>No scheduled interview records found</div>
-  //           </div>
-  //       `
-  //   }
-  // });
+  $('#scheduledInterviewTable').DataTable({
+    pageLength: 5,
+    lengthMenu: [
+      [5, 10, 25, 50, 100],
+      [5, 10, 25, 50, 100]
+    ],
+    order: [[0, 'desc']],
+    language: {
+      emptyTable: `
+            <div class="icon-empty-state">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                <div>No scheduled interview records found</div>
+            </div>
+        `
+    }
+  });
   //
   // $('#interviewRecordsTable').DataTable({
   //   pageLength: 5,

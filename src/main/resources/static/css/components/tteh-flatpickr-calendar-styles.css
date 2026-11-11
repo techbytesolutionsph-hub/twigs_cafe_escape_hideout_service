@@ -10211,7 +10211,7 @@ body.sidebar-toggled footer.sticky-footer{
     bottom: calc(100% + 9px);
     left: 50%;
     transform: translateX(-50%) translateY(4px);
-    background: #00979D;
+    background: var(--green-800) !important;
     color: #fff;
     padding: 7px 10px;
     border-radius: 7px;
@@ -10240,7 +10240,7 @@ body.sidebar-toggled footer.sticky-footer{
     left: 50%;
     width: 8px;
     height: 8px;
-    background: #00979D;
+    background: var(--green-800) !important;
     transform: translateX(-50%) rotate(45deg);
     opacity: 0;
     visibility: hidden;

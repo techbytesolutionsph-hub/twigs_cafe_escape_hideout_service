@@ -83,7 +83,7 @@
 
 .client-form-layout-full {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 35px;
     gap: 22px;
     align-items: start;
     width: 100%;
@@ -843,9 +843,9 @@
     position: relative;
 }
 
-#employee-id-number {
-    padding-right: 50px;
-}
+/*#employee-id-number {*/
+/*    padding-right: 50px;*/
+/*}*/
 
 /* Buttons */
 #search-credentials-btn,
@@ -862,6 +862,8 @@
     border-radius: 0 8px 8px 0;
 }
 
-#user-password {
+#user-password,
+#employee-id-number,
+#employee-cred-username{
     margin-right: 40px !important;
 }

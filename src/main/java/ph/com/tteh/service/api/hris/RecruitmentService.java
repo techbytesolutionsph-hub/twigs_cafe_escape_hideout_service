@@ -12,6 +12,7 @@ import ph.com.tteh.dto.hris.ApplicantResponse;
 import ph.com.tteh.dto.response.CommonResponse;
 import ph.com.tteh.entity.hris.management.AppApplicant;
 import ph.com.tteh.entity.hris.management.AppApplicantInterview;
+import ph.com.tteh.enums.ScheduleStatus;
 import ph.com.tteh.enums.hris.ApplicantStatus;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.repository.hris.AppApplicantRepository;
@@ -20,6 +21,7 @@ import ph.com.tteh.utils.LocalDateUtils;
 import ph.com.tteh.utils.ObjectUtils;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -230,5 +232,25 @@ public class RecruitmentService {
                 startDate,
                 endDate
         );
+    }
+
+    public long countByInterviewDateGreaterThanEqualAndInterviewDateLessThan(LocalDate startDate, LocalDate endDate){
+        return appApplicantRepository.countByInterviews_InterviewDateGreaterThanEqualAndInterviews_InterviewDateLessThan(
+                startDate,
+                endDate
+        );
+    }
+
+    public long totalInterviewsRemainingCount(LocalDate today){
+        return appApplicantRepository
+                .countByInterviews_InterviewDateAndInterviews_InterviewResultIsNull(today);
+    }
+
+    public long countByAppliedStage(ApplicantStatus status){
+        return appApplicantRepository.countByAppliedStage(status);
+    }
+
+    public long totalApplicantForReschedule(ScheduleStatus scheduleStatus){
+        return appApplicantRepository.countByInterviews_ScheduleStatusAndInterviews_InterviewResultIsNull(scheduleStatus);
     }
 }
