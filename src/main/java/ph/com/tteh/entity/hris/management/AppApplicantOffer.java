@@ -16,6 +16,7 @@ import ph.com.tteh.utils.LocalDateUtils;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
@@ -63,7 +64,7 @@ public class AppApplicantOffer extends BaseEntity {
     @Column(name = "proposed_start_date", nullable = false)
     private LocalDate proposedStartDate;
 
-    @Column(name = "offer_date", nullable = false)
+    @Column(name = "offer_date")
     private LocalDate offerDate; //Effective date
 
     @Column(name = "expiration_date")
@@ -114,7 +115,12 @@ public class AppApplicantOffer extends BaseEntity {
 
     @JsonManagedReference
     @OneToMany(mappedBy = "applicantOffer", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<AppApplicantOfferCall> offerCalls;
+    private List<AppApplicantOfferCall> offerCalls = new ArrayList<>();
+
+    public void addOfferCall(AppApplicantOfferCall offerCall) {
+        offerCalls.add(offerCall);
+        offerCall.setApplicantOffer(this);
+    }
 
     @PrePersist
     private void prePersist() {

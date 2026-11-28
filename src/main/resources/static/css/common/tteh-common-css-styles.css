@@ -2312,6 +2312,110 @@ td {
     border-color: #ff7a00 !important;
 }
 
+/* DRAFT - Neutral Gray */
+.badge-draft {
+    background: linear-gradient(to bottom, #e5e7eb, #d1d5db);
+    color: #374151;
+}
+
+/* PENDING_APPROVAL - Soft Purple */
+.badge-pending-approval {
+    background: linear-gradient(to bottom, #e9d5ff, #d8b4fe);
+    color: #6b21a8;
+}
+
+/* PENDING - Soft Yellow */
+.badge-pending {
+    background: linear-gradient(to bottom, #fef3c7, #fde68a);
+    color: #92400e;
+}
+
+/* SENT - Baby Blue */
+.badge-sent {
+    background: linear-gradient(to bottom, #bfdbfe, #93c5fd);
+    color: #1e40af;
+}
+
+/* ACCEPTED - Baby Teal */
+.badge-accepted {
+    background: linear-gradient(to bottom, #b2f0ed, #8adbd7);
+    color: #155e59;
+}
+
+/* DECLINED - Soft Red */
+.badge-declined {
+    background: linear-gradient(to bottom, #fecaca, #fca5a5);
+    color: #991b1b;
+}
+
+/* EXPIRED - Soft Orange */
+.badge-expired {
+    background: linear-gradient(to bottom, #fed7aa, #fdba74);
+    color: #9a3412;
+}
+
+/* WITHDRAWN - Muted Gray */
+.badge-withdrawn {
+    background: linear-gradient(to bottom, #e2e8f0, #cbd5e1);
+    color: #475569;
+}
+
+/* Regular */
+.badge-regular {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+/* Probationary */
+.badge-probationary {
+    background: #fff4e5;
+    color: #b45309;
+    border-color: #fed7aa;
+}
+
+/* Contractual */
+.badge-contractual {
+    background: #e0f2fe;
+    color: #0369a1;
+    border-color: #bae6fd;
+}
+
+/* Casual */
+.badge-casual {
+    background: #f1f5f9;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+/* Part-time */
+.badge-part-time {
+    background: #f3e8ff;
+    color: #7e22ce;
+    border-color: #e9d5ff;
+}
+
+/* Project-based */
+.badge-project-based {
+    background: #fce7f3;
+    color: #be185d;
+    border-color: #fbcfe8;
+}
+
+/* Apprentice */
+.badge-apprentice {
+    background: #ecfccb;
+    color: #4d7c0f;
+    border-color: #d9f99d;
+}
+
+/* Intern */
+.badge-intern {
+    background: #ccfbf1;
+    color: #0f766e;
+    border-color: #99f6e4;
+}
+
 /* Recruitment Dashboard KPI Cards */
 .row.kpi-cards {
     margin-top: -1rem !important;

@@ -6,4 +6,6 @@ import ph.com.tteh.entity.hris.management.AppApplicantOffer;
 
 @Repository
 public interface AppApplicantOfferRepository extends JpaRepository<AppApplicantOffer, Long> {
+
+    AppApplicantOffer findByJobOrderNo(String jobOrderNo);
 }

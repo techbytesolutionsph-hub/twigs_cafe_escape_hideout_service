@@ -4,6 +4,9 @@ CREATE SEQUENCE IF NOT EXISTS the_twigs_escape_hideout_db.app_user_id_seq
     START WITH 1
     INCREMENT BY 1;
 
+CREATE SEQUENCE IF NOT EXISTS the_twigs_escape_hideout_db.job_order_id_seq
+    START WITH 1
+    INCREMENT BY 1;
 
 -- =====================================================
 -- THE TWIGS ROLE-PERMISSION MAPPING

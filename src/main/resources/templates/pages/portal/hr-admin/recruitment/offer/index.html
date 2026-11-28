@@ -11,6 +11,8 @@
         <title th:text="${title}">Sample Page | The Twigs</title>
         <th:block th:insert="~{fragments/common/html-fragment-common-css-links :: commoncss}"></th:block>
         <link rel="stylesheet" th:href="@{/css/common/tteh-common-css-styles.css}"/>
+        <link th:href="@{/css/pages/portal/hr-admin/recruitment/interview/tteh-base-modal-styles.css}" rel="stylesheet" type="text/css">
+        <link th:href="@{/css/components/tteh-default-add-view-edit-module.css}" rel="stylesheet" type="text/css">
     </head>
     <body>
         <div class="app">
@@ -30,6 +32,1014 @@
                 <!-- Page Heading and Breadcrumbs - End -->
 
                 <!-- Main Content - START -->
+                <div class="row kpi-cards">
+                    <!-- Total Employees count -->
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card shadow h-100 py-1">
+                            <div class="card-body-white" style="background-color: white !important;">
+                                <div class="row no-gutters align-items-center">
+                                    <!-- Icon -->
+                                    <div class="col-auto mr-3">
+                                        <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                            <img class="lordicon-bounce" src="/img/lordicon/offer-icon.svg" width="45" height="45" alt="Total Employees">
+                                        </div>
+                                    </div>
+
+                                    <!-- Text -->
+                                    <div class="col">
+                                        <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                            Total Offers
+                                        </div>
+                                        <div class="kpi-count h5 mb-0 text-gray-700">
+                                            0
+                                        </div>
+                                        <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge">
+                                                All candidate offers
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Currently Active Employees count -->
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card shadow h-100 py-1">
+                            <div class="card-body-white" style="background-color: white !important;">
+                                <div class="row no-gutters align-items-center">
+                                    <!-- Icon -->
+                                    <div class="col-auto mr-3">
+                                        <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                            <img class="lordicon-bounce" src="/img/lordicon/pending-response-icon.svg" width="45" height="45" alt="Total Employees">
+                                        </div>
+                                    </div>
+
+                                    <!-- Text -->
+                                    <div class="col">
+                                        <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                            Pending Response
+                                        </div>
+                                        <div class="kpi-count h5 mb-0 text-gray-700">
+                                            0
+                                        </div>
+                                        <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge">
+                                                Awaiting candidates
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total On Leave Employees count -->
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card shadow h-100 py-1">
+                            <div class="card-body-white" style="background-color: white !important;">
+                                <div class="row no-gutters align-items-center">
+                                    <!-- Icon -->
+                                    <div class="col-auto mr-3">
+                                        <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                            <img class="lordicon-bounce" src="/img/lordicon/accept-offer-icon.svg" width="45" height="45" alt="On Leave">
+                                        </div>
+                                    </div>
+
+                                    <!-- Text -->
+                                    <div class="col">
+                                        <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                            Accepted
+                                        </div>
+                                        <div class="kpi-count h5 mb-0 text-gray-700">
+                                            0
+                                        </div>
+                                        <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge">
+                                                Ready for onboarding
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Resigned Employees count -->
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card shadow h-100 py-1">
+                            <div class="card-body-white" style="background-color: white !important;">
+                                <div class="row no-gutters align-items-center">
+                                    <!-- Icon -->
+                                    <div class="col-auto mr-3">
+                                        <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                            <img class="lordicon-bounce" src="/img/lordicon/offer-call-icon.svg" width="45" height="45" alt="Total Employees">
+                                        </div>
+                                    </div>
+
+                                    <!-- Text -->
+                                    <div class="col">
+                                        <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                            Offer Calls
+                                        </div>
+                                        <div class="kpi-count h5 mb-0 text-gray-700">
+                                            0
+                                        </div>
+                                        <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge">
+                                                Scheduled discussion
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="default-card css-default-card">
+                    <div class="css-default-card-header mb-2">
+                        <div class="section-title">
+                            <div class="section-title-icon">
+                                <i class="fa-solid fa-file-signature mr-2"></i>
+                            </div>
+                            <div>
+                                <h2>Job Offer Records</h2>
+                                <p>View and manage all job offers.</p>
+                            </div>
+                        </div>
+
+                        <a th:href="@{/app/portal/hr-recruitment/offer-management/add-job-offer}"
+                           class="btn-glossy-teal mb-2 mb-md-0"
+                           id="add-employee-btn"
+                           style="text-decoration: none">
+                            <i class="fa-solid fa-file-circle-plus mr-2"></i> Add Job Offer
+                        </a>
+                    </div>
+                    <div class="reports-table-wrapper">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="jobOfferTable">
+                                <thead>
+                                    <tr>
+                                        <th>JO No.</th>
+                                        <th>Candidate</th>
+                                        <th>Proposed Salary</th>
+                                        <th>Employment Type</th>
+                                        <th>Offer Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="offer : ${offers}">
+                                        <td data-label="JO No." style="font-weight: 700"
+                                            th:text="${offer.jobOrderNo}">
+                                            JO-2026-0001
+                                        </td>
+                                        <td data-label="Candidate">
+                                            <div class="d-flex flex-column">
+                                                <span style="font-weight: 700;"
+                                                      th:text="${offer.applicantFullName}">
+                                                    Caspy A. Anduiza
+                                                </span>
+                                                <small class="text-muted"
+                                                       th:text="${offer.positionTitle.getDisplayPosition()}">
+                                                    Barista
+                                                </small>
+                                            </div>
+                                        </td>
+                                        <td data-label="Proposed Salary" style="font-weight: 700;"
+                                            th:text="${'₱' + #numbers.formatDecimal(offer.proposedSalary, 1, 'COMMA', 2, 'POINT')}">
+                                            ₱18,000.00
+                                        </td>
+                                        <td data-label="Employment Type">
+                                            <span class="status-badge badge"
+                                                  th:if="${offer.employmentType != null}"
+                                                  th:classappend="${' badge-' + #strings.toLowerCase(#strings.replace(offer.employmentType.name(), '_', '-'))}"
+                                                  th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(offer.employmentType.name(), '_', ' ')))}">
+                                                Probationary
+                                            </span>
+                                        </td>
+                                        <td data-label="Offer Status">
+                                            <span class="status-badge badge"
+                                                  th:if="${offer.offerStatus != null}"
+                                                  th:classappend="${' badge-' + #strings.toLowerCase(#strings.replace(offer.offerStatus.name(), '_', '-'))}"
+                                                  th:text="${#strings.capitalize(#strings.toLowerCase(offer.offerStatus.name()))}">
+                                            </span>
+                                            <span th:unless="${offer.offerStatus != null}">
+                                                Not scheduled
+                                            </span>
+                                        </td>
+                                        <td data-label="Actions">
+                                            <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
+                                                <a class="btn-glossy-teal action-btn d-flex align-items-center"
+                                                   data-tooltip="View Job Offer"
+                                                   data-bs-toggle="modal"
+                                                   th:attr="data-bs-target='#viewJobOfferModal-' + ${offer.jobOrderNo}">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+
+                                                <!-- Display when offerCalls is empty -->
+                                                <a th:if="${#lists.isEmpty(offer.offerCalls)}"
+                                                   class="btn-glossy-teal action-btn d-flex align-items-center"
+                                                   data-tooltip="Schedule Job Offer"
+                                                   data-bs-toggle="modal"
+                                                   th:attr="data-bs-target='#scheduleJobOfferModal-' + ${offer.jobOrderNo}">
+                                                    <i class="bi bi-calendar-check"></i>
+                                                </a>
+
+                                                <!-- Display when offerCalls is not empty -->
+                                                <a th:unless="${#lists.isEmpty(offer.offerCalls)}"
+                                                   class="btn-glossy-teal action-btn d-flex align-items-center"
+                                                   data-tooltip="Edit Job Offer"
+                                                   data-bs-toggle="modal"
+                                                   th:attr="data-bs-target='#editScheduleJobOfferModal-' + ${offer.jobOrderNo}">
+                                                    <i class="bi bi-pen"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <th:block th:each="offer : ${offers}">
+                    <div class="modal fade view-job-offer-modal"
+                         th:id="'viewJobOfferModal-' + ${offer.jobOrderNo}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 rounded-4 shadow">
+                                <!-- Modal Header -->
+                                <div class="modal-header border-0 px-4 pt-4 pb-2">
+                                    <div class="d-flex align-items-start gap-3">
+                                        <div class="section-title-icon flex-shrink-0">
+                                            <i class="bi bi-calendar2-week"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="modal-title fw-bold text-teal">
+                                                View Job Offer
+                                            </h5>
+                                            <p class="text-muted text-xxsmall mb-0 mt-1">
+                                                Schedule an offer discussion with the applicant and provide the necessary meeting details.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+
+                                <!-- Modal Body -->
+                                <div class="modal-body px-4 pt-3 pb-4">
+                                    <!-- Applicant Information -->
+                                    <div class="interview-detail-card mb-2">
+                                        <div class="interview-card-header">
+                                            <div class="section-title-icon">
+                                                <i class="bi bi-person-vcard"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="modal-title fw-bold text-teal mb-1">Applicant Information</h6>
+                                                <p class="text-muted text-xxsmall mb-0">
+                                                    Personal and application details
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="applicant-profile d-flex align-items-center gap-2 p-3 rounded-3 mb-1">
+                                            <div class="applicant-avatar">
+                                                <i class="bi bi-person-fill"></i>
+                                            </div>
+
+                                            <div class="flex-grow-1 min-width-0">
+                                                <h5 class="fw-bold text-dark mb-1"
+                                                    th:text="${offer.applicantFullName}">
+                                                    Applicant Name
+                                                </h5>
+
+                                                <div class="text-muted text-xxsmall">
+                                                    <i class="bi bi-briefcase me-1"></i>
+                                                    <span th:text="${#strings.capitalize(#strings.toLowerCase(offer.positionTitle.getDisplayPosition()))}">
+                                                    Applied Job
+                                                </span>
+                                                </div>
+                                            </div>
+
+                                            <span class="application-stage-badge"
+                                                  th:text="${#strings.toUpperCase(#strings.replace(offer.offerStatus.name(), '_', ' '))}">
+                                                INTERVIEW STAGE
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Job Offer Details -->
+                                    <div class="interview-detail-card mb-2">
+                                        <div class="interview-card-header">
+                                            <div class="section-title-icon">
+                                                <i class="bi bi-calendar-event"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="modal-title fw-bold text-teal mb-1">Job Offer Details</h6>
+                                                <p class="text-muted text-xxsmall mb-0">
+                                                    View the proposed start and expiration dates
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <!-- Employment Type -->
+                                            <div class="col-md-6">
+                                                <div class="interview-info-tile">
+                                                    <div class="interview-info-icon">
+                                                        <i class="bi bi-briefcase"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="detail-label">Employment Type</div>
+                                                        <div class="detail-value" th:text="${#strings.capitalize(#strings.toLowerCase(offer.employmentType.name()))}">
+                                                            Contractual
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Proposed Monthly Salary -->
+                                            <div class="col-md-6">
+                                                <div class="interview-info-tile">
+                                                    <div class="interview-info-icon">
+                                                        <i class="bi bi-cash-stack"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="detail-label">Proposed Monthly Salary</div>
+                                                        <div class="detail-value"
+                                                             th:text="'₱' + ${#numbers.formatDecimal(offer.proposedSalary, 1, 'COMMA', 2, 'POINT')}">
+                                                            ₱14,000.00
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Hiring Manager -->
+                                            <div class="col-md-6">
+                                                <div class="interview-info-tile">
+                                                    <div class="interview-info-icon">
+                                                        <i class="bi bi-person-badge"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="detail-label">Hiring Manager</div>
+                                                        <div class="detail-value" th:text="${offer.hiringManagerFullName}">
+                                                            John Doe
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Salary Period -->
+                                            <div class="col-md-6">
+                                                <div class="interview-info-tile">
+                                                    <div class="interview-info-icon">
+                                                        <i class="bi bi-calendar-range"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="detail-label">Salary Period</div>
+                                                        <div class="detail-value" th:text="${#strings.capitalize(#strings.toLowerCase(offer.salaryPeriod.name()))}">
+                                                            Monthly
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Proposed Start Date -->
+                                            <div class="col-md-6">
+                                                <div class="interview-info-tile">
+                                                    <div class="interview-info-icon">
+                                                        <i class="bi bi-calendar3"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="detail-label">Proposed Start Date</div>
+                                                        <div class="detail-value" th:text="${#temporals.format(offer.proposedStartDate, 'MMMM d, yyyy')}">
+                                                            October 12, 2026
+                                                        </div>
+                                                        <small class="text-muted" th:text="${#temporals.format(offer.proposedStartDate, 'EEEE')}">
+                                                            Monday
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Offer Expiration Date -->
+                                            <div class="col-md-6">
+                                                <div class="interview-info-tile">
+                                                    <div class="interview-info-icon">
+                                                        <i class="bi bi-calendar3"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="detail-label">Offer Expiration Date</div>
+                                                        <div class="detail-value" th:text="${#temporals.format(offer.expirationDate, 'MMMM d, yyyy')}">
+                                                            October 12, 2026
+                                                        </div>
+                                                        <small class="text-muted" th:text="${#temporals.format(offer.expirationDate, 'EEEE')}">
+                                                            Monday
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Offer Notes -->
+                                            <div class="col-md-12">
+                                                <div class="detail-item">
+                                                    <div class="detail-label">
+                                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                                            <strong>
+                                                                <i class="bi bi-chat-left-text me-2"></i>
+                                                                Offer Notes
+                                                            </strong>
+
+                                                            <button type="button"
+                                                                    class="btn-glossy-teal d-flex align-items-center editNotesBtn">
+                                                                <i class="bi bi-pencil-square mr-1"></i> Edit
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="detail-value">
+                                                        <!-- Hidden IDs -->
+                                                        <input type="hidden" class="offerId"
+                                                               th:value="${offer.id}">
+                                                        <input type="hidden" name="jobOrderNo" th:value="${offer.jobOrderNo}">
+
+                                                        <!-- Display Mode -->
+                                                        <div class="notesDisplay">
+                                                        <span th:text="${offer.offerNotes != null
+                                                            and !offer.offerNotes.isEmpty()
+                                                            ? offer.offerNotes
+                                                            : 'No notes available.'}">
+                                                            Offer notes
+                                                        </span>
+                                                        </div>
+
+                                                        <!-- Edit Mode -->
+                                                        <div class="notesEdit" style="display: none;">
+                                                        <textarea class="form-control notesTextarea"
+                                                                  rows="4"
+                                                                  placeholder="Enter interview notes..."
+                                                                  th:text="${offer.offerNotes}"></textarea>
+
+                                                            <div class="d-flex justify-content-end gap-2 mt-2">
+                                                                <button type="button"
+                                                                        class="btn-glossy-cancel d-flex align-items-center cancelNotesBtn">
+                                                                    <i class="bi bi-x-circle-fill me-1"></i> Cancel
+                                                                </button>
+
+                                                                <button type="button"
+                                                                        class="btn-glossy-teal d-flex align-items-center saveNotesBtn">
+                                                                    <i class="bi bi-save me-1"></i> Save
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div th:if="${!#lists.isEmpty(offer.offerCalls)}">
+                                                    <div class="meeting-link-panel mt-3"
+                                                         th:each="offerCall : ${offer.offerCalls}"
+                                                         th:if="${offerCall.meetingLink != null and !#strings.isEmpty(offerCall.meetingLink)}">
+
+                                                        <div class="d-flex align-items-start gap-3">
+                                                            <div class="meeting-link-icon">
+                                                                <i class="bi bi-camera-video"></i>
+                                                            </div>
+
+                                                            <div class="flex-grow-1 min-width-0">
+                                                                <div class="fw-bold mb-1" style="font-size: 14px">
+                                                                    Job Offer Discussion Meeting Link
+                                                                </div>
+
+                                                                <div class="text-muted text-xxsmall mb-3">
+                                                                    Access the scheduled meeting to discuss the applicant's job offer and employment details.
+                                                                </div>
+
+                                                                <a th:href="${offerCall.meetingLink}"
+                                                                   target="_blank"
+                                                                   rel="noopener noreferrer"
+                                                                   class="btn btn-teal fw-bold text-sm rounded-3 px-3">
+                                                                    <i class="bi bi-box-arrow-up-right me-2"></i>
+                                                                    Open Meeting Link
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Interview Details -->
+                                    <div class="interview-detail-card mb-2">
+                                        <div class="interview-card-header">
+                                            <div class="section-title-icon">
+                                                <i class="bi bi-telephone-outbound"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="modal-title fw-bold text-teal mb-1">Job Offer Call Records</h6>
+                                                <p class="text-muted text-xxsmall mb-0">
+                                                    View scheduled offer calls, meeting details, communication history, and offer discussions
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <input type="hidden" class="view-job-offer-jo-number" th:value="${offer.jobOrderNo}">
+                                            <!-- Interview Records -->
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered" id="jobOfferCallTable">
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Meeting Method</th>
+                                                        <th>Status</th>
+                                                        <th>Date & Time</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                    </thead>
+                                                        <tbody>
+                                                            <tr th:each="offerCall : ${offer.offerCalls}">
+                                                                <input type="hidden" class="view-job-offer-id" th:value="${offerCall.id}">
+                                                                <td data-label="Meeting Method">
+                                                                    <span class="interview-method-badge"
+                                                                          th:if="${offerCall.callMethod != null}"
+                                                                          th:classappend="${' method-' + #strings.toLowerCase(
+                                                                              #strings.replace(offerCall.callMethod.name(), '_', '-')
+                                                                          )}">
+
+                                                                        <i th:class="${
+                                                                            offerCall.callMethod.name() == 'PHONE_CALL' ? 'bi bi-telephone-fill'
+                                                                            : offerCall.callMethod.name() == 'ONLINE_MEETING' ? 'bi bi-camera-video-fill'
+                                                                            : offerCall.callMethod.name() == 'ON_SITE_MEETING' ? 'bi bi-geo-alt-fill'
+                                                                            : 'bi bi-question-circle'
+                                                                        }"></i>
+
+                                                                        <span th:text="${
+                                                                            offerCall.callMethod.name() == 'PHONE_CALL' ? 'Phone Call'
+                                                                            : offerCall.callMethod.name() == 'ONLINE_MEETING' ? 'Online Meeting'
+                                                                            : offerCall.callMethod.name() == 'ON_SITE_MEETING' ? 'On-Site Meeting'
+                                                                            : offerCall.callMethod.name()
+                                                                        }">Phone Call</span>
+                                                                    </span>
+
+                                                                    <span class="interview-method-badge method-unknown"
+                                                                          th:if="${offerCall.callMethod == null}">
+                                                                        <i class="bi bi-question-circle"></i>
+                                                                        Not specified
+                                                                    </span>
+                                                                </td>
+                                                                <td data-label="Status">
+                                                                    <span class="interview-method-badge"
+                                                                          th:if="${offerCall.callStatus != null}"
+                                                                          th:classappend="${' status-' + #strings.toLowerCase(
+                                                                              #strings.replace(offerCall.callStatus.name(), '_', '-')
+                                                                          )}">
+
+                                                                        <i th:class="${
+                                                                            offerCall.callStatus.name() == 'NOT_SCHEDULED' ? 'bi bi-calendar-x'
+                                                                            : offerCall.callStatus.name() == 'SCHEDULED' ? 'bi bi-calendar-check-fill'
+                                                                            : offerCall.callStatus.name() == 'COMPLETED' ? 'bi bi-check-circle-fill'
+                                                                            : offerCall.callStatus.name() == 'CANCELLED' ? 'bi bi-x-circle-fill'
+                                                                            : offerCall.callStatus.name() == 'RESCHEDULED' ? 'bi bi-calendar2-week-fill'
+                                                                            : 'bi bi-question-circle'
+                                                                        }"></i>
+
+                                                                        <span th:text="${#strings.capitalize(
+                                                                            #strings.toLowerCase(
+                                                                                #strings.replace(offerCall.callStatus.name(), '_', ' ')
+                                                                            )
+                                                                        )}">
+                                                                            Scheduled
+                                                                        </span>
+                                                                    </span>
+
+                                                                    <span class="interview-method-badge status-unknown"
+                                                                          th:if="${offerCall.callStatus == null}">
+                                                                        <i class="bi bi-question-circle"></i>
+                                                                        Not specified
+                                                                    </span>
+                                                                </td>
+                                                                <td data-label="Date &amp; Time">
+                                                                    <div class="d-flex flex-column">
+                                                                        <span class="fw-bold"
+                                                                              th:text="${#temporals.format(offerCall.callDate, 'MMM dd, yyyy')}">
+                                                                            Nov 17, 2026
+                                                                        </span>
+                                                                        <small class="text-muted"
+                                                                               th:text="${#temporals.format(offerCall.callTime, 'h:mm a')}">
+                                                                            11:00 AM
+                                                                        </small>
+                                                                    </div>
+                                                                </td>
+                                                                <td data-label="Actions">
+                                                                    <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1"
+                                                                         th:if="${offerCall.id != null}">
+
+                                                                        <!-- Accepted -->
+                                                                        <a th:href="@{/api/v1/offer/update-job-offer-call-status}"
+                                                                           class="btn-glossy-teal action-btn d-flex align-items-center accepted-btn"
+                                                                           id="accepted-btn"
+                                                                           data-tooltip="Accepted"
+                                                                           data-method="PUT"
+                                                                           th:classappend="${offerCall.callStatus.name() != 'SCHEDULED'} ? ' disabled' : ''"
+                                                                           th:attr="aria-disabled=${offerCall.callStatus.name() != 'SCHEDULED'}">
+                                                                            <i class="bi bi-check-circle-fill"></i>
+                                                                        </a>
+
+                                                                        <!-- Declined -->
+                                                                        <a th:href="@{/api/v1/offer/update-job-offer-call-status}"
+                                                                           class="btn-glossy-teal action-btn d-flex align-items-center declined-btn"
+                                                                           id="declined-btn"
+                                                                           data-tooltip="Declined"
+                                                                           data-method="PUT"
+                                                                           th:classappend="${offerCall.callStatus.name() != 'SCHEDULED'} ? ' disabled' : ''"
+                                                                           th:attr="aria-disabled=${offerCall.callStatus.name() != 'SCHEDULED'}">
+                                                                            <i class="bi bi-x-circle-fill"></i>
+                                                                        </a>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- View Offer -->
+                                    <div class="interview-detail-card mb-2">
+                                        <div class="interview-card-header">
+                                            <div class="section-title-icon">
+                                                <i class="bi bi-file-earmark-check-fill"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="modal-title fw-bold text-teal mb-1">Job Offer Details</h6>
+                                                <p class="text-muted text-xxsmall mb-0">
+                                                    Review proposed position, salary, employment type, and offer details
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-md-12">
+                                                <iframe th:src="${offer.offerLetterUrl}"
+                                                        title="Job Offer"
+                                                        class="file-pdf-viewer"
+                                                        style="width: 100%; height: 700px; border: none;"></iframe>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </th:block>
+
+                <th:block th:each="offer : ${offers}">
+                    <div class="modal fade"
+                         th:id="'scheduleJobOfferModal-' + ${offer.jobOrderNo}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 rounded-4 shadow">
+
+                                <!-- Modal Header -->
+                                <div class="modal-header border-0 px-4 pt-4 pb-2">
+                                    <div class="d-flex align-items-start gap-3">
+                                        <div class="section-title-icon flex-shrink-0">
+                                            <i class="bi bi-calendar2-week"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="modal-title fw-bold text-teal">
+                                                Schedule Job Offer
+                                            </h5>
+                                            <p class="text-muted text-xxsmall mb-0 mt-1">
+                                                Schedule an offer discussion with the applicant and provide the necessary meeting details.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+
+                                <!-- Modal Body -->
+                                <div class="modal-body px-4 pt-3 pb-4">
+
+                                    <!-- Applicant Information -->
+                                    <div class="interview-detail-card mb-2">
+                                        <div class="interview-card-header">
+                                            <div class="section-title-icon">
+                                                <i class="bi bi-person-vcard"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="modal-title fw-bold text-teal mb-1">Applicant Information</h6>
+                                                <p class="text-muted text-xxsmall mb-0">
+                                                    Personal and application details
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="applicant-profile d-flex align-items-center gap-2 p-3 rounded-3 mb-1">
+                                            <div class="applicant-avatar">
+                                                <i class="bi bi-person-fill"></i>
+                                            </div>
+
+                                            <div class="flex-grow-1 min-width-0">
+                                                <h5 class="fw-bold text-dark mb-1"
+                                                    th:text="${offer.applicantFullName}">
+                                                    Applicant Name
+                                                </h5>
+
+                                                <div class="text-muted text-xxsmall">
+                                                    <i class="bi bi-briefcase me-1"></i>
+                                                    <span th:text="${#strings.capitalize(#strings.toLowerCase(offer.positionTitle.getDisplayPosition()))}">
+                                                    Applied Job
+                                                </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <form id="schedule-job-offer-call-form" class="scheduleJobOfferForm" novalidate>
+                                        <input type="hidden" name="jobOrderNo" id="job-offer-jo-number" th:value="${offer.jobOrderNo}">
+
+                                        <div class="row g-3">
+                                            <!-- Call Method -->
+                                            <div class="col-12 col-md-6">
+                                                <label class="text-sm fw-bold text-gray-700" for="job-offer-method">
+                                                    Meeting Method <span class="text-danger">*</span>
+                                                </label>
+                                                <select class="form-select text-sm" name="callMethod" id="job-offer-method" required>
+                                                    <option value="" selected disabled>Select meeting method</option>
+                                                    <option th:each="method : ${T(ph.com.tteh.enums.MeetingMethod).values()}"
+                                                            th:value="${method}"
+                                                            th:text="${#strings.capitalizeWords(#strings.replace(method.name(), '_', ' ').toLowerCase())}">
+                                                    </option>
+                                                </select>
+
+                                                <div class="invalid-feedback">
+                                                    Please select a meeting method.
+                                                </div>
+                                            </div>
+
+                                            <!-- Call Method -->
+                                            <div class="col-12 col-md-6">
+                                                <label class="text-sm fw-bold text-gray-700" for="job-offer-status">
+                                                    Meeting Status <span class="text-danger">*</span>
+                                                </label>
+                                                <select class="form-select text-sm" name="callStatus" id="job-offer-status" required>
+                                                    <option value="" selected disabled> Select meeting status</option>
+                                                    <option th:each="status : ${T(ph.com.tteh.enums.OfferCallStatus).values()}"
+                                                            th:value="${status}"
+                                                            th:text="${#strings.capitalizeWords(#strings.replace(status.name(), '_', ' ').toLowerCase())}">
+                                                    </option>
+                                                </select>
+
+                                                <div class="invalid-feedback">
+                                                    Please select a meeting status.
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-md-6">
+                                                <label class="text-sm fw-bold text-gray-700" for="job-offer-date">
+                                                    Schedule Date <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="date-input-wrapper">
+                                                    <input type="text" id="job-offer-date" class="form-control" name="interviewDate" placeholder="Select schedule date" required>
+                                                    <i class="bi bi-calendar-event calendar-icon"></i>
+                                                    <div class="invalid-feedback">
+                                                        Please select schedule date.
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-md-6">
+                                                <label class="text-sm fw-bold text-gray-700" for="job-offer-time">
+                                                    Schedule Time <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="date-input-wrapper">
+                                                    <input type="text" id="job-offer-time" class="form-control" name="interviewTime" placeholder="Select schedule time" required>
+                                                    <i class="bi bi-clock-fill calendar-icon"></i>
+                                                    <div class="invalid-feedback">
+                                                        Please select schedule time.
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Meeting Link -->
+                                            <div class="col-12 col-md-12"
+                                                 id="job-offer-meeting-link-container"
+                                                 style="display: none;">
+
+                                                <label class="text-sm fw-bold text-gray-700" for="job-offer-meeting-link">
+                                                    Meeting Link <span class="text-danger">*</span>
+                                                </label>
+
+                                                <input type="url"
+                                                       class="form-control text-sm"
+                                                       name="meetingLink"
+                                                       id="job-offer-meeting-link"
+                                                       placeholder="https://meet.google.com/...">
+
+                                                <div class="invalid-feedback">
+                                                    Please provide a valid meeting link.
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-end gap-2 mt-4">
+                                            <button type="button" class="btn-glossy-cancel d-flex align-items-center" data-bs-dismiss="modal">
+                                                <i class="bi bi-x-circle me-1"></i>
+                                                Cancel
+                                            </button>
+
+                                            <a th:href="@{/api/v1/offer/schedule-job-offer-call}"
+                                               class="btn-glossy-teal d-flex align-items-center submit-btn"
+                                               data-method="POST">
+                                                <i class="bi bi-calendar-check me-1"></i>
+                                                Schedule Offer
+                                            </a>
+                                        </div>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </th:block>
+
+                <th:block th:each="offer : ${offers}">
+                    <div class="modal fade schedule-job-offer-modal"
+                         th:id="'editScheduleJobOfferModal-' + ${offer.jobOrderNo}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 rounded-4 shadow">
+
+                                <div class="modal-header border-0 px-4 pt-4 pb-2">
+                                    <div class="d-flex align-items-start gap-3">
+                                        <div class="section-title-icon flex-shrink-0">
+                                            <i class="bi bi-calendar2-week"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="modal-title fw-bold text-teal">
+                                                Edit Schedule Job Offer
+                                            </h5>
+                                            <p class="text-muted text-xxsmall mb-0 mt-1">
+                                                Update the scheduled job offer details
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+
+                                <div class="modal-body px-4 pt-3 pb-4">
+                                    <th:block th:each="offerCall : ${offer.offerCalls}">
+
+                                        <!-- Applicant Information -->
+                                        <div class="interview-detail-card mb-2">
+                                            <div class="interview-card-header">
+                                                <div class="section-title-icon">
+                                                    <i class="bi bi-person-vcard"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="modal-title fw-bold text-teal mb-1">Applicant Information</h6>
+                                                    <p class="text-muted text-xxsmall mb-0">
+                                                        Personal and application details
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="applicant-profile d-flex align-items-center gap-2 p-3 rounded-3 mb-1">
+                                                <div class="applicant-avatar">
+                                                    <i class="bi bi-person-fill"></i>
+                                                </div>
+
+                                                <div class="flex-grow-1 min-width-0">
+                                                    <h5 class="fw-bold text-dark mb-1"
+                                                        th:text="${offer.applicantFullName}">
+                                                        Applicant Name
+                                                    </h5>
+
+                                                    <div class="text-muted text-xxsmall">
+                                                        <i class="bi bi-briefcase me-1"></i>
+                                                        <span th:text="${#strings.capitalize(#strings.toLowerCase(offer.positionTitle.getDisplayPosition()))}">
+                                                    Applied Job
+                                                </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <form class="rescheduleJobOfferForm">
+                                            <input type="hidden" name="jobOrderNo" th:value="${offer.jobOrderNo}">
+                                            <input type="hidden" name="offerCallId" th:value="${offerCall.id}">
+
+                                            <div class="row g-3">
+                                                <div class="col-12 col-md-6">
+                                                    <label class="text-sm fw-bold text-gray-700" for="edit-job-offer-method">
+                                                        Meeting Method <span class="text-danger">*</span>
+                                                    </label>
+
+                                                    <select name="callMethod" id="edit-job-offer-method" class="form-select" required>
+                                                        <option value="" disabled>Select meeting method</option>
+                                                        <option th:each="method : ${T(ph.com.tteh.enums.MeetingMethod).values()}"
+                                                                th:value="${method}"
+                                                                th:text="${#strings.capitalizeWords(#strings.replace(method.name(), '_', ' ').toLowerCase())}"
+                                                                th:selected="${offerCall.callMethod == method}">
+                                                        </option>
+                                                    </select>
+                                                    <div class="invalid-feedback">Please select a meeting method.</div>
+                                                </div>
+
+                                                <div class="col-12 col-md-6">
+                                                    <label class="text-sm fw-bold text-gray-700" for="edit-job-offer-status">
+                                                        Meeting Status <span class="text-danger">*</span>
+                                                    </label>
+
+                                                    <select name="callStatus" id="edit-job-offer-status" class="form-select" disabled required>
+                                                        <option value="" disabled>Select call status</option>
+                                                        <option th:each="status : ${T(ph.com.tteh.enums.OfferCallStatus).values()}"
+                                                                th:value="${status}"
+                                                                th:text="${#strings.capitalizeWords(#strings.replace(status.name(), '_', ' ').toLowerCase())}"
+                                                                th:selected="${offerCall.callStatus == status}">
+                                                        </option>
+                                                    </select>
+                                                    <div class="invalid-feedback">Please select a call status.</div>
+                                                </div>
+
+                                                <div class="col-12 col-md-6">
+                                                    <label class="text-sm fw-bold text-gray-700" for="edit-job-offer-date">
+                                                        Schedule Date <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="date-input-wrapper">
+                                                        <input type="text" id="edit-job-offer-date" class="form-control" name="interviewDate" placeholder="Select schedule date" th:value="${offerCall.callDate}" required>
+                                                        <i class="bi bi-calendar-event calendar-icon"></i>
+                                                        <div class="invalid-feedback">
+                                                            Please select schedule date.
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12 col-md-6">
+                                                    <label class="text-sm fw-bold text-gray-700" for="edit-job-offer-time">
+                                                        Schedule Time <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="date-input-wrapper">
+                                                        <input type="text" id="edit-job-offer-time" class="form-control" name="interviewTime" th:value="${#temporals.format(offerCall.callTime, 'h:mm a')}" placeholder="Select schedule time" required>
+                                                        <i class="bi bi-clock-fill calendar-icon"></i>
+                                                        <div class="invalid-feedback">
+                                                            Please select schedule time.
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12" style="display:none;">
+                                                    <label class="text-sm fw-bold text-gray-700" for="edit-job-offer-meeting-link">
+                                                        Meeting Link <span class="text-danger">*</span>
+                                                    </label>
+
+                                                    <input type="url"
+                                                           name="meetingLink"
+                                                           id="edit-job-offer-meeting-link"
+                                                           class="form-control"
+                                                           placeholder="Enter meeting link"
+                                                           th:value="${offerCall.meetingLink}">
+                                                    <div class="invalid-feedback">Please enter a valid meeting link.</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                                <button type="button"
+                                                        class="btn-glossy-cancel d-flex align-items-center"
+                                                        data-bs-dismiss="modal">
+                                                    <i class="bi bi-x-circle me-1"></i>
+                                                    Cancel
+                                                </button>
+
+                                                <a th:href="@{/api/v1/offer/update-job-offer-status}"
+                                                   class="btn-glossy-teal d-flex align-items-center submit-btn"
+                                                   data-method="PUT">
+                                                    <i class="bi bi-check-circle me-1"></i>
+                                                    Update Offer
+                                                </a>
+                                            </div>
+                                        </form>
+                                    </th:block>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </th:block>
 
                 <!-- Main Content - END -->
 
@@ -41,6 +1051,273 @@
         </div>
 
         <th:block th:insert="~{fragments/common/html-fragment-common-js-scripts :: login-common-js}"></th:block>
-        <script th:src="@{/js/pages/portal/dashboard/tteh-dashboard-main-scripts.js}" type="text/javascript"></script>
+<!--        <script th:src="@{/js/pages/portal/dashboard/tteh-dashboard-main-scripts.js}" type="text/javascript"></script>-->
+        <script>
+
+            $(document).ready(function () {
+                initializeMaxTodayDatePicker2(
+                    '.scheduleJobOfferForm [name="interviewDate"]',
+                    "Select schedule date"
+                );
+
+                initializeTimePicker(
+                    '.scheduleJobOfferForm [name="interviewTime"]',
+                    "Select schedule time"
+                );
+
+                initializeMaxTodayDatePicker2(
+                    '.rescheduleJobOfferForm [name="interviewDate"]',
+                    "Select schedule date"
+                );
+
+                initializeTimePicker(
+                    '.rescheduleJobOfferForm [name="interviewTime"]',
+                    "Select schedule time"
+                );
+
+                $(document).on('click', '.scheduleJobOfferForm .btn-glossy-cancel', function () {
+                    const form = $(this).closest('.scheduleJobOfferForm');
+
+                    form[0].reset();
+
+                    form.find('.is-invalid, .is-valid').removeClass('is-invalid is-valid');
+                    form.find('.invalid-feedback, .valid-feedback').hide();
+
+                    const method = form.find('[name="callMethod"]');
+
+                    if (method.length) {
+                        updateMeetingLink(method);
+                    }
+                });
+
+                /* Edit interview notes */
+                $(document).on('click', '.editNotesBtn', function () {
+                    const modal = $(this).closest('.view-job-offer-modal');
+
+                    modal.find('.notesDisplay').hide();
+                    modal.find('.editNotesBtn').hide();
+                    modal.find('.notesEdit').show();
+                });
+
+                $(document).on('click', '.cancelNotesBtn', function () {
+                    const modal = $(this).closest('.view-job-offer-modal');
+
+                    modal.find('.notesEdit').hide();
+                    modal.find('.notesDisplay').show();
+                    modal.find('.editNotesBtn').show();
+                });
+
+                /* Save interview notes */
+                $(document).on('click', '.saveNotesBtn', function () {
+                    const modal = $(this).closest('.view-job-offer-modal');
+
+                    const jobOrderNo = $(this)
+                        .closest('.view-job-offer-modal')
+                        .find('input[name="jobOrderNo"]')
+                        .val();
+
+                    const offerNotes = modal.find('.notesTextarea').val();
+
+                    updateJobOfferNotes(jobOrderNo, offerNotes, modal);
+                });
+
+
+                const meetingMethodSelector = '.scheduleJobOfferForm [name="callMethod"], .rescheduleJobOfferForm [name="callMethod"]';
+
+                $(document).on('change', meetingMethodSelector, function () {
+                    updateMeetingLink($(this));
+                });
+
+                $(document).on('shown.bs.modal', '.modal', function () {
+                    const method = $(this).find(meetingMethodSelector);
+
+                    if (method.length) {
+                        updateMeetingLink(method);
+                    }
+                });
+
+                function updateMeetingLink(method) {
+                    const form = method.closest('form');
+                    const isOnlineMeeting = method.val() === 'ONLINE_MEETING';
+                    const meetingLink = form.find('[name="meetingLink"]');
+                    const meetingLinkContainer = meetingLink.closest('.col-12');
+
+                    meetingLinkContainer.toggle(isOnlineMeeting);
+                    meetingLink.prop('required', isOnlineMeeting);
+
+                    if (!isOnlineMeeting) {
+                        meetingLink.val('');
+                        meetingLink.removeClass('is-invalid is-valid');
+                        meetingLink.nextAll('.invalid-feedback').first().hide();
+                    }
+                }
+
+                $(document).on('input change', '.scheduleJobOfferForm [required]', function () {
+                    validateField($(this));
+                });
+
+                $(document).on('click', '.submit-btn', function (event) {
+                    event.preventDefault();
+
+                    const button = $(this);
+                    const form = button.closest('form');
+
+                    if (!validateScheduleJobOfferForm(form)) {
+                        return;
+                    }
+
+                    const request = form.hasClass('rescheduleJobOfferForm')
+                        ? populateEditJobOfferForm(form)
+                        : populateScheduleJobOfferRequest(form);
+
+                    const url = button.attr('href');
+                    const method = button.data('method');
+                    const callback = "/app/portal/hr-recruitment/offer-management";
+
+                    console.log(url);
+                    console.log(method);
+                    console.log(callback);
+                    console.log(request);
+
+                    submitRequest(request, url, method, callback);
+                });
+
+                $(document).on('click', '.accepted-btn', function (event) {
+                    event.preventDefault();
+
+                    const button = $(this);
+                    const modal = button.closest('.modal');
+                    const row = button.closest('tr');
+
+                    const request = {
+                        jobOrderNo: modal.find('.view-job-offer-jo-number').val(),
+                        offerStatus: 'ACCEPTED',
+                        offerCalls: [{
+                            id: row.find('.view-job-offer-id').val(),
+                            callStatus: 'COMPLETED'
+                        }]
+                    };
+
+                    const url = button.attr('href');
+                    const method = button.data('method');
+                    const callback = "/app/portal/hr-recruitment/offer-management";
+
+                    console.log(request);
+
+                    submitRequest(request, url, method, callback);
+                });
+
+                $(document).on('click', '.declined-btn', function (event) {
+                    event.preventDefault();
+
+                    const button = $(this);
+                    const modal = button.closest('.modal');
+                    const row = button.closest('tr');
+
+                    const request = {
+                        jobOrderNo: modal.find('.view-job-offer-jo-number').val(),
+                        offerStatus: 'DECLINED',
+                        offerCalls: [{
+                            id: row.find('.view-job-offer-id').val(),
+                            callStatus: 'CANCELLED'
+                        }]
+                    };
+
+                    const url = button.attr('href');
+                    const method = button.data('method');
+                    const callback = "/app/portal/hr-recruitment/offer-management";
+
+                    console.log(request);
+
+                    submitRequest(request, url, method, callback);
+                });
+
+                function validateField(field) {
+                    const value = field.val()?.toString().trim() || '';
+                    let isValid = value !== '';
+
+                    if (field.attr('name') === 'meetingLink' && isValid) {
+                        try {
+                            const url = new URL(value);
+                            isValid = ['http:', 'https:'].includes(url.protocol)
+                                && url.hostname.includes('.');
+                        } catch (e) {
+                            isValid = false;
+                        }
+                    }
+
+                    field.toggleClass('is-invalid', !isValid);
+                    field.toggleClass('is-valid', isValid);
+                    field.nextAll('.invalid-feedback').first().toggle(!isValid);
+
+                    return isValid;
+                }
+
+                function validateScheduleJobOfferForm(form) {
+                    let isValid = true;
+
+                    form.find('[required]:visible').each(function () {
+                        if (!validateField($(this))) {
+                            isValid = false;
+                        }
+                    });
+
+                    return isValid;
+                }
+
+                function populateEditJobOfferForm(form) {
+                    return {
+                        jobOrderNo: form.find('[name="jobOrderNo"]').val(),
+                        offerCalls: [
+                            {
+                                id: form.find('[name="offerCallId"]').val(),
+                                callMethod: form.find('[name="callMethod"]').val(),
+                                callStatus: form.find('[name="callStatus"]').val(),
+                                callDate: form.find('[name="interviewDate"]').val(),
+                                callTime: form.find('[name="interviewTime"]').val(),
+                                meetingLink: form.find('[name="meetingLink"]').val(),
+                            }
+                        ]
+                    };
+                }
+
+                function populateScheduleJobOfferRequest(form) {
+                    return {
+                        jobOrderNo: form.find('[name="jobOrderNo"]').val(),
+                        callMethod: form.find('[name="callMethod"]').val(),
+                        callStatus: form.find('[name="callStatus"]').val(),
+                        callDate: form.find('[name="interviewDate"]').val(),
+                        callTime: form.find('[name="interviewTime"]').val(),
+                        meetingLink: form.find('[name="meetingLink"]').val()
+                    };
+                }
+
+                function updateJobOfferNotes(jobOrderNo, offerNotes, modal) {
+                    $.ajax({
+                        url: '/api/v1/offer/update-job-offer-notes',
+                        type: 'PUT',
+                        contentType: 'application/json',
+                        data: JSON.stringify({
+                            jobOrderNo: jobOrderNo,
+                            offerNotes: offerNotes
+                        }),
+                        success: function () {
+                            modal.find('.notesDisplay')
+                                .text(offerNotes || 'No notes available.');
+
+                            modal.find('.notesEdit').hide();
+                            modal.find('.notesDisplay').show();
+                            modal.find('.editNotesBtn').show();
+
+                            console.log('Job offer notes updated successfully.');
+                        },
+                        error: function (xhr) {
+                            console.error('Failed to update job offer notes:', xhr.responseText);
+                            showErrorPopup("Error", 'Failed to update job offer notes. Please try again.');
+                        }
+                    });
+                }
+            });
+        </script>
     </body>
 </html>

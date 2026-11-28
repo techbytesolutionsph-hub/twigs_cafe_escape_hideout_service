@@ -136,6 +136,23 @@ $(document).ready(function() {
         `
     }
   });
+
+  $('#jobOfferTable').DataTable({
+    pageLength: 5,
+    lengthMenu: [
+      [5, 10, 25, 50, 100],
+      [5, 10, 25, 50, 100]
+    ],
+    order: [[0, 'desc']],
+    language: {
+      emptyTable: `
+            <div class="icon-empty-state">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                <div>No job offer records found</div>
+            </div>
+        `
+    }
+  });
   //
   //
   // $('#pendingInterviewTable').DataTable({
@@ -167,6 +184,27 @@ $(document).ready(function() {
             <div class="icon-empty-state">
                 <i class="fa-solid fa-file-circle-exclamation"></i>
                 <div>No scheduled interview records found</div>
+            </div>
+        `
+    }
+  });
+
+  $('#jobOfferCallTable').DataTable({
+    pageLength: 5,
+    lengthChange: false, // Hide Show Entries
+    searching: false,    // Hide Search
+    paging: false,    // Hide Paging
+    info: false,         // Hide entry information
+    lengthMenu: [
+      [5, 10, 25, 50, 100],
+      [5, 10, 25, 50, 100]
+    ],
+    order: [[0, 'desc']],
+    language: {
+      emptyTable: `
+            <div class="icon-empty-state">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                <div>No job offer call records found</div>
             </div>
         `
     }

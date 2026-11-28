@@ -6,7 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import ph.com.tteh.enums.OfferCallMethod;
+import ph.com.tteh.enums.MeetingMethod;
 import ph.com.tteh.enums.OfferCallStatus;
 
 import java.time.LocalDate;
@@ -27,7 +27,7 @@ public class AppApplicantOfferCall {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "call_method", length = 30)
-    private OfferCallMethod callMethod;
+    private MeetingMethod callMethod;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "call_status", length = 30)
@@ -41,9 +41,6 @@ public class AppApplicantOfferCall {
 
     @Column(name = "meeting_link", length = 1000)
     private String meetingLink;
-
-    @Column(name = "call_notes", columnDefinition = "TEXT")
-    private String callNotes;
 
     @JsonBackReference
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

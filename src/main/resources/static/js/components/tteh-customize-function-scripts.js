@@ -24,7 +24,12 @@ function submitRequest(request, url, method, callback){
                 .prop("disabled", true)
                 .html(`<span class="spinner-border spinner-border-sm me-2"></span> ${btnMsg}`);
         },
-        success: function (response) {
+        success: function (response, textStatus, xhr) {
+            if (xhr.status === 204) {
+                window.location.href = callback;
+                return;
+            }
+
             showSuccessThenRedirectPopup(
                 "Success",
                 response.returnMessage,

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import ph.com.tteh.dto.admin.AppUserResponse;
+import ph.com.tteh.dto.hris.ApplicantOfferResponse;
 import ph.com.tteh.dto.hris.ApplicantResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
 import ph.com.tteh.dto.staff.EmployeeResponse;
@@ -167,6 +168,41 @@ public class PortalViewController {
 
         return "pages/portal/hr-admin/recruitment/interview/add/index";
     }
+
+    @GetMapping(value = "/hr-recruitment/offer-management")
+    public String offerManagementPage(Model model) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        this.setupPage(model, "recruitment", "Offer Management",
+                "Manage job offers, track offer statuses, and oversee the applicant offer process.");
+
+        List<ApplicantOfferResponse> offers = portalFrontService.getApplicantOffers(uuid);
+        model.addAttribute("offers", offers);
+
+        return "pages/portal/hr-admin/recruitment/offer/index";
+    }
+
+    @GetMapping(value = "/hr-recruitment/offer-management/add-job-offer")
+    public String addJobOfferPage(Model model) {
+        this.setupPage(model, "recruitment", "Add Job Offer",
+                "Create and manage job offers for qualified applicants.");
+
+        List<ApplicantResponse> candidates = portalFrontService.getAllJobOfferedApplicants();
+        model.addAttribute("candidates", candidates);
+
+        List<EmployeeResponse> employees = portalFrontService.getEmployees();
+        model.addAttribute("employees", employees);
+
+        return "pages/portal/hr-admin/recruitment/offer/add/index";
+    }
+
+    @GetMapping(value = "/hr-recruitment/employee-onboarding")
+    public String employeeOnboardingPage(Model model) {
+        this.setupPage(model, "recruitment", "Employee Onboarding",
+                "Manage employee onboarding and track onboarding progress.");
+
+        return "pages/portal/hr-admin/recruitment/onboarding/index";
+    }
+
 
     @GetMapping(value = "/hr-management/employee-management")
     public String employeeManagementPage(Model model) {

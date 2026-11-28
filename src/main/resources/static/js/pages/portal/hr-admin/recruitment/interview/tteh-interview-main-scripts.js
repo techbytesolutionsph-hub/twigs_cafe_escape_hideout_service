@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    initializeMaxTodayDatePicker2("#interview-interview-date", "Select interview date");
+    initializeDatePicker("#interview-interview-date", "Select interview date");
     initializeTimePicker("#interview-interview-time", "Select interview time")
 
     function toggleMeetingLink(form) {

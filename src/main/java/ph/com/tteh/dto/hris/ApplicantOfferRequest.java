@@ -2,12 +2,12 @@ package ph.com.tteh.dto.hris;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
-import ph.com.tteh.enums.EmployeePosition;
-import ph.com.tteh.enums.EmploymentType;
-import ph.com.tteh.enums.SalaryType;
+import ph.com.tteh.enums.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
 
 @Data
 @Builder
@@ -15,9 +15,10 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Schema(description = "Applicant Job Offer Request")
-public class AppApplicantOfferRequest {
+public class ApplicantOfferRequest {
 
     private Long id;
+    private String jobOrderNo;
     private Long applicantId;
     private String hiringManagerId;
     private EmployeePosition positionTitle;
@@ -32,4 +33,25 @@ public class AppApplicantOfferRequest {
     private String offerFileName;
     private String offerLetterUrl;
     private String offerLetterPublicId;
+
+    private OfferStatus offerStatus;
+
+    private List<ApplicantOfferCallRequest> offerCalls;
+
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    public static class ApplicantOfferCallRequest {
+
+        private Long id;
+
+        private MeetingMethod callMethod;
+        private OfferCallStatus callStatus;
+
+        private LocalDate callDate;
+        private LocalTime callTime;
+
+        private String meetingLink;
+        private String callNotes;
+    }
 }

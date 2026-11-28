@@ -187,14 +187,14 @@
                                 Date &amp; Time
                             </td>
                             <td data-label="Interview Stage">
-                                            <span class="status-badge badge"
-                                                  th:if="${applicant.latestInterview != null}"
-                                                  th:classappend="${' badge-' + #strings.toLowerCase(#strings.replace(applicant.latestInterview.interviewStage.name(), '_', '-'))}"
-                                                  th:text="${#strings.capitalize(#strings.toLowerCase(applicant.latestInterview.interviewStage.getLabel()))}">
-                                            </span>
+                                <span class="status-badge badge"
+                                      th:if="${applicant.latestInterview != null}"
+                                      th:classappend="${' badge-' + #strings.toLowerCase(#strings.replace(applicant.latestInterview.interviewStage.name(), '_', '-'))}"
+                                      th:text="${#strings.capitalize(#strings.toLowerCase(applicant.latestInterview.interviewStage.getLabel()))}">
+                                </span>
                                 <span th:unless="${applicant.latestInterview != null}">
-                                                Not scheduled
-                                            </span>
+                                    Not scheduled
+                                </span>
                             </td>
 
                             <td data-label="Actions">
@@ -209,7 +209,8 @@
                                     <a class="btn-glossy-teal action-btn d-flex align-items-center"
                                        data-tooltip="Reschedule Interview"
                                        data-bs-toggle="modal"
-                                       th:attr="data-bs-target='#rescheduleInterviewModal-' + ${applicant.latestInterview.id}">
+                                       th:attr="data-bs-target='#rescheduleInterviewModal-' + ${applicant.latestInterview.id}"
+                                       th:classappend="${applicant.latestInterview.interviewResult?.name() == 'PASSED'} ? ' disabled' : ''">
                                         <i class="bi bi-calendar-event"></i>
                                     </a>
                                 </div>
@@ -628,10 +629,7 @@
         <th:block th:each="applicant : ${interviews}">
             <th:block th:each="scheduledInterview : ${applicant.interviews}">
 
-                <div class="modal fade reschedule-interview-modal"
-                     th:id="'rescheduleInterviewModal-' + ${scheduledInterview.id}"
-                     tabindex="-1" aria-hidden="true">
-
+                <div class="modal fade reschedule-interview-modal" th:id="'rescheduleInterviewModal-' + ${scheduledInterview.id}" tabindex="-1" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content border-0 rounded-4 shadow">
                             <div class="modal-header border-0 px-4 pt-4 pb-2">
@@ -780,7 +778,7 @@
                                             <span class="text-danger">*</span>
                                         </label>
 
-                                        <select class="form-control text-sm variation-discount-type" name="interviewMethod" id="interview-method" required>
+                                        <select class="form-control text-sm variation-discount-type" name="interviewMethod" id="interview-method" disabled required>
                                             <option value="VIDEO" th:selected="${applicant.latestInterview.interviewMethod != null
                                                 and applicant.latestInterview.interviewMethod.name() == 'VIDEO'}">
                                                 Video Interview

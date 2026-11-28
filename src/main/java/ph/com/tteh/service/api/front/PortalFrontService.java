@@ -3,6 +3,7 @@ package ph.com.tteh.service.api.front;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ph.com.tteh.dto.admin.AppUserResponse;
+import ph.com.tteh.dto.hris.ApplicantOfferResponse;
 import ph.com.tteh.dto.hris.ApplicantResponse;
 import ph.com.tteh.dto.response.DashboardCardResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
@@ -12,6 +13,7 @@ import ph.com.tteh.enums.ScheduleStatus;
 import ph.com.tteh.enums.hris.ApplicantStatus;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.service.api.admin.UserAccountService;
+import ph.com.tteh.service.api.hris.ApplicantJobOfferService;
 import ph.com.tteh.service.api.hris.RecruitmentService;
 import ph.com.tteh.service.api.management.EmploymentRegistryService;
 import ph.com.tteh.utils.LocalDateUtils;
@@ -30,6 +32,7 @@ public class PortalFrontService {
     private final UserAccountService userAccountService;
     private final RecruitmentService recruitmentService;
     private final EmploymentRegistryService employmentRegistryService;
+    private final ApplicantJobOfferService applicantJobOfferService;
 
     public List<AppUserResponse> getAllUsers(){
         return userAccountService.getAllUsers();
@@ -61,6 +64,14 @@ public class PortalFrontService {
 
     public AppEmployeeProfile getAppEmployeeProfile(String uuid, String employeeId) throws ServiceException {
         return employmentRegistryService.getAppEmployeeProfile(uuid, employeeId);
+    }
+
+    public List<ApplicantResponse> getAllJobOfferedApplicants() {
+        return recruitmentService.getAllJobOfferedApplicants();
+    }
+
+    public List<ApplicantOfferResponse> getApplicantOffers(String uuid) throws ServiceException {
+        return applicantJobOfferService.getApplicantOffers(uuid);
     }
 
     public DashboardMetricsResponse candidateKPIs() {

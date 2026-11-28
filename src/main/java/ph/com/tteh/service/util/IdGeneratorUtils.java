@@ -156,7 +156,7 @@ public class IdGeneratorUtils {
 
         return String.format(
                 "%s-%s-%04d",
-                COMPANY_PREFIX,
+                JOB_ORDER_ID_PREFIX,
                 dateOffered,
                 runningCode
         );
