@@ -9,6 +9,7 @@ import ph.com.tteh.dto.response.DashboardCardResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
 import ph.com.tteh.dto.staff.EmployeeResponse;
 import ph.com.tteh.entity.staff.generalinfo.AppEmployeeProfile;
+import ph.com.tteh.enums.OfferStatus;
 import ph.com.tteh.enums.ScheduleStatus;
 import ph.com.tteh.enums.hris.ApplicantStatus;
 import ph.com.tteh.exception.ServiceException;
@@ -225,6 +226,51 @@ public class PortalFrontService {
                 .totalActiveEmployees(totalActiveEmployees)
                 .totalOnLeaveEmployees(totalOnLeaveEmployees)
                 .totalResignedEmployees(totalResignedEmployees)
+                .build();
+    }
+
+    public DashboardMetricsResponse jobOfferKPIs() {
+
+        long totalOffersCount = applicantJobOfferService.findAllOffersCountByOfferStatus(
+                List.of(
+                        OfferStatus.DRAFT,
+                        OfferStatus.PENDING_APPROVAL,
+                        OfferStatus.PENDING,
+                        OfferStatus.SENT,
+                        OfferStatus.ACCEPTED,
+                        OfferStatus.DECLINED,
+                        OfferStatus.EXPIRED,
+                        OfferStatus.WITHDRAWN
+                )
+        );
+        DashboardCardResponse totalOffers = DashboardCardResponse.builder()
+                .value(String.valueOf(totalOffersCount))
+                .message("All candidate offers")
+                .build();
+
+        long totalSentOffersCount = applicantJobOfferService.findOffersCountByOfferStatus(OfferStatus.SENT);
+        DashboardCardResponse totalSentOffers = DashboardCardResponse.builder()
+                .value(String.valueOf(totalSentOffersCount))
+                .message("Awaiting candidates")
+                .build();
+
+        long totalAcceptedOffersCount = applicantJobOfferService.findOffersCountByOfferStatus(OfferStatus.ACCEPTED);
+        DashboardCardResponse totalAcceptedOffers = DashboardCardResponse.builder()
+                .value(String.valueOf(totalAcceptedOffersCount))
+                .message("Ready for onboarding")
+                .build();
+
+        long totalRejectedOffersCount = applicantJobOfferService.findOffersCountByOfferStatus(OfferStatus.ACCEPTED);
+        DashboardCardResponse totalRejectedOffers = DashboardCardResponse.builder()
+                .value(String.valueOf(totalRejectedOffersCount))
+                .message("Declined by candidates")
+                .build();
+
+        return DashboardMetricsResponse.builder()
+                .totalOffers(totalOffers)
+                .totalSentOffers(totalSentOffers)
+                .totalAcceptedOffers(totalAcceptedOffers)
+                .totalRejectedOffers(totalRejectedOffers)
                 .build();
     }
 }

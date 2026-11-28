@@ -175,6 +175,9 @@ public class PortalViewController {
         this.setupPage(model, "recruitment", "Offer Management",
                 "Manage job offers, track offer statuses, and oversee the applicant offer process.");
 
+        DashboardMetricsResponse kpi = portalFrontService.jobOfferKPIs();
+        model.addAttribute("kpi", kpi);
+
         List<ApplicantOfferResponse> offers = portalFrontService.getApplicantOffers(uuid);
         model.addAttribute("offers", offers);
 

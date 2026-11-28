@@ -244,4 +244,12 @@ public class ApplicantJobOfferService {
 
         appApplicantOfferRepository.save(offer);
     }
+
+    public long findOffersCountByOfferStatus(OfferStatus status){
+        return appApplicantOfferRepository.countByOfferStatus(status);
+    }
+
+    public long findAllOffersCountByOfferStatus(List<OfferStatus> statuses){
+        return appApplicantOfferRepository.countByOfferStatusIn(statuses);
+    }
 }

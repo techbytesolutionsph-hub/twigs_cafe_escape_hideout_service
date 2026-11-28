@@ -50,11 +50,11 @@
                                         <div class="kpi-header text-xs font-weight-bolder mb-2">
                                             Total Offers
                                         </div>
-                                        <div class="kpi-count h5 mb-0 text-gray-700">
+                                        <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalOffers.value}">
                                             0
                                         </div>
                                         <div class="text-xs text-muted mt-2">
-                                            <span class="kpi-circle-badge">
+                                            <span class="kpi-circle-badge" th:text="${kpi.totalOffers.message}">
                                                 All candidate offers
                                             </span>
                                         </div>
@@ -79,13 +79,13 @@
                                     <!-- Text -->
                                     <div class="col">
                                         <div class="kpi-header text-xs font-weight-bolder mb-2">
-                                            Pending Response
+                                            Sent Offers
                                         </div>
-                                        <div class="kpi-count h5 mb-0 text-gray-700">
+                                        <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalSentOffers.value}">
                                             0
                                         </div>
                                         <div class="text-xs text-muted mt-2">
-                                            <span class="kpi-circle-badge">
+                                            <span class="kpi-circle-badge" th:text="${kpi.totalSentOffers.message}">
                                                 Awaiting candidates
                                             </span>
                                         </div>
@@ -112,11 +112,11 @@
                                         <div class="kpi-header text-xs font-weight-bolder mb-2">
                                             Accepted
                                         </div>
-                                        <div class="kpi-count h5 mb-0 text-gray-700">
+                                        <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalAcceptedOffers.value}">
                                             0
                                         </div>
                                         <div class="text-xs text-muted mt-2">
-                                            <span class="kpi-circle-badge">
+                                            <span class="kpi-circle-badge" th:text="${kpi.totalAcceptedOffers.message}">
                                                 Ready for onboarding
                                             </span>
                                         </div>
@@ -134,21 +134,21 @@
                                     <!-- Icon -->
                                     <div class="col-auto mr-3">
                                         <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
-                                            <img class="lordicon-bounce" src="/img/lordicon/offer-call-icon.svg" width="45" height="45" alt="Total Employees">
+                                            <img class="lordicon-bounce" src="/img/lordicon/reject-offer-icon.svg" width="45" height="45" alt="Total Employees">
                                         </div>
                                     </div>
 
                                     <!-- Text -->
                                     <div class="col">
                                         <div class="kpi-header text-xs font-weight-bolder mb-2">
-                                            Offer Calls
+                                            Rejected Offers
                                         </div>
-                                        <div class="kpi-count h5 mb-0 text-gray-700">
+                                        <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalRejectedOffers.value}">
                                             0
                                         </div>
                                         <div class="text-xs text-muted mt-2">
-                                            <span class="kpi-circle-badge">
-                                                Scheduled discussion
+                                            <span class="kpi-circle-badge" th:text="${kpi.totalRejectedOffers.message}">
+                                                Declined by candidates
                                             </span>
                                         </div>
                                     </div>
