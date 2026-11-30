@@ -13,6 +13,7 @@ import ph.com.tteh.dto.admin.AppUserResponse;
 import ph.com.tteh.dto.hris.ApplicantOfferResponse;
 import ph.com.tteh.dto.hris.ApplicantResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
+import ph.com.tteh.dto.settings.AppBranchResponse;
 import ph.com.tteh.dto.staff.EmployeeResponse;
 import ph.com.tteh.entity.staff.generalinfo.AppEmployeeProfile;
 import ph.com.tteh.enums.hris.ApplicantStatus;
@@ -66,10 +67,15 @@ public class PortalViewController {
     }
 
     @GetMapping(value = "/admin/user-management/add-user-account")
-    public String addUserAccountPage(HttpSession session, Model model) {
+    public String addUserAccountPage(HttpSession session, Model model) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
         this.setupPage(model, "admin", "Add User Account",
                 "Create user accounts, assign roles, and manage system access.");
         model.addAttribute("title",  "Add User Account | The Twigs");
+
+        List<AppBranchResponse> branches = portalFrontService.getShopBranches(uuid);
+        loggingService.info(uuid, this.getClass().getName(), "", "branches : " + branches);
+        model.addAttribute("branches", branches);
 
         return "pages/portal/admin/user-management/add/index";
     }
@@ -80,6 +86,10 @@ public class PortalViewController {
         this.setupPage(model, "admin", "Edit User Account",
                 "Modify user accounts, assign roles, and manage system access.");
         model.addAttribute("title",  "Edit User Account | The Twigs");
+
+        List<AppBranchResponse> branches = portalFrontService.getShopBranches(uuid);
+        loggingService.info(uuid, this.getClass().getName(), "", "branches : " + branches);
+        model.addAttribute("branches", branches);
 
         loggingService.info(uuid, this.getClass().getName(), "", "username : " + username);
         AppUserResponse user = portalFrontService.findByUsername(username);

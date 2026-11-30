@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 430 430" width="430" height="430" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;">
+    <defs>
+        <clipPath id="__lottie_element_6675">
+            <rect width="430" height="430" x="0" y="0"></rect>
+        </clipPath>
+        <clipPath id="__lottie_element_6677">
+            <path d="M0,0 L430,0 L430,430 L0,430z"></path>
+        </clipPath>
+        <clipPath id="__lottie_element_6682">
+            <path d="M0,0 L430,0 L430,430 L0,430z"></path>
+        </clipPath>
+        <g id="__lottie_element_6685">
+            <g transform="matrix(1,0,0,1,315,330)" opacity="1" style="display: block;">
+                <g opacity="1" transform="matrix(1,0,0,1,0,0)">
+                    <path fill="rgb(255,0,0)" fill-opacity="1" d=" M44.715999603271484,53.85900115966797 C60.165000915527344,41.01900100708008 70,21.658000946044922 70,0 C70,-38.65999984741211 38.65999984741211,-70 0,-70 C-38.65999984741211,-70 -70,-38.65999984741211 -70,0 C-70,21.656999588012695 -60.165000915527344,41.016998291015625 -44.71699905395508,53.856998443603516 C-32.5890007019043,63.9379997253418 -17.003000259399414,70 0,70 C17.00200080871582,70 32.5890007019043,63.93899917602539 44.715999603271484,53.85900115966797z"></path>
+                </g>
+            </g>
+        </g>
+        <filter id="__lottie_element_6697" filterUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
+            <feComponentTransfer in="SourceGraphic">
+                <feFuncA type="table" tableValues="1.0 0.0"></feFuncA>
+            </feComponentTransfer>
+        </filter>
+        <mask id="__lottie_element_6685_2" mask-type="alpha" maskUnits="userSpaceOnUse">
+            <g filter="url(#__lottie_element_6697)">
+                <rect width="430" height="430" x="0" y="0" fill="#ffffff" opacity="0"></rect>
+                <use xlink:href="#__lottie_element_6685"></use>
+            </g>
+        </mask>
+    </defs>
+    <g clip-path="url(#__lottie_element_6675)">
+        <g clip-path="url(#__lottie_element_6677)" transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block;">
+            <g mask="url(#__lottie_element_6685_2)" style="display: block;">
+                <g clip-path="url(#__lottie_element_6682)" transform="matrix(1,0,0,1,0,0)" opacity="1">
+                    <g transform="matrix(1,0,0,1,130,232.5)" opacity="1" style="display: block;">
+                        <g opacity="1" transform="matrix(1,0,0,1,0,0)">
+                            <path stroke-linecap="butt" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(18,19,49)" stroke-opacity="1" stroke-width="20" d=" M80,-62.5 C80,-62.5 -80,-127.5 -80,-127.5 C-80,-127.5 -80,-96.5 -80,-17.5 C-80,44.5 -80,62.5 -80,62.5 C-80,62.5 80,127.5 80,127.5 C80,127.5 80,100.5 80,28.5 C80,-40.5 80,-62.5 80,-62.5z"></path>
+                        </g>
+                    </g>
+                    <g transform="matrix(-1,0,0,1,290,232.5)" opacity="1" style="display: block;">
+                        <g opacity="1" transform="matrix(1,0,0,1,0,0)">
+                            <path stroke-linecap="butt" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(18,19,49)" stroke-opacity="1" stroke-width="20" d=" M-30.966999053955078,-107.58000183105469 C-30.966999053955078,-107.58000183105469 -80,-127.5 -80,-127.5 C-80,-127.5 -80,-85.5 -80,-28.5 C-80,24.5 -80,62.5 -80,62.5 C-80,62.5 80,127.5 80,127.5"></path>
+                        </g>
+                        <g opacity="1" transform="matrix(1,0,0,1,0,0)">
+                            <path stroke-linecap="butt" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(18,19,49)" stroke-opacity="1" stroke-width="20" d=" M80,-62.5 C80,-62.5 20.98900032043457,-86.4729995727539 20.98900032043457,-86.4729995727539"></path>
+                        </g>
+                    </g>
+                    <g transform="matrix(1,0,0,1,210,72.5)" opacity="1" style="display: block;">
+                        <g opacity="1" transform="matrix(1,0,0,1,0,0)">
+                            <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="primary" stroke="rgb(18,19,49)" stroke-opacity="1" stroke-width="20" d=" M-160,32.5 C-160,32.5 0,-32.5 0,-32.5 C0,-32.5 160,32.5 160,32.5"></path>
+                        </g>
+                    </g>
+                    <g transform="matrix(1,0,0,1,214.91500854492188,162.9759979248047)" opacity="1" style="display: block;">
+                        <g opacity="1" transform="matrix(1,0,0,1,0,0)">
+                            <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="secondary" stroke="rgb(8,168,138)" stroke-opacity="1" stroke-width="20" d=" M54.915000915527344,-17.281999588012695 C54.915000915527344,-17.281999588012695 -104.91500091552734,-82.22100067138672 -104.91500091552734,-82.22100067138672 C-104.91500091552734,-82.22100067138672 -54.9900016784668,-102.56600189208984 -54.9900016784668,-102.56600189208984 C-54.9900016784668,-102.56600189208984 104.91500091552734,-37.60200119018555 104.91500091552734,-37.60200119018555 C104.91500091552734,-37.60200119018555 104.91500091552734,-26.184999465942383 104.91500091552734,-7.97599983215332 C104.91500091552734,10.484000205993652 104.91500091552734,35.90399932861328 104.91500091552734,35.90399932861328 C104.91500091552734,35.90399932861328 79.91500091552734,66.06600189208984 79.91500091552734,66.06600189208984 C79.91500091552734,66.06600189208984 54.915000915527344,56.229000091552734 54.915000915527344,56.229000091552734 C54.915000915527344,56.229000091552734 54.915000915527344,29.924999237060547 54.915000915527344,11.02400016784668 C54.915000915527344,-6.744999885559082 54.915000915527344,-17.281999588012695 54.915000915527344,-17.281999588012695z"></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+            <g transform="matrix(1,0,0,1,315,330)" opacity="1" style="display: block;">
+                <g opacity="1" transform="matrix(1,0,0,1,0,0)">
+                    <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="4" class="secondary" stroke="rgb(8,168,138)" stroke-opacity="1" stroke-width="20" d=" M44.715999603271484,53.85900115966797 C60.165000915527344,41.01900100708008 70,21.658000946044922 70,0 C70,-38.65999984741211 38.65999984741211,-70 0,-70 C-38.65999984741211,-70 -70,-38.65999984741211 -70,0 C-70,21.656999588012695 -60.165000915527344,41.016998291015625 -44.71699905395508,53.856998443603516 C-32.5890007019043,63.9379997253418 -17.003000259399414,70 0,70 C17.00200080871582,70 32.5890007019043,63.93899917602539 44.715999603271484,53.85900115966797z"></path>
+                </g>
+            </g>
+            <g transform="matrix(1,0,0,1,304.3389892578125,320.70599365234375)" opacity="1" style="display: block;">
+                <g opacity="1" transform="matrix(1,0,0,1,0,0)">
+                    <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="secondary" stroke="rgb(8,168,138)" stroke-opacity="1" stroke-width="20" d=" M11.75100040435791,8.24899959564209 C11.75100040435791,8.24899959564209 -3.000999927520752,33.25 -3.000999927520752,33.25"></path>
+                </g>
+            </g>
+            <g transform="matrix(1,0,0,1,304.3389892578125,320.70599365234375)" opacity="1" style="display: block;">
+                <g opacity="1" transform="matrix(1,0,0,1,0,0)">
+                    <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" class="secondary" stroke="rgb(8,168,138)" stroke-opacity="1" stroke-width="20" d=" M11.75100040435791,8.24899959564209 C11.75100040435791,8.24899959564209 11.75100040435791,-31.75 11.75100040435791,-31.75"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

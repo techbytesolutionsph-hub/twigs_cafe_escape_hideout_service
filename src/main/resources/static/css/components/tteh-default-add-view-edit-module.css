@@ -867,3 +867,27 @@
 #employee-cred-username{
     margin-right: 40px !important;
 }
+
+.input-group-text {
+    background-color: var(--green-700) !important;
+    border-color: #102f22;
+    font-weight: 600;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+.input-group {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.input-group-text {
+    flex: 0 0 auto;
+}
+
+.input-group .form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+}

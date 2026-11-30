@@ -47,6 +47,10 @@ public class AppUser extends AuditableEntity {
     @Column(name = "last_login")
     private LocalDateTime lastLogin;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "branch_id")
+    private AppBranch branch;
+
     @JsonManagedReference
     @OneToMany(mappedBy = "appUser", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<AppUserRole> userRoles = new HashSet<>();

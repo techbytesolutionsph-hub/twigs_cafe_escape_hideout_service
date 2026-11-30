@@ -11,7 +11,10 @@ $(document).ready(function () {
 
         event.preventDefault();
 
-        validateFields("update-client-form")
+        // Validate all required fields first
+        if (!validateFields("update-client-form")) {
+            return;
+        }
 
         const $password = $('#user-password');
 
@@ -44,6 +47,7 @@ $(document).ready(function () {
             role: $("#user-role").val(),
             status: $("#user-status").val(),
             profileImageUrl: $("#clientPhotoPreview").attr("src") || "",
+            branchId: $("#user-branch").val()
         }
     }
 

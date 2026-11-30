@@ -101,7 +101,7 @@ button {
             var(--green-950)
     );
     color: #fff;
-    padding: 22px 15px;
+    padding: 22px 10px;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -2760,4 +2760,26 @@ td {
 .icon-empty-state div {
     font-size: 10px;
     font-weight: 500;
+}
+
+@media (max-width: 991.98px) {
+    .product-action-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .product-action-buttons a {
+        width: 100%;
+        margin-right: 0 !important;
+        margin-bottom: 10px;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+@media (min-width: 992px) {
+    .product-action-buttons {
+        width: auto;
+        flex-direction: row;
+    }
 }

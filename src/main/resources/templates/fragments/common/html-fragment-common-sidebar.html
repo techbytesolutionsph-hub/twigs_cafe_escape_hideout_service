@@ -41,23 +41,20 @@
 
             <!-- Menu & Inventory -->
             <div class="nav-group">
-                <a href="#menuInventorySubmenu" class="nav-link nav-toggle collapsed" data-toggle="collapse" aria-expanded="false" aria-controls="menuInventorySubmenu">
+                <a href="#menuInventorySubmenu" th:class="${nav == 'products'} ? 'nav-link nav-toggle collapsed active' : 'nav-link nav-toggle collapsed'" data-toggle="collapse" aria-expanded="false" aria-controls="menuInventorySubmenu">
                     <span class="ico"><i class="fa-solid fa-mug-hot"></i></span>
-                    <span class="nav-label">Menu &amp; Inventory</span>
+                    <span class="nav-label">Products &amp; Inventory</span>
                     <i class="fa-solid fa-chevron-down submenu-arrow"></i>
                 </a>
-                <div class="submenu" id="menuInventorySubmenu">
-                    <a href="#" class="submenu-link" data-page="Products">
+                <div id="menuInventorySubmenu" th:class="${nav == 'products'} ? 'submenu show' : 'submenu'">
+                    <a th:href="@{/app/portal/products}" class="submenu-link" data-page="Products">
                         <i class="fa-solid fa-mug-saucer"></i><span>Products</span>
                     </a>
-                    <a href="#" class="submenu-link" data-page="Categories">
-                        <i class="fa-solid fa-layer-group"></i><span>Categories</span>
-                    </a>
-                    <a href="#" class="submenu-link" data-page="Inventory / Stock">
+                    <a th:href="@{/app/portal/inventory-stock}" class="submenu-link" data-page="Inventory / Stock">
                         <i class="fa-solid fa-boxes-stacked"></i><span>Inventory / Stock</span>
                     </a>
-                    <a href="#" class="submenu-link" data-page="Stock Adjustments">
-                        <i class="fa-solid fa-sliders"></i><span>Stock Adjustments</span>
+                    <a th:href="@{/app/portal/categories}" class="submenu-link" data-page="Categories">
+                        <i class="fa-solid fa-layer-group"></i><span>Categories</span>
                     </a>
                 </div>
             </div>
@@ -266,7 +263,7 @@
                     <i class="fa-solid fa-chevron-down submenu-arrow"></i>
                 </a>
                 <div class="submenu" id="settingsSubmenu">
-                    <a href="#" class="submenu-link" data-page="General Settings">
+                    <a th:href="@{/app/portal/general-settings}" th:class="${nav == 'admin'} ? 'submenu-link active' : 'submenu-link'" data-page="General Settings">
                         <i class="fa-solid fa-sliders"></i><span>General Settings</span>
                     </a>
                     <a href="#" class="submenu-link" data-page="Voucher Settings">

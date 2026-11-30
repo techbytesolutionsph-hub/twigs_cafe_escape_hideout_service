@@ -209,6 +209,74 @@ $(document).ready(function() {
         `
     }
   });
+
+  $('#productsTable').DataTable({
+    pageLength: 5,
+    lengthMenu: [
+      [5, 10, 25, 50, 100],
+      [5, 10, 25, 50, 100]
+    ],
+    order: [[0, 'desc']],
+    language: {
+      emptyTable: `
+            <div class="icon-empty-state">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                <div>No product records found</div>
+            </div>
+        `
+    }
+  });
+
+  $('#itemsTable').DataTable({
+    pageLength: 5,
+    lengthMenu: [
+      [5, 10, 25, 50, 100],
+      [5, 10, 25, 50, 100]
+    ],
+    order: [[0, 'desc']],
+    language: {
+      emptyTable: `
+            <div class="icon-empty-state">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                <div>No item records found</div>
+            </div>
+        `
+    }
+  });
+
+  $('#shopBranchTable').DataTable({
+    pageLength: 5,
+    lengthMenu: [
+      [5, 10, 25, 50, 100],
+      [5, 10, 25, 50, 100]
+    ],
+    order: [[0, 'desc']],
+    language: {
+      emptyTable: `
+            <div class="icon-empty-state">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                <div>No shop branch records found</div>
+            </div>
+        `
+    }
+  });
+
+  $('#categoryTable').DataTable({
+    pageLength: 5,
+    lengthMenu: [
+      [5, 10, 25, 50, 100],
+      [5, 10, 25, 50, 100]
+    ],
+    order: [[0, 'desc']],
+    language: {
+      emptyTable: `
+            <div class="icon-empty-state">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                <div>No category records found</div>
+            </div>
+        `
+    }
+  });
   //
   // $('#interviewRecordsTable').DataTable({
   //   pageLength: 5,

@@ -261,12 +261,12 @@
                             <td data-label="Actions" >
                                 <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
                                     <a th:href="@{|/app/portal/hr-management/employee-management/view-employee?id=${employee.employeeId}|}"
-                                       class="btn-glossy-teal action-btn d-flex align-items-center">
-                                        <i class="bi bi-eye mr-1"></i> View
+                                       class="btn-glossy-teal action-btn d-flex align-items-center" data-tooltip="View Employee">
+                                        <i class="bi bi-eye"></i>
                                     </a>
                                     <a th:href="@{|/app/portal/hr-management/employee-management/edit-employee?id=${employee.employeeId}|}"
-                                       class="btn-glossy-teal action-btn d-flex align-items-center">
-                                        <i class="bi bi-pen mr-1"></i> Edit
+                                       class="btn-glossy-teal action-btn d-flex align-items-center" data-tooltip="Edit Employee">
+                                        <i class="bi bi-pen"></i>
                                     </a>
                                 </div>
                             </td>

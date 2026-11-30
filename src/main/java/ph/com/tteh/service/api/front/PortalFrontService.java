@@ -7,6 +7,7 @@ import ph.com.tteh.dto.hris.ApplicantOfferResponse;
 import ph.com.tteh.dto.hris.ApplicantResponse;
 import ph.com.tteh.dto.response.DashboardCardResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
+import ph.com.tteh.dto.settings.AppBranchResponse;
 import ph.com.tteh.dto.staff.EmployeeResponse;
 import ph.com.tteh.entity.staff.generalinfo.AppEmployeeProfile;
 import ph.com.tteh.enums.OfferStatus;
@@ -17,6 +18,7 @@ import ph.com.tteh.service.api.admin.UserAccountService;
 import ph.com.tteh.service.api.hris.ApplicantJobOfferService;
 import ph.com.tteh.service.api.hris.RecruitmentService;
 import ph.com.tteh.service.api.management.EmploymentRegistryService;
+import ph.com.tteh.service.api.settings.SettingsService;
 import ph.com.tteh.utils.LocalDateUtils;
 import ph.com.tteh.utils.ObjectUtils;
 
@@ -34,6 +36,7 @@ public class PortalFrontService {
     private final RecruitmentService recruitmentService;
     private final EmploymentRegistryService employmentRegistryService;
     private final ApplicantJobOfferService applicantJobOfferService;
+    private final SettingsService settingsService;
 
     public List<AppUserResponse> getAllUsers(){
         return userAccountService.getAllUsers();
@@ -73,6 +76,10 @@ public class PortalFrontService {
 
     public List<ApplicantOfferResponse> getApplicantOffers(String uuid) throws ServiceException {
         return applicantJobOfferService.getApplicantOffers(uuid);
+    }
+
+    public List<AppBranchResponse> getShopBranches(String uuid) throws ServiceException {
+        return settingsService.getShopBranches(uuid);
     }
 
     public DashboardMetricsResponse candidateKPIs() {

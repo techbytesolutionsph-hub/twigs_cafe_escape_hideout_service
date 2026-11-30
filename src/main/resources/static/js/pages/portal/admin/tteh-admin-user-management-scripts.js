@@ -39,6 +39,7 @@ $(document).ready(function () {
                 $('#viewUserPhoto').attr('src', response.profileImageUrl || '/images/default-profile.png');
                 $('#viewUsername').text(response.username || '-');
                 $('#viewUserEmail').text(response.email || '-');
+                $('#viewBranch').text(response.branch.branchName || '-');
 
                 const role = (response.role || 'UNASSIGNED')
                     .replaceAll('_', ' ')

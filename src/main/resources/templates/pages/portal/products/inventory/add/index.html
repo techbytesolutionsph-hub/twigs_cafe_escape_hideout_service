@@ -1,0 +1,242 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <th:block th:insert="~{fragments/common/html-fragment-default-meta :: meta}"></th:block>
+        <title th:text="${title}">Sample Page | The Twigs</title>
+        <th:block th:insert="~{fragments/common/html-fragment-common-css-links :: commoncss}"></th:block>
+        <link rel="stylesheet" th:href="@{/css/common/tteh-common-css-styles.css}"/>
+        <link th:href="@{/css/components/tteh-default-add-view-edit-module.css}" rel="stylesheet" type="text/css">
+    </head>
+    <body>
+        <div class="app">
+            <!-- Sidebar - START -->
+            <th:block th:insert="~{fragments/common/html-fragment-common-sidebar :: tteh-common-sidebar(${nav})}"></th:block>
+            <!-- Sidebar - END -->
+
+            <div class="mobile-overlay" id="overlay"></div>
+
+            <main class="main">
+                <!-- Navigation Bar - START -->
+                <th:block th:insert="~{fragments/common/html-fragment-common-navigation-bar :: tteh-common-navigation-bar}"></th:block>
+                <!-- Navigation Bar - END -->
+
+                <!-- Page Heading and Breadcrumbs - Start -->
+                <th:block th:insert="~{fragments/common/html-fragment-common-breadcrumbs-no-greetings :: staff-breadcrumb-section(${pageTitle}, ${pageSubTitle}, ${breadcrumbs})}"></th:block>
+                <!-- Page Heading and Breadcrumbs - End -->
+
+                <!-- Main Content - START -->
+<!--                <th:block th:insert="~{fragments/pages/portal/hr-admin/hr-management/management/add/html-fragment-add-employee :: hr-add-employee}"></th:block>-->
+                <form id="add-product-form" autocomplete="off" class="needs-validation">
+                    <div class="client-form-layout">
+                        <div class="client-form-main">
+                            <!-- Personal Information -->
+                            <section class="client-section-card mb-2">
+                                <div class="client-section-header">
+                                    <div class="section-icon">
+                                        <i class="bi bi-box-seam me-2"></i>
+                                    </div>
+                                    <div class="section-header-content">
+                                        <h3>Item Information</h3>
+                                        <p>Enter the item name, category, and basic details.</p>
+                                    </div>
+                                </div>
+                                <div class="client-section-body">
+                                    <div class="row px-2">
+                                        <div class="col-12 col-md-6 mt-2 mb-2">
+                                            <label for="pos-item-name" class="form-label text-sm fw-bold text-gray-700">Item Name<span class="required">*</span></label>
+                                            <input type="text" class="form-control text-sm" id="pos-item-name" placeholder="Enter item name" required>
+                                            <div class="invalid-feedback">
+                                                Please enter item name.
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6 mt-2 mb-2">
+                                            <label for="pos-product-sku" class="form-label text-sm fw-bold text-gray-700">SKU <small class="text-muted fw-normal">(Auto-Generated)</small></label>
+                                            <input type="text" class="form-control text-sm" id="pos-product-sku" placeholder="e.g., TWG-COF-0001" required>
+                                            <div class="invalid-feedback">
+                                                Please enter SKU.
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6 mt-2 mb-2">
+                                            <label for="pos-item-category" class="form-label text-sm fw-bold text-gray-800">Item Category<span class="required">*</span></label>
+                                            <select class="form-control text-sm variation-discount-type" id="pos-item-category" required>
+                                                <option value="" selected disabled>Select a category</option>
+                                                <option value="MALE">Male</option>
+                                                <option value="FEMALE">Female</option>
+                                            </select>
+                                            <div class="invalid-feedback">
+                                                Please select a category.
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6 mt-2 mb-2">
+                                            <label for="pos-product-unit" class="form-label text-sm fw-bold text-gray-800">Unit<span class="required">*</span></label>
+                                            <select class="form-control text-sm variation-discount-type" id="pos-product-unit" required>
+                                                <option value="" selected disabled>Select a unit</option>
+                                                <option value="PIECE">Piece (pc)</option>
+                                                <option value="GRAM">Gram (g)</option>
+                                                <option value="KILOGRAM">Kilogram (kg)</option>
+                                                <option value="VOLUME">Liter (L)</option>
+                                                <option value="VOLUME">Milliliter (ml)</option>
+                                                <option value="BOTTLE">Bottle (btl)</option>
+                                                <option value="BOX">Box (box)</option>
+                                                <option value="SACK">Sack (sk)</option>
+                                                <option value="PACK">Pack (pack)</option>
+                                                <option value="COMBO">Combo/Set (set)</option>
+                                            </select>
+                                            <div class="invalid-feedback">
+                                                Please select a unit.
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6 mt-2 mb-2">
+                                            <label for="pos-item-unit-cost" class="form-label text-sm fw-bold text-gray-700">Unit Cost<span class="required">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">₱</span>
+                                                <input type="number" class="form-control text-sm" id="pos-item-unit-cost" placeholder="0.00" min="0" step="0.01" required>
+                                            </div>
+                                            <div class="invalid-feedback">
+                                                Please enter item unit cost.
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6 mt-1 mb-2">
+                                            <label for="pos-item-expiration-date" class="text-sm fw-bold text-gray-700">Expiration Date<span class="required">*</span></label>
+                                            <div class="date-input-wrapper">
+                                                <input type="text" id="pos-item-expiration-date" class="form-control" placeholder="Select expiration date" required>
+                                                <i class="bi bi-calendar-event calendar-icon"></i>
+                                                <div class="invalid-feedback">
+                                                    Please select expiration date.
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-12 mt-2 mb-2">
+                                            <label for="pos-item-description" class="form-label text-sm fw-bold text-gray-700">Description</label>
+                                            <textarea class="form-control text-sm" id="pos-item-description" name="description" rows="4" placeholder="Enter item description"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="client-section-card mb-2">
+                                <div class="client-section-header">
+                                    <div class="section-icon">
+                                        <i class="bi bi-box-seam me-2"></i>
+                                    </div>
+                                    <div class="section-header-content">
+                                        <h3>Initial Branch Stock</h3>
+                                        <p>Configure opening quantities, initial stock cost, and reorder thresholds for the selected branch.</p>
+                                    </div>
+                                </div>
+                                <div class="client-section-body">
+                                    <div class="row px-2">
+                                        <div class="col-12 col-md-12 mt-2 mb-2">
+                                            <label for="pos-item-branch" class="form-label text-sm fw-bold text-gray-800">Branch<span class="required">*</span></label>
+                                            <select class="form-control text-sm variation-discount-type" id="pos-item-branch" required>
+                                                <option value="" selected disabled>Select a branch</option>
+                                                <option value="PAGBILAO">Pagbilao, Quezon Province</option>
+                                                <option value="LUCENA">Lucena City, Quezon Province</option>
+                                            </select>
+                                            <div class="invalid-feedback">
+                                                Please select a branch.
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6 mt-2 mb-2">
+                                            <label for="pos-product-opening-stock" class="form-label text-sm fw-bold text-gray-700">Opening Stock<span class="required">*</span></label>
+                                            <input type="number" class="form-control text-sm" id="pos-product-opening-stock" min="0" placeholder="0" required>
+                                            <div class="invalid-feedback">
+                                                Please enter opening stock.
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-md-6 mt-2 mb-2">
+                                            <label for="pos-product-low-stock" class="form-label text-sm fw-bold text-gray-700">Low Stock<span class="required">*</span></label>
+                                            <input type="number" class="form-control text-sm" id="pos-product-low-stock" min="0" placeholder="0" required>
+                                            <div class="invalid-feedback">
+                                                Please enter low stock.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="client-form-side">
+                            <section class="client-photo-card mb-4">
+                                <div class="client-photo-header">
+                                    <h3>Item Image</h3>
+                                    <p>Upload an image to identify the product in the directory.</p>
+                                </div>
+
+                                <div class="client-photo-body">
+                                    <div id="photoDropZone" class="photo-drop-zone">
+                                        <div id="photoPlaceholder" class="photo-placeholder">
+                                            <div class="photo-icon">
+                                                <i class="fa-solid fa-user"></i>
+                                            </div>
+
+                                            <div class="photo-upload-text">
+                                                Click to upload or drag and drop
+                                            </div>
+
+                                            <div class="photo-format">
+                                                JPG, PNG (Max. 1MB).<br>
+                                                Only your business can view it.
+                                            </div>
+                                        </div>
+
+                                        <img id="clientPhotoPreview" class="client-photo-preview" alt="Client photo preview">
+                                        <input type="file" id="clientPhoto" name="profileImage" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+                                    </div>
+
+                                    <button type="button" id="choosePhotoBtn" class="choose-photo-btn">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                        Choose File
+                                    </button>
+
+                                    <button type="button" id="removePhotoBtn" class="remove-photo-btn">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                        Remove photo
+                                    </button>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <div class="client-section-footer mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button type="button" class="btn btn-back fw-semibold"
+                                    id="back-product-btn"
+                                    data-url="/app/portal/products">
+                                <i class="fa-solid fa-arrow-left mr-2"></i>
+                                Back
+                            </button>
+
+                            <button type="button" class="btn btn-submit fw-semibold" id="create-product-btn">
+                                <i class="fa-solid fa-square-plus mr-2"></i> Create Item
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <!-- Main Content - END -->
+
+                <!-- Footer - START -->
+                <th:block th:insert="~{fragments/common/html-fragment-common-footer :: tteh-common-footer}"></th:block>
+                <!-- Footer - END -->
+            </main>
+
+        </div>
+
+        <th:block th:insert="~{fragments/common/html-fragment-common-js-scripts :: login-common-js}"></th:block>
+<!--        <script th:src="@{/js/pages/portal/hr-admin/hr-management/management/add/tteh-add-employee-scripts.js}" type="text/javascript"></script>-->
+    </body>
+</html>

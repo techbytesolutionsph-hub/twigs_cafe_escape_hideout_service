@@ -1,6 +1,7 @@
 package ph.com.tteh.dto.admin;
 
 import lombok.*;
+import ph.com.tteh.dto.settings.AppBranchResponse;
 import ph.com.tteh.enums.UserRole;
 import ph.com.tteh.enums.UserStatus;
 
@@ -27,4 +28,5 @@ public class AppUserResponse {
     private String createdBy;
     private LocalDateTime updatedAt;
     private String updatedBy;
+    private AppBranchResponse branch;
 }

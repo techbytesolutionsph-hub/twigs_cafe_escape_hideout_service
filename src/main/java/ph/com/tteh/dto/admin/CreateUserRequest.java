@@ -61,4 +61,11 @@ public class CreateUserRequest {
             }
     )
     private UserStatus status;
+
+    @Schema(
+            description = "Unique identifier of the shop branch",
+            example = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
+    private Long branchId;
 }

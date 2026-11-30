@@ -1,0 +1,153 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="general-settings-main(branches)">
+        <!-- General Settings - START -->
+        <section class="default-card css-default-card">
+            <div class="css-default-card-header mb-2">
+                <div class="section-title">
+                    <div class="section-title-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <h2>Branch Directory</h2>
+                        <p>Manage branch locations, business details, and operational status.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center ml-md-auto product-action-buttons">
+                    <button class="btn-glossy-teal mr-2 mb-2 mb-md-0"
+                            data-tooltip="Add Shop Branch"
+                            data-bs-toggle="modal"
+                            th:attr="data-bs-target='#addShopBranchModal'"
+                            id="add-shop-branch-btn">
+                        <i class="bi bi-plus-circle mr-2"></i> Add Shop Branch
+                    </button>
+                </div>
+            </div>
+            <div class="reports-table-wrapper">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="shopBranchTable">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Branch Code</th>
+                            <th>Branch Name</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="branch : ${branches}">
+                                <td data-label="ID" th:text="${branch.branchId}"></td>
+                                <td data-label="Branch Code" th:text="${branch.branchCode}"></td>
+                                <td data-label="Branch Name" th:text="${branch.branchName}"></td>
+                                <td data-label="Address" th:text="${branch.address}"></td>
+                                <td data-label="Status">
+                                    <span class="status-badge badge-active" th:if="${branch.isActive}">
+                                        <i class="bi bi-check-circle-fill mr-1"></i> Active
+                                    </span>
+                                    <span class="status-badge badge-inactive" th:unless="${branch.isActive}">
+                                        <i class="bi bi-pause-circle-fill mr-1"></i> Inactive
+                                    </span>
+                                </td>
+                                <td data-label="Actions">
+                                    <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
+                                        <button type="button"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center view-user-btn"
+                                                data-tooltip="View Branch"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#viewShopBranchModal"
+                                                th:data-username="${branch.branchCode}">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <button type="button"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center view-user-btn"
+                                                data-tooltip="Edit Branch"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#editShopBranchModal"
+                                                th:data-username="${branch.branchCode}">
+                                            <i class="bi bi-pen"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal fade add-shop-branch-modal" id="addShopBranchModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-md modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content border-0 rounded-4 shadow">
+                    <!-- Header -->
+                    <div class="modal-header border-0 px-4 pt-4 pb-2">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="section-title-icon flex-shrink-0">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title fw-bold text-teal">
+                                    Add Shop Branch
+                                </h5>
+                                <p class="text-muted text-xxsmall mb-0 mt-1">
+                                    Register a new branch location and configure its business details.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="modal-body px-4 pt-3 pb-4">
+                        <form class="addShopBranchForm">
+                            <div class="row px-2">
+                                <div class="col-12 col-md-12 mt-2 mb-2">
+                                    <label for="tteh-branch-name" class="form-label text-sm fw-bold text-gray-700">Branch Name<span class="required">*</span></label>
+                                    <input type="text" class="form-control text-sm" id="tteh-branch-name" placeholder="e.g. Pagbilao Branch" required>
+                                    <div class="invalid-feedback">
+                                        Please enter branch name.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-12 mt-2 mb-2">
+                                    <label for="tteh-branch-address" class="form-label text-sm fw-bold text-gray-700">Branch Address<span class="required">*</span></label>
+                                    <input type="text" class="form-control text-sm" id="tteh-branch-address" placeholder="e.g. Brgy. Talipan Pagbilao Quezon Province" required>
+                                    <div class="invalid-feedback">
+                                        Please enter a valid branch address.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="button"
+                                        class="btn-glossy-cancel d-flex align-items-center"
+                                        data-bs-dismiss="modal">
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Cancel
+                                </button>
+
+                                <a th:href="@{/api/v1/settings/create-shop-branch}"
+                                   class="btn-glossy-teal d-flex align-items-center submit-btn text-decoration-none"
+                                   id="submit-btn"
+                                   data-method="POST">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Create Shop Branch
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- General Settings - END -->
+    </div>
+</html>

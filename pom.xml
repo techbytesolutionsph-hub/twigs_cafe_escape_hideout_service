@@ -129,6 +129,13 @@
             <artifactId>cloudinary-http44</artifactId>
             <version>1.39.0</version>
         </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.github.anastaciocintra/escpos-coffee -->
+        <dependency>
+            <groupId>com.github.anastaciocintra</groupId>
+            <artifactId>escpos-coffee</artifactId>
+            <version>4.1.0</version>
+        </dependency>
     </dependencies>
 
     <build>

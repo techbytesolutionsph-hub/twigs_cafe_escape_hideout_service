@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ph.com.tteh.dto.admin.AppUserResponse;
 import ph.com.tteh.dto.admin.CreateUserRequest;
 import ph.com.tteh.dto.response.CommonResponse;
+import ph.com.tteh.dto.settings.AppBranchResponse;
 import ph.com.tteh.entity.staff.generalinfo.AppEmployeeProfile;
 import ph.com.tteh.entity.staff.timesheet.AppWeeklyTimesheet;
 import ph.com.tteh.entity.user.*;
@@ -20,6 +21,7 @@ import ph.com.tteh.enums.TimesheetStatus;
 import ph.com.tteh.enums.UserRole;
 import ph.com.tteh.enums.UserStatus;
 import ph.com.tteh.exception.ServiceException;
+import ph.com.tteh.repository.settings.AppBranchRepository;
 import ph.com.tteh.repository.user.*;
 import ph.com.tteh.service.db.SequenceGeneratorService;
 import ph.com.tteh.service.security.PortalUserDetails;
@@ -40,6 +42,7 @@ public class UserAccountService {
     private final AppRoleMappingRepository appRoleMappingRepository;
     private final AppRolePermissionRepository appRolePermissionRepository;
     private final AppPermissionRepository appPermissionRepository;
+    private final AppBranchRepository appBranchRepository;
     private final SequenceGeneratorService sequenceGeneratorService;
     private final PasswordGeneratorService passwordGeneratorService;
     private final IdGeneratorUtils idGeneratorUtils;
@@ -75,6 +78,14 @@ public class UserAccountService {
         appUser.setStatus(request.getStatus());
         appUser.setProfileImageUrl(request.getProfileImageUrl());
         appUser.setActive(true);
+
+        AppBranch appBranch = appBranchRepository.findById(request.getBranchId()).orElse(null);
+        if (appBranch == null) {
+            loggingService.error(uuid, getClass().getName(), "Store branch not exists.", HttpStatus.NOT_FOUND.value());
+            throw new ServiceException(HttpStatus.NOT_FOUND.value(), "Store branch not exists.");
+        }
+
+        appUser.setBranch(appBranch);
 
         /* Create User Role */
         AppUserRole appUserRole = AppUserRole.builder()
@@ -146,6 +157,15 @@ public class UserAccountService {
 
         AppUserResponse response = ObjectUtils.copyAs(appUser, AppUserResponse.class);
 
+        AppBranchResponse branch = new AppBranchResponse();
+        branch.setBranchId(appUser.getBranch().getBranchId());
+        branch.setBranchName(appUser.getBranch().getBranchName());
+        branch.setBranchCode(appUser.getBranch().getBranchCode());
+        branch.setAddress(appUser.getBranch().getAddress());
+        branch.setIsActive(appUser.getBranch().isActive());
+
+        response.setBranch(branch);
+
         if (appUser.getUserRoles() != null) {
             appUser.getUserRoles().stream()
                     .findFirst()
@@ -198,6 +218,14 @@ public class UserAccountService {
         appUser.setLastPassword(request.getPassword());
         appUser.setStatus(request.getStatus());
         appUser.setProfileImageUrl(request.getProfileImageUrl());
+
+        AppBranch appBranch = appBranchRepository.findById(request.getBranchId()).orElse(null);
+        if (appBranch == null) {
+            loggingService.error(uuid, getClass().getName(), "Store branch not exists.", HttpStatus.NOT_FOUND.value());
+            throw new ServiceException(HttpStatus.NOT_FOUND.value(), "Store branch not exists.");
+        }
+
+        appUser.setBranch(appBranch);
 
         /* Get current role */
         AppUserRole appUserRole = appUser.getUserRoles()

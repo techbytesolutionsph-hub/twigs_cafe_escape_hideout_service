@@ -38,6 +38,7 @@ $(document).ready(function () {
         const callback = "/app/portal/admin/user-management";
 
         let request = buildRequest();
+        console.log(request);
 
         submitRequest(request, url, method, callback);
     });
@@ -50,6 +51,7 @@ $(document).ready(function () {
             role: $("#user-role").val(),
             status: $("#user-status").val(),
             profileImageUrl: $("#clientPhotoPreview").attr("src") || "",
+            branchId: $("#user-branch").val()
         }
     }
 

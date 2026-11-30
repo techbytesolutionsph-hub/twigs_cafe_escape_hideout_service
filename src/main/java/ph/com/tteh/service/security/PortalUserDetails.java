@@ -4,10 +4,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import ph.com.tteh.entity.staff.generalinfo.AppEmployeeProfile;
-import ph.com.tteh.entity.user.AppPermission;
-import ph.com.tteh.entity.user.AppRolePermission;
-import ph.com.tteh.entity.user.AppUser;
-import ph.com.tteh.entity.user.AppUserRole;
+import ph.com.tteh.entity.user.*;
 import ph.com.tteh.enums.Gender;
 import ph.com.tteh.enums.UserRole;
 
@@ -22,7 +19,10 @@ public class PortalUserDetails implements UserDetails {
     private final String staffFullName;
     private final String employeeId;
     private final String profileImageUrl;
-    private String position;
+    private final String position;
+    private final String branchCode;
+    private final String branchName;
+    private final Long branchId;
 
     public PortalUserDetails(AppUser user) {
         this.user = user;
@@ -55,6 +55,18 @@ public class PortalUserDetails implements UserDetails {
                 : "Unassigned";
 
         this.profileImageUrl = this.resolveProfileImage(staff);
+
+        this.branchCode = user.getBranch() != null
+                ? user.getBranch().getBranchCode()
+                : null;
+
+        this.branchId = user.getBranch() != null
+                ? user.getBranch().getBranchId()
+                : null;
+
+        this.branchName = user.getBranch() != null
+                ? user.getBranch().getBranchName()
+                : null;
     }
 
     public AppEmployeeProfile getAppEmployeeProfile() {
@@ -166,5 +178,21 @@ public class PortalUserDetails implements UserDetails {
 
     public String getPosition() {
         return position;
+    }
+
+    public AppBranch getBranch() {
+        return user.getBranch();
+    }
+
+    public Long getBranchId() {
+        return branchId;
+    }
+
+    public String getBranchName() {
+        return branchName;
+    }
+
+    public String getBranchCode() {
+        return branchCode;
     }
 }
