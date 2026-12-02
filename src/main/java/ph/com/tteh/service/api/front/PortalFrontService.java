@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import ph.com.tteh.dto.admin.AppUserResponse;
 import ph.com.tteh.dto.hris.ApplicantOfferResponse;
 import ph.com.tteh.dto.hris.ApplicantResponse;
+import ph.com.tteh.dto.product.AppSupplierResponse;
+import ph.com.tteh.dto.product.ProductCategoryResponse;
 import ph.com.tteh.dto.response.DashboardCardResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
 import ph.com.tteh.dto.settings.AppBranchResponse;
@@ -18,6 +20,7 @@ import ph.com.tteh.service.api.admin.UserAccountService;
 import ph.com.tteh.service.api.hris.ApplicantJobOfferService;
 import ph.com.tteh.service.api.hris.RecruitmentService;
 import ph.com.tteh.service.api.management.EmploymentRegistryService;
+import ph.com.tteh.service.api.product.ProductInventoryService;
 import ph.com.tteh.service.api.settings.SettingsService;
 import ph.com.tteh.utils.LocalDateUtils;
 import ph.com.tteh.utils.ObjectUtils;
@@ -36,6 +39,7 @@ public class PortalFrontService {
     private final RecruitmentService recruitmentService;
     private final EmploymentRegistryService employmentRegistryService;
     private final ApplicantJobOfferService applicantJobOfferService;
+    private final ProductInventoryService productInventoryService;
     private final SettingsService settingsService;
 
     public List<AppUserResponse> getAllUsers(){
@@ -80,6 +84,14 @@ public class PortalFrontService {
 
     public List<AppBranchResponse> getShopBranches(String uuid) throws ServiceException {
         return settingsService.getShopBranches(uuid);
+    }
+
+    public List<ProductCategoryResponse> getAllProductCategories() {
+        return productInventoryService.getAllProductCategories();
+    }
+
+    public List<AppSupplierResponse> getAllProductSuppliers() {
+        return productInventoryService.getAllProductSuppliers();
     }
 
     public DashboardMetricsResponse candidateKPIs() {

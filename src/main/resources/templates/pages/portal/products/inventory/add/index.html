@@ -32,7 +32,7 @@
 
                 <!-- Main Content - START -->
 <!--                <th:block th:insert="~{fragments/pages/portal/hr-admin/hr-management/management/add/html-fragment-add-employee :: hr-add-employee}"></th:block>-->
-                <form id="add-product-form" autocomplete="off" class="needs-validation">
+                <form class="addItemForm">
                     <div class="client-form-layout">
                         <div class="client-form-main">
                             <!-- Personal Information -->
@@ -68,8 +68,10 @@
                                             <label for="pos-item-category" class="form-label text-sm fw-bold text-gray-800">Item Category<span class="required">*</span></label>
                                             <select class="form-control text-sm variation-discount-type" id="pos-item-category" required>
                                                 <option value="" selected disabled>Select a category</option>
-                                                <option value="MALE">Male</option>
-                                                <option value="FEMALE">Female</option>
+                                                <option th:each="category : ${categories}"
+                                                        th:value="${category.categoryCode}"
+                                                        th:text="${category.categoryName}">
+                                                </option>
                                             </select>
                                             <div class="invalid-feedback">
                                                 Please select a category.
@@ -110,7 +112,7 @@
                                         <div class="col-12 col-md-6 mt-1 mb-2">
                                             <label for="pos-item-expiration-date" class="text-sm fw-bold text-gray-700">Expiration Date<span class="required">*</span></label>
                                             <div class="date-input-wrapper">
-                                                <input type="text" id="pos-item-expiration-date" class="form-control" placeholder="Select expiration date" required>
+                                                <input type="text" name="expirationDate" id="pos-item-expiration-date" class="form-control" placeholder="Select expiration date" required>
                                                 <i class="bi bi-calendar-event calendar-icon"></i>
                                                 <div class="invalid-feedback">
                                                     Please select expiration date.
@@ -142,8 +144,10 @@
                                             <label for="pos-item-branch" class="form-label text-sm fw-bold text-gray-800">Branch<span class="required">*</span></label>
                                             <select class="form-control text-sm variation-discount-type" id="pos-item-branch" required>
                                                 <option value="" selected disabled>Select a branch</option>
-                                                <option value="PAGBILAO">Pagbilao, Quezon Province</option>
-                                                <option value="LUCENA">Lucena City, Quezon Province</option>
+                                                <option th:each="branch : ${branches}"
+                                                        th:value="${branch.branchId}"
+                                                        th:text="${branch.branchName}">
+                                                </option>
                                             </select>
                                             <div class="invalid-feedback">
                                                 Please select a branch.
@@ -215,13 +219,13 @@
                     <div class="client-section-footer mb-4">
                         <div class="d-flex justify-content-between align-items-center">
                             <button type="button" class="btn btn-back fw-semibold"
-                                    id="back-product-btn"
-                                    data-url="/app/portal/products">
+                                    id="back-item-btn"
+                                    data-url="/app/portal/inventory-stock">
                                 <i class="fa-solid fa-arrow-left mr-2"></i>
                                 Back
                             </button>
 
-                            <button type="button" class="btn btn-submit fw-semibold" id="create-product-btn">
+                            <button type="button" class="btn btn-submit fw-semibold create-item-btn" id="create-item-btn">
                                 <i class="fa-solid fa-square-plus mr-2"></i> Create Item
                             </button>
                         </div>
@@ -238,5 +242,77 @@
 
         <th:block th:insert="~{fragments/common/html-fragment-common-js-scripts :: login-common-js}"></th:block>
 <!--        <script th:src="@{/js/pages/portal/hr-admin/hr-management/management/add/tteh-add-employee-scripts.js}" type="text/javascript"></script>-->
+        <script>
+            $(document).ready(function () {
+                initializeDatePicker(
+                    '.addItemForm [name="expirationDate"]',
+                    "Select expiration date"
+                );
+
+                /* Initialized Image Upload */
+                initializeClientPhotoUpload();
+
+                // Remove validation error when field has a value
+                $(document).on('input change', '.addItemForm input[required], .addItemForm select[required]', function () {
+
+                    const field = $(this);
+                    const value = field.val();
+
+                    const isEmpty = value === null || value.toString().trim() === '';
+
+                    field.toggleClass('is-invalid', isEmpty);
+                    field.toggleClass('is-valid', !isEmpty);
+
+                    // Show or hide the corresponding error message
+                    field.closest('.col-12')
+                        .find('.invalid-feedback')
+                        .first()
+                        .toggle(isEmpty);
+                });
+
+                $(document).on('click', '.create-item-btn', function (event) {
+                    event.preventDefault();
+
+                    let isValid = true;
+                    const form = $('.addItemForm');
+
+                    form.find('[required]').each(function () {
+                        const field = $(this);
+                        const value = field.val();
+
+                        const invalid = value === null || value.toString().trim() === '';
+
+                        field.toggleClass('is-invalid', invalid);
+                        field.toggleClass('is-valid', !invalid);
+
+                        field.closest('.col-12')
+                            .find('.invalid-feedback')
+                            .first()
+                            .toggle(invalid);
+
+                        if (invalid) isValid = false;
+                    });
+
+                    if (!isValid) return;
+
+                    console.log('Form is valid.');
+                });
+
+                $('#back-item-btn').on('click', function (e) {
+                    e.preventDefault();
+
+                    const url = $(this).data('url');
+                    console.log(url);
+
+                    showConfirmPopup(
+                        'Leave this page?',
+                        'Your unsaved product data will be lost.',
+                        function () {
+                            window.location.href = url;
+                        }
+                    );
+                });
+            });
+        </script>
     </body>
 </html>

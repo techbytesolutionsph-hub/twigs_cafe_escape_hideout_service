@@ -1,0 +1,151 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="product-category-main(categories)">
+        <!-- Product Category - START -->
+        <section class="default-card css-default-card">
+            <div class="css-default-card-header mb-2">
+                <div class="section-title">
+                    <div class="section-title-icon">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <div>
+                        <h2>Product Category</h2>
+                        <p>Group your drinks, food, and other café offerings by category.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center ml-md-auto product-action-buttons">
+                    <button class="btn-glossy-teal mr-2 mb-2 mb-md-0"
+                            data-tooltip="Add Category"
+                            data-bs-toggle="modal"
+                            th:attr="data-bs-target='#addCategoryModal'"
+                            id="add-product-category-btn">
+                        <i class="bi bi-plus-circle mr-2"></i> Add Category
+                    </button>
+                </div>
+            </div>
+            <div class="reports-table-wrapper">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="categoryTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Category Code</th>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Linked products</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="category : ${categories}">
+                                <td data-label="ID" th:text="${category.id}"></td>
+                                <td data-label="Category Code" th:text="${category.categoryCode}"></td>
+                                <td data-label="Category Name" th:text="${category.categoryName}"></td>
+                                <td data-label="Description" th:text="${category.description}"></td>
+                                <td data-label="Linked Items" th:text="${category.linkedItemsCount}"></td>
+                                <td data-label="Status">
+                                    <span class="status-badge badge-active" th:if="${category.active}">
+                                        <i class="bi bi-check-circle-fill mr-1"></i> Active
+                                    </span>
+                                    <span class="status-badge badge-inactive" th:unless="${category.active}">
+                                        <i class="bi bi-pause-circle-fill mr-1"></i> Inactive
+                                    </span>
+                                </td>
+                                <td data-label="Actions">
+                                    <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
+                                        <button type="button"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center view-category-btn"
+                                                data-tooltip="View Category"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#viewCategoryModal"
+                                                th:data-username="${category.id}">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <button type="button"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center view-category-btn"
+                                                data-tooltip="Edit Category"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#editCategoryModal"
+                                                th:data-username="${category.id}">
+                                            <i class="bi bi-pen"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal fade add-category-modal" id="addCategoryModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-md modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content border-0 rounded-4 shadow">
+                    <!-- Header -->
+                    <div class="modal-header border-0 px-4 pt-4 pb-2">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="section-title-icon flex-shrink-0">
+                                <i class="bi bi-tags"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title fw-bold text-teal">
+                                    Add Product Category
+                                </h5>
+                                <p class="text-muted text-xxsmall mb-0 mt-1">
+                                    Create a category to organize your café products.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="modal-body px-4 pt-3 pb-4">
+                        <form class="addProductCategoryForm">
+                            <div class="row px-2">
+                                <div class="col-12 col-md-12 mt-2 mb-2">
+                                    <label for="pos-category-name" class="form-label text-sm fw-bold text-gray-700">Category Name<span class="required">*</span></label>
+                                    <input type="text" class="form-control text-sm" id="pos-category-name" placeholder="Enter category name" required>
+                                    <div class="invalid-feedback">
+                                        Please enter category name.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-12 mt-2 mb-2">
+                                    <label for="pos-category-description" class="form-label text-sm fw-bold text-gray-700">Description</label>
+                                    <textarea class="form-control text-sm" id="pos-category-description" name="description" rows="4" placeholder="Enter category description"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="button"
+                                        class="btn-glossy-cancel d-flex align-items-center"
+                                        data-bs-dismiss="modal">
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Cancel
+                                </button>
+
+                                <a th:href="@{/api/v1/product-inventory/create-category}"
+                                   class="btn-glossy-teal d-flex align-items-center submit-btn text-decoration-none"
+                                   data-method="POST">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Add Category
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Product Category - END -->
+    </div>
+</html>

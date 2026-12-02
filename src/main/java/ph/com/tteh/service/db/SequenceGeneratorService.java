@@ -51,4 +51,8 @@ public class SequenceGeneratorService {
         return getNextSequence(String.format("%s.job_order_id_seq", schemaPropertiesConfig.getSchema()));
     }
 
+    public long getSupplierIdNextSequence() throws ServiceException {
+        return getNextSequence(String.format("%s.supplier_id_seq", schemaPropertiesConfig.getSchema()));
+    }
+
 }

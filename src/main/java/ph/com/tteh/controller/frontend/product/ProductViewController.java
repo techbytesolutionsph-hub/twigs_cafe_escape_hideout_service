@@ -5,11 +5,22 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import ph.com.tteh.dto.product.AppSupplierResponse;
+import ph.com.tteh.dto.product.ProductCategoryResponse;
+import ph.com.tteh.dto.settings.AppBranchResponse;
+import ph.com.tteh.exception.ServiceException;
+import ph.com.tteh.service.api.front.PortalFrontService;
+import ph.com.tteh.service.util.uuid.GenerateUUIDService;
+
+import java.util.List;
 
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/app/portal")
 public class ProductViewController {
+
+    private final PortalFrontService portalFrontService;
+    private final GenerateUUIDService generateUUIDService;
 
     @GetMapping(value = "/products")
     public String productDashboardPage(Model model) {
@@ -20,9 +31,19 @@ public class ProductViewController {
     }
 
     @GetMapping(value = "/products/add-product")
-    public String addProductPage(Model model) {
+    public String addProductPage(Model model) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
         this.setupPage(model, "products", "New Product",
                 "Add and configure products in your catalog.");
+
+        List<ProductCategoryResponse> categories = portalFrontService.getAllProductCategories();
+        model.addAttribute("categories", categories);
+
+        List<AppSupplierResponse> suppliers = portalFrontService.getAllProductSuppliers();
+        model.addAttribute("suppliers", suppliers);
+
+        List<AppBranchResponse> branches = portalFrontService.getShopBranches(uuid);
+        model.addAttribute("branches", branches);
 
         return "pages/portal/products/product/add/index";
     }
@@ -31,6 +52,9 @@ public class ProductViewController {
     public String categoryPage(Model model) {
         this.setupPage(model, "products", "Product Categories",
                 "Manage categories for your café products.");
+
+        List<ProductCategoryResponse> categories = portalFrontService.getAllProductCategories();
+        model.addAttribute("categories", categories);
 
         return "pages/portal/products/category/index";
     }
@@ -44,11 +68,29 @@ public class ProductViewController {
     }
 
     @GetMapping(value = "/inventory-stock/add-inventory-item")
-    public String addItemPage(Model model) {
+    public String addItemPage(Model model) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
         this.setupPage(model, "inventory", "New Inventory Item",
                 "Add and configure ingredients, supplies, and stock items for your branches.");
 
+        List<ProductCategoryResponse> categories = portalFrontService.getAllProductCategories();
+        model.addAttribute("categories", categories);
+
+        List<AppBranchResponse> branches = portalFrontService.getShopBranches(uuid);
+        model.addAttribute("branches", branches);
+
         return "pages/portal/products/inventory/add/index";
+    }
+
+    @GetMapping(value = "/suppliers")
+    public String suppliersPage(Model model) {
+        this.setupPage(model, "products", "Product/Item Suppliers",
+                "Manage suppliers and their associated products and inventory items.");
+
+        List<AppSupplierResponse> suppliers = portalFrontService.getAllProductSuppliers();
+        model.addAttribute("suppliers", suppliers);
+
+        return "pages/portal/products/supplier/index";
     }
 
     private void setupPage(Model model, String nav, String pageTitle, String pageSubTitle) {

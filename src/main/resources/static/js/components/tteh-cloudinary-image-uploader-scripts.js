@@ -92,7 +92,8 @@ function initializeClientPhotoUpload() {
 
         uploadedPhoto = {
             secure_url: data.secure_url,
-            public_id: data.public_id
+            public_id: data.public_id,
+            original_filename: file.name
         };
 
         $profileImageUrl.val(data.secure_url);

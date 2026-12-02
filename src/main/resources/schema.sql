@@ -8,6 +8,11 @@ CREATE SEQUENCE IF NOT EXISTS the_twigs_escape_hideout_db.job_order_id_seq
     START WITH 1
     INCREMENT BY 1;
 
+CREATE SEQUENCE IF NOT EXISTS the_twigs_escape_hideout_db.supplier_id_seq
+    START WITH 1
+    INCREMENT BY 1;
+
+
 -- =====================================================
 -- THE TWIGS ROLE-PERMISSION MAPPING
 -- Insert only if the role + permission combination

@@ -1,0 +1,220 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="product-supplier-main(suppliers)">
+        <!-- Product Supplier - START -->
+        <section class="default-card css-default-card">
+            <div class="css-default-card-header mb-2">
+                <div class="section-title">
+                    <div class="section-title-icon">
+                        <i class="fa-solid fa-truck-field"></i>
+                    </div>
+                    <div>
+                        <h2>Product/Item Suppliers</h2>
+                        <p>Manage supplier details, contact information, and product sourcing.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center ml-md-auto product-action-buttons">
+                    <button class="btn-glossy-teal mr-2 mb-2 mb-md-0"
+                            data-tooltip="Add Supplier"
+                            data-bs-toggle="modal"
+                            th:attr="data-bs-target='#addSupplierModal'"
+                            id="add-supplier-btn">
+                        <i class="bi bi-plus-circle mr-2"></i> Add Supplier
+                    </button>
+                </div>
+            </div>
+            <div class="reports-table-wrapper">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="supplierTable">
+                        <thead>
+                            <tr>
+                                <th>Supplier Code</th>
+                                <th>Supplier Name</th>
+                                <th>Owner Details</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="supplier : ${suppliers}">
+                                <td data-label="Supplier Code" th:text="${supplier.supplierCode}"></td>
+                                <td data-label="Supplier Name" th:text="${supplier.supplierName}"></td>
+                                <td data-label="Owner Details">
+                                    <div class="d-flex align-items-center">
+                                        <!-- Profile Image -->
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center me-2"
+                                             style="width:45px;height:45px;background:#e8f5f1;color:#008f78;">
+                                            <i class="bi bi-person-fill fs-4"></i>
+                                        </div>
+
+                                        <!-- Employee Details -->
+                                        <div>
+                                            <div class="fw-bold text-dark"
+                                                 th:text="${supplier.contactPerson}">
+                                                Maria Santos
+                                            </div>
+
+                                            <div class="text-muted small"
+                                                 th:text="${supplier.email}">
+                                                glennmark.anduiza@thetwigs.com
+                                            </div>
+
+                                            <div class="text-muted small"
+                                                 th:text="${supplier.phoneNumber}">
+                                                0917-123-4567
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-label="Status">
+                                    <span class="status-badge badge-active" th:if="${supplier.active}">
+                                        <i class="bi bi-check-circle-fill mr-1"></i> Active
+                                    </span>
+                                    <span class="status-badge badge-inactive" th:unless="${supplier.active}">
+                                        <i class="bi bi-pause-circle-fill mr-1"></i> Inactive
+                                    </span>
+                                </td>
+                                <td data-label="Actions">
+                                    <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
+                                        <button type="button"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center view-supplier-btn"
+                                                data-tooltip="View Supplier"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#viewSupplierModal"
+                                                th:data-username="${supplier.supplierCode}">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <button type="button"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center view-supplier-btn"
+                                                data-tooltip="Edit Supplier"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#editSupplierModal"
+                                                th:data-username="${supplier.supplierCode}">
+                                            <i class="bi bi-pen"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal fade add-supplier-modal" id="addSupplierModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-md modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content border-0 rounded-4 shadow">
+                    <!-- Header -->
+                    <div class="modal-header border-0 px-4 pt-4 pb-2">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="section-title-icon flex-shrink-0">
+                                <i class="bi bi-truck"></i>
+                            </div>
+                            <div>
+                                <h5 class="modal-title fw-bold text-teal">
+                                    Add Product/Item Supplier
+                                </h5>
+                                <p class="text-muted text-xxsmall mb-0 mt-1">
+                                    Add a supplier to manage your café product and inventory purchases.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="modal-body px-4 pt-3 pb-4">
+                        <form class="addSupplierForm">
+                            <div class="row px-2">
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-supplier-name" class="form-label text-sm fw-bold text-gray-700">Supplier Name<span class="required">*</span></label>
+                                    <input type="text" class="form-control text-sm" id="pos-supplier-name" placeholder="Enter supplier name" required>
+                                    <div class="invalid-feedback">
+                                        Please enter supplier name.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-supplier-contact-person" class="form-label text-sm fw-bold text-gray-700">Contact Person<span class="required">*</span></label>
+                                    <input type="text" class="form-control text-sm" id="pos-supplier-contact-person" placeholder="Enter contact person" required>
+                                    <div class="invalid-feedback">
+                                        Please enter contact person.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-12 mt-2 mb-2">
+                                    <label for="pos-supplier-address" class="form-label text-sm fw-bold text-gray-700">Supplier Address<span class="required">*</span></label>
+                                    <input type="text" class="form-control text-sm" id="pos-supplier-address" placeholder="Enter supplier address" required>
+                                    <div class="invalid-feedback">
+                                        Please enter supplier address.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-supplier-email" class="form-label text-sm fw-bold text-gray-700">Email<span class="required">*</span></label>
+                                    <input type="text" class="form-control text-sm" id="pos-supplier-email" placeholder="Enter supplier email" required>
+                                    <div class="invalid-feedback">
+                                        Please enter supplier email.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-supplier-phone-no" class="form-label text-sm fw-bold text-gray-700">Phone<span class="required">*</span></label>
+                                    <input type="text" class="form-control text-sm" id="pos-supplier-phone-no" placeholder="Enter supplier phone number" required>
+                                    <div class="invalid-feedback">
+                                        Please enter supplier phone number.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-12 mt-2 mb-2">
+                                    <label for="pos-supplier-payment-terms" class="form-label text-sm fw-bold text-gray-800">Payment Terms<span class="required">*</span></label>
+                                    <select class="form-control text-sm variation-discount-type" id="pos-supplier-payment-terms" name="paymentTerms" required>
+                                        <option value="" selected disabled>Select a payment term</option>
+                                        <option value="CASH">Cash – Full payment upon purchase</option>
+                                        <option value="COD">Cash on Delivery</option>
+                                        <option value="NET_7">Net 7 Days</option>
+                                        <option value="NET_15">Net 15 Days</option>
+                                        <option value="PREPAID">Prepaid – Payment required before delivery</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a valid payment term.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-12 mt-2 mb-2">
+                                    <label for="pos-supplier-notes" class="form-label text-sm fw-bold text-gray-700">Notes</label>
+                                    <textarea class="form-control text-sm" id="pos-supplier-notes" name="description" rows="3" placeholder="Enter supplier notes"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="button"
+                                        class="btn-glossy-cancel d-flex align-items-center"
+                                        data-bs-dismiss="modal">
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Cancel
+                                </button>
+
+                                <a th:href="@{/api/v1/product-inventory/create-supplier}"
+                                   class="btn-glossy-teal d-flex align-items-center submit-btn text-decoration-none"
+                                   data-method="POST">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Add Supplier
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Product Supplier - END -->
+    </div>
+</html>

@@ -2763,23 +2763,32 @@ td {
 }
 
 @media (max-width: 991.98px) {
+
     .product-action-buttons {
-        width: 100%;
+        display: flex;
         flex-direction: column;
+        width: 100%;
+        align-items: stretch;
     }
 
-    .product-action-buttons a {
-        width: 100%;
+    .product-action-buttons > button,
+    .product-action-buttons > a {
+        display: flex;
+        width: 100% !important;
         margin-right: 0 !important;
         margin-bottom: 10px;
-        text-align: center;
         justify-content: center;
+        align-items: center;
+        text-align: center;
     }
 }
 
 @media (min-width: 992px) {
+
     .product-action-buttons {
-        width: auto;
+        display: flex;
         flex-direction: row;
+        width: auto;
+        align-items: center;
     }
 }
