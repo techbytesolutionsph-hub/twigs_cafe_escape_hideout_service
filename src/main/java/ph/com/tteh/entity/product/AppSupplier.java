@@ -1,10 +1,7 @@
 package ph.com.tteh.entity.product;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import ph.com.tteh.entity.common.AuditableEntity;
 import ph.com.tteh.enums.product.PaymentTerms;
 
@@ -53,6 +50,4 @@ public class AppSupplier extends AuditableEntity {
     @OneToMany(mappedBy = "preferredSupplier", fetch = FetchType.LAZY)
     private List<AppInventoryItem> inventoryItems = new ArrayList<>();
 
-    @OneToMany(mappedBy = "preferredSupplier", fetch = FetchType.LAZY)
-    private List<AppProduct> products = new ArrayList<>();
 }

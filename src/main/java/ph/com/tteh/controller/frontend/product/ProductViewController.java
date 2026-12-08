@@ -6,7 +6,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import ph.com.tteh.dto.product.AppSupplierResponse;
+import ph.com.tteh.dto.product.InventoryItemResponse;
 import ph.com.tteh.dto.product.ProductCategoryResponse;
+import ph.com.tteh.dto.product.ProductResponse;
 import ph.com.tteh.dto.settings.AppBranchResponse;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.service.api.front.PortalFrontService;
@@ -27,6 +29,9 @@ public class ProductViewController {
         this.setupPage(model, "products", "Products Dashboard",
                 "Manage products, categories, pricing, and product availability.");
 
+        List<ProductResponse> products = portalFrontService.getAllProducts();
+        model.addAttribute("products", products);
+
         return "pages/portal/products/product/index";
     }
 
@@ -39,11 +44,11 @@ public class ProductViewController {
         List<ProductCategoryResponse> categories = portalFrontService.getAllProductCategories();
         model.addAttribute("categories", categories);
 
-        List<AppSupplierResponse> suppliers = portalFrontService.getAllProductSuppliers();
-        model.addAttribute("suppliers", suppliers);
-
         List<AppBranchResponse> branches = portalFrontService.getShopBranches(uuid);
         model.addAttribute("branches", branches);
+
+        List<InventoryItemResponse> items = portalFrontService.getAllInventoryItems();
+        model.addAttribute("items",  items);
 
         return "pages/portal/products/product/add/index";
     }
@@ -64,6 +69,9 @@ public class ProductViewController {
         this.setupPage(model, "products", "Inventory / Stock",
                 "Monitor and manage your current inventory across all branches.");
 
+        List<InventoryItemResponse> items = portalFrontService.getAllInventoryItems();
+        model.addAttribute("items",  items);
+
         return "pages/portal/products/inventory/index";
     }
 
@@ -78,6 +86,9 @@ public class ProductViewController {
 
         List<AppBranchResponse> branches = portalFrontService.getShopBranches(uuid);
         model.addAttribute("branches", branches);
+
+        List<AppSupplierResponse> suppliers = portalFrontService.getAllProductSuppliers();
+        model.addAttribute("suppliers", suppliers);
 
         return "pages/portal/products/inventory/add/index";
     }

@@ -6,7 +6,9 @@ import ph.com.tteh.dto.admin.AppUserResponse;
 import ph.com.tteh.dto.hris.ApplicantOfferResponse;
 import ph.com.tteh.dto.hris.ApplicantResponse;
 import ph.com.tteh.dto.product.AppSupplierResponse;
+import ph.com.tteh.dto.product.InventoryItemResponse;
 import ph.com.tteh.dto.product.ProductCategoryResponse;
+import ph.com.tteh.dto.product.ProductResponse;
 import ph.com.tteh.dto.response.DashboardCardResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
 import ph.com.tteh.dto.settings.AppBranchResponse;
@@ -27,7 +29,6 @@ import ph.com.tteh.utils.ObjectUtils;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 
@@ -92,6 +93,14 @@ public class PortalFrontService {
 
     public List<AppSupplierResponse> getAllProductSuppliers() {
         return productInventoryService.getAllProductSuppliers();
+    }
+
+    public List<InventoryItemResponse> getAllInventoryItems() {
+        return productInventoryService.getAllInventoryItems();
+    }
+
+    public List<ProductResponse> getAllProducts() {
+        return productInventoryService.getAllProducts();
     }
 
     public DashboardMetricsResponse candidateKPIs() {

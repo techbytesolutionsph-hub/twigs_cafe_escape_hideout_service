@@ -4,10 +4,10 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import ph.com.tteh.entity.user.AppBranch;
-import ph.com.tteh.enums.product.ProductUnit;
+import ph.com.tteh.enums.product.InventoryUnit;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Data
 @ToString
@@ -16,16 +16,21 @@ import java.math.BigDecimal;
 public class ProductRequest {
 
     private String productName;
-    private AppBranch branch;
-    private Long category;
-    private ProductUnit productUnit;
+    private String branchCode;
+    private String categoryCode;
+    private InventoryUnit productUnit;
     private BigDecimal sellingPrice;
     private BigDecimal costPrice;
     private String sku;
     private String barcode;
-    private BigDecimal openingStock;
-    private BigDecimal lowStock;
     private String productLink;
     private String productFilename;
-    private Long preferredSupplier;
+
+    private List<ProductVariantRequest> variants;
+
+    @Data
+    public static class ProductVariantRequest {
+        private String variantName;
+        private BigDecimal sellingPrice;
+    }
 }

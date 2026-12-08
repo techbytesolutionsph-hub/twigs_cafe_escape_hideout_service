@@ -1,0 +1,68 @@
+.product-variant-item .btn-remove-product-variant {
+    margin-top: 1.7rem;
+}
+
+.product-variant-field .invalid-feedback.d-block {
+    display: block !important;
+}
+
+@media (max-width: 991.98px) {
+    .product-variant-item .product-variant-field {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+
+    .product-variant-item .input-group {
+        width: 100% !important;
+        display: flex;
+    }
+
+    .product-variant-item .pos-product-variant-selling-price {
+        flex: 1 1 auto;
+        width: 1%;
+        min-width: 0;
+    }
+    .product-variant-item .btn-remove-product-variant {
+        display: flex !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        height: 40px;
+        margin-top: 0 !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #productInventorySection #btnAddProductVariant {
+        display: block !important;
+        width: 100% !important;
+        flex: 1 1 100%;
+    }
+
+    #productInventorySection #btnAddProductVariant,
+    .product-variant-item .btn-remove-product-variant {
+        box-sizing: border-box;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    /* Trashcan button: use full row width */
+    .product-variant-item > .col-md-2 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    .product-variant-item .btn-remove-product-variant {
+        width: 100% !important;
+        min-width: 100% !important;
+        margin-top: 0 !important;
+    }
+
+    /* Create Product button: prevent text wrapping */
+    .client-section-footer #submit-btn {
+        width: auto !important;
+        min-width: 140px;
+        white-space: nowrap !important;
+        flex-shrink: 0;
+    }
+}

@@ -7,14 +7,38 @@
             <div class="illustration-panel">
                 <div class="illustration-content">
                     <div class="coffee-illustration">
+                        <svg viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated coffee cup illustration">
 
-                        <svg viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee cup illustration">
-
-                            <!-- Steam -->
+                            <!-- Animated Steam / Smoke -->
                             <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
-                                <path d="M125 95 C90 45 145 35 125 5"/>
-                                <path d="M205 75 C170 25 225 15 205 -15"/>
-                                <path d="M285 95 C250 45 305 35 285 5"/>
+                                <path d="M125 95 C90 45 145 35 125 5">
+                                    <animate attributeName="d" values="
+                                             M125 95 C90 45 145 35 125 5;
+                                             M125 95 C145 45 90 35 125 5;
+                                             M125 95 C90 45 145 35 125 5"
+                                             dur="2.8s"
+                                             repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0.15;1;0.15" dur="2.8s" repeatCount="indefinite"/>
+                                </path>
+
+                                <path d="M205 75 C170 25 225 15 205 -15">
+                                    <animate attributeName="d" values="
+                                             M205 75 C170 25 225 15 205 -15;
+                                             M205 75 C225 25 170 15 205 -15;
+                                             M205 75 C170 25 225 15 205 -15"
+                                             dur="3.2s"
+                                             repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0.15;1;0.15" dur="3.2s" repeatCount="indefinite"/>
+                                </path>
+
+                                <path d="M285 95 C250 45 305 35 285 5">
+                                    <animate attributeName="d" values="
+                                             M285 95 C250 45 305 35 285 5;
+                                             M285 95 C305 45 250 35 285 5;
+                                             M285 95 C250 45 305 35 285 5"
+                                             dur="2.5s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0.15;1;0.15" dur="2.5s" repeatCount="indefinite"/>
+                                </path>
                             </g>
 
                             <!-- Sparkles -->
@@ -24,24 +48,25 @@
                                 <path d="M95 315 L110 330 L95 345 L80 330 Z"/>
                             </g>
 
-                            <!-- Coffee cup -->
+                            <!-- Coffee Cup -->
                             <g stroke="currentColor" stroke-width="7" stroke-linejoin="round">
                                 <path d="M105 150 Q210 110 315 150 L290 335 Q210 375 130 335 Z" fill="none"/>
                                 <path d="M105 150 Q210 185 315 150" fill="none"/>
                                 <path d="M95 140 Q210 95 325 140 Q335 165 315 175 Q210 215 105 175 Q85 165 95 140 Z" fill="none"/>
                                 <path d="M125 120 Q210 85 295 120 Q315 135 295 145 Q210 175 125 145 Q105 135 125 120 Z" fill="none"/>
 
-                                <!-- Coffee bean -->
+                                <!-- Coffee Bean -->
                                 <image href="https://res.cloudinary.com/fe7zqjnd/image/upload/v1793374016/ywxwskqckq9andfqkefh.png"
-                                        x="170" y="230" width="80" height="80" opacity="0.92" preserveAspectRatio="xMidYMid meet"/>
+                                       x="170" y="230" width="80" height="80" opacity="0.92" preserveAspectRatio="xMidYMid meet"/>
                             </g>
 
-                            <!-- Coffee bean decoration -->
+                            <!-- Coffee Bean Decoration -->
                             <g transform="translate(335 290) rotate(-30)" fill="none" stroke="currentColor" stroke-width="6">
                                 <ellipse cx="0" cy="0" rx="28" ry="15"/>
                                 <path d="M-20 0 Q0 -15 20 0 Q0 15 -20 0"/>
                             </g>
                         </svg>
+
                     </div>
 
                     <div class="illustration-caption">

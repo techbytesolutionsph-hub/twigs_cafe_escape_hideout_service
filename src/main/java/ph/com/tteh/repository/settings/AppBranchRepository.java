@@ -8,4 +8,5 @@ import ph.com.tteh.entity.user.AppBranch;
 public interface AppBranchRepository extends JpaRepository<AppBranch, Long> {
 
     boolean existsByBranchCode(String branchCode);
+    AppBranch findByBranchCode(String branchCode);
 }

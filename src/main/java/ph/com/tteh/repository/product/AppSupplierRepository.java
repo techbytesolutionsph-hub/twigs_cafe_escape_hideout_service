@@ -6,4 +6,6 @@ import ph.com.tteh.entity.product.AppSupplier;
 
 @Repository
 public interface AppSupplierRepository extends JpaRepository<AppSupplier, Long> {
+
+    AppSupplier findBySupplierCode(String supplierCode);
 }

@@ -6,6 +6,7 @@
     [id^="addCategoryModal"],
     [id^="addShopBranchModal"],
     [id^="addSupplierModal"],
+    [id^="viewProductModal-"],
     [id^="viewCandidateModal-"]) .modal-dialog {
     width: calc(100% - 2.2rem);
     max-width: 680px;
@@ -23,6 +24,7 @@
     [id^="addCategoryModal"],
     [id^="addShopBranchModal"],
     [id^="addSupplierModal"],
+    [id^="viewProductModal-"],
     [id^="viewCandidateModal-"]) .modal-dialog {
         max-width: 600px;
     }
@@ -38,6 +40,7 @@
     [id^="addCategoryModal"],
     [id^="addShopBranchModal"],
     [id^="addSupplierModal"],
+    [id^="viewProductModal-"],
     [id^="viewCandidateModal-"]) .modal-dialog {
         width: calc(100% - 1rem);
         max-width: none;
@@ -53,6 +56,7 @@
     [id^="addCategoryModal"],
     [id^="addShopBranchModal"],
     [id^="addSupplierModal"],
+    [id^="viewProductModal-"],
     [id^="viewCandidateModal-"]) .modal-content {
     border: none;
     border-radius: 1rem;
@@ -69,6 +73,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-header {
     background-color: #ffffff;
 }
@@ -81,6 +86,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
     [id^="viewCandidateModal-"]) .modal-title {
     color: var(--green-700) !important;
     font-size: 14px;
@@ -94,6 +100,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-title i {
     color: var(--green-700) !important;
     font-size: 20px;
@@ -107,6 +114,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-header p {
     line-height: 1.5;
     font-size: 11px;
@@ -121,6 +129,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-body h6 {
     color: #263238;
     font-size: 1rem;
@@ -137,6 +146,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-header .d-flex {
     display: flex;
     align-items: center !important;
@@ -152,6 +162,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-header .section-title-icon {
     width: 42px;
     height: 42px;
@@ -174,6 +185,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-header .section-title-icon i {
     color: var(--green-700) !important;
     font-size: 20px;
@@ -188,6 +200,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-header .modal-title {
     color: var(--green-700) !important;
     font-size: 14px;
@@ -205,6 +218,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-header p {
     color: #667085;
     font-size: 11px;
@@ -222,6 +236,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-footer {
     background-color: #ffffff;
     border-top: 1px solid #edf0f0;
@@ -236,6 +251,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-footer .btn-light {
     color: #475467;
     background-color: #ffffff;
@@ -251,6 +267,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-footer .btn-light:hover {
     background-color: #f5fafa;
     border-color: var(--green-700) !important;
@@ -265,6 +282,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-footer button[type="submit"] {
     background-color: var(--green-700) !important;
     border: 1px solid #00999f;
@@ -282,6 +300,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-footer button[type="button"] {
     font-size: 12px;
     font-weight: 600;
@@ -295,6 +314,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-footer button[type="submit"]:hover {
     background-color: var(--green-700) !important;
     border-color: #007f84;
@@ -310,6 +330,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-footer button[type="submit"]:active {
     transform: translateY(0);
 }
@@ -323,6 +344,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .btn-close {
     box-shadow: none;
 }
@@ -335,6 +357,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .btn-close:focus-visible {
     outline: 2px solid var(--green-700) !important;
     outline-offset: 5px;
@@ -348,6 +371,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .btn-close {
     width: 25px;
     height: 25px;
@@ -368,6 +392,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .btn-close:hover {
     transform: rotate(180deg);
     background-color: var(--green-700) !important;
@@ -383,6 +408,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .btn-close:active {
     transform: rotate(360deg) scale(0.9);
 }
@@ -395,6 +421,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .btn-close:focus-visible {
     outline: 2px solid var(--green-700) !important;
     outline-offset: 3px;
@@ -411,6 +438,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-dialog {
         margin: 0.5rem;
     }
@@ -423,6 +451,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-header,
     :is([id^="viewScheduleInterviewModal-"],
                 [id^="rescheduleInterviewModal-"],
@@ -432,6 +461,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-body,
     :is([id^="viewScheduleInterviewModal-"],
                 [id^="rescheduleInterviewModal-"],
@@ -441,6 +471,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-footer {
         padding-left: 1rem !important;
         padding-right: 1rem !important;
@@ -454,6 +485,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-title {
         font-size: 1.1rem;
     }
@@ -466,6 +498,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-header .section-title-icon {
         width: 36px;
         height: 36px;
@@ -481,6 +514,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-header .section-title-icon i {
         font-size: 17px;
     }
@@ -493,6 +527,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-header .modal-title {
         font-size: 13px;
     }
@@ -505,6 +540,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-footer {
         gap: 0.5rem;
     }
@@ -517,6 +553,7 @@
                 [id^="addCategoryModal"],
                 [id^="addShopBranchModal"],
                 [id^="addSupplierModal"],
+                [id^="viewProductModal-"],
                 [id^="viewCandidateModal-"]) .modal-footer .btn {
         flex: 1;
         padding-left: 0.75rem !important;
@@ -561,6 +598,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-body h6 {
     color: #263238;
     font-size: 14px;
@@ -575,6 +613,7 @@
             [id^="addCategoryModal"],
             [id^="addShopBranchModal"],
             [id^="addSupplierModal"],
+            [id^="viewProductModal-"],
             [id^="viewCandidateModal-"]) .modal-body p {
     color: #263238;
     font-size: 11px !important;

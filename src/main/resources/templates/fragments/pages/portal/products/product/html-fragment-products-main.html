@@ -1,0 +1,381 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="products-main(products)">
+        <!-- Product Main - START -->
+        <div class="row kpi-cards">
+            <!-- Total Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/total-products-icon.svg" width="45" height="45" alt="Total Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Total Products
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge">
+                                                Active physical products
+                                            </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Currently Active Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/active-products-icon.svg" width="45" height="45" alt="Active Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Active Products
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge">
+                                                Available for sale
+                                            </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total On Leave Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/product-category-icon.svg" width="45" height="45" alt="Product Categories">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Product Categories
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge">
+                                                Configured categories
+                                            </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Resigned Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/low-stocks-icon.svg" width="45" height="45" alt="Low Stock Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Low Stock Products
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                            <span class="kpi-circle-badge">
+                                                Require replenishment
+                                            </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="default-card css-default-card">
+            <div class="css-default-card-header mb-2">
+                <div class="section-title">
+                    <div class="section-title-icon">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <div>
+                        <h2>Product Directory</h2>
+                        <p>Manage your café's beverages, pastries, and specialty products.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center ml-md-auto product-action-buttons">
+                    <a th:href="@{/app/portal/products/add-product}"
+                       class="btn-glossy-teal mr-2 mb-2 mb-md-0"
+                       id="add-product-btn"
+                       style="text-decoration: none">
+                        <i class="bi bi-plus-circle mr-2"></i> Add Product
+                    </a>
+                </div>
+            </div>
+            <div class="reports-table-wrapper">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="productsTable">
+                        <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>SKU</th>
+                            <th>Barcode</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="product : ${products}">
+                            <td data-label="Product">
+                                <div class="d-flex align-items-center">
+                                    <!-- Profile Image -->
+                                    <img th:if="${product.productLink != null and !product.productLink.isEmpty()}"
+                                         th:src="${product.productLink}"
+                                         th:alt="${product.productName}"
+                                         class="rounded me-2"
+                                         style="width:50px;height:50px;object-fit:cover;">
+
+                                    <!-- Fallback Image -->
+                                    <div th:unless="${product.productLink != null and !product.productLink.isEmpty()}"
+                                         class="rounded d-flex align-items-center justify-content-center me-2"
+                                         style="width:50px;height:50px;background:#e8f5f1;color:#008f78;">
+                                        <i class="bi bi-image fs-4"></i>
+                                    </div>
+
+                                    <!-- Employee Details -->
+                                    <div class="fw-bold text-dark"
+                                         th:text="${product.productName}">
+                                        Palitaw Pop
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Price" class="fw-bold text-dark"
+                                th:text="'₱' + ${#numbers.formatDecimal(product.sellingPrice, 1, 2)}">
+                            </td>
+                            <td data-label="SKU" class="fw-bold text-dark" th:text="${product.sku}"></td>
+                            <td data-label="Barcode">
+                                <svg class="product-barcode"
+                                     th:if="${product.barcode != null and !product.barcode.isEmpty()}"
+                                     th:attr="data-barcode=${product.barcode}">
+                                </svg>
+                                <span th:unless="${product.barcode != null and !product.barcode.isEmpty()}">
+                                                -
+                                            </span>
+                            </td>
+                            <td data-label="Status">
+                                             <span class="status-badge badge-active"
+                                                   th:if="${product.status != null and product.status.name() == 'ACTIVE'}">
+                                                <i class="bi bi-check-circle-fill mr-1"></i> Active
+                                            </span>
+                                <span class="status-badge badge-inactive" th:unless="${product.status != null and product.status.name() == 'ACTIVE'}">
+                                                <i class="bi bi-pause-circle-fill mr-1"></i> Inactive
+                                            </span>
+                            </td>
+                            <td data-label="Actions">
+                                <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
+                                    <button type="button"
+                                            class="btn-glossy-teal action-btn d-flex align-items-center view-product-btn"
+                                            data-tooltip="View Product"
+                                            data-bs-toggle="modal"
+                                            th:attr="data-bs-target='#viewProductModal-' + ${product.id}">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button type="button"
+                                            class="btn-glossy-teal action-btn d-flex align-items-center view-item-btn"
+                                            data-tooltip="Edit Item"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editProductModal"
+                                            th:data-username="${product.id}">
+                                        <i class="bi bi-pen"></i>
+                                    </button>
+                                    <button type="button"
+                                            class="btn-glossy-teal action-btn d-flex align-items-center view-product-btn"
+                                            data-tooltip="Hide from POS"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#hideProductModal"
+                                            th:data-username="${product.id}">
+                                        <i class="bi bi-eye-slash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <th:block th:each="product : ${products}">
+            <div class="modal fade view-product-modal" th:id="'viewProductModal-' + ${product.id}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-md modal-dialog-centered modal-dialog-scrollable">
+                    <div class="modal-content border-0 rounded-4 shadow">
+                        <!-- Header -->
+                        <div class="modal-header border-0 px-4 pt-4 pb-2">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="section-title-icon flex-shrink-0">
+                                    <i class="bi bi-box-seam"></i>
+                                </div>
+                                <div>
+                                    <h5 class="modal-title fw-bold text-teal">
+                                        View Product
+                                    </h5>
+                                    <p class="text-muted text-xxsmall mb-0 mt-1">
+                                        View product details, pricing, category, and barcode information.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="modal-body px-4 pt-3 pb-4">
+                            <div class="row px-2 g-3">
+                                <!-- Product Image -->
+                                <div class="col-12 text-center mb-2">
+                                    <img th:if="${product.productLink != null and !product.productLink.isEmpty()}"
+                                         th:src="${product.productLink}"
+                                         th:alt="${product.productName}"
+                                         class="rounded"
+                                         style="width:120px;height:120px;object-fit:cover;">
+
+                                    <div th:unless="${product.productLink != null and !product.productLink.isEmpty()}"
+                                         class="rounded d-flex align-items-center justify-content-center mx-auto"
+                                         style="width:120px;height:120px;background:#e8f5f1;color:#008f78;">
+                                        <i class="bi bi-image fs-1"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Product Name -->
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">Product Name</label>
+                                    <div class="fw-bold text-dark"
+                                         th:text="${product.productName ?: '-'}">-</div>
+                                </div>
+
+                                <!-- Branch -->
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">Branch</label>
+                                    <div class="fw-semibold"
+                                         th:text="${product.branch != null ? product.branch.branchName : '-'}">-</div>
+                                </div>
+
+                                <!-- Category -->
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">Category</label>
+                                    <div class="fw-semibold"
+                                         th:text="${product.category != null ? product.category.categoryName : '-'}">-</div>
+                                </div>
+
+                                <!-- Inventory Unit -->
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">Inventory Unit</label>
+                                    <div class="fw-semibold"
+                                         th:text="${product.productUnit != null ? product.productUnit.getDescription() : '-'}">-</div>
+                                </div>
+
+                                <!-- Selling Price (Only if no variants) -->
+                                <div class="col-md-6" th:if="${product.variants == null or product.variants.isEmpty()}">
+                                    <label class="form-label text-muted small">Selling Price</label>
+                                    <div class="fw-bold text-teal"
+                                         th:text="${product.sellingPrice != null ? '₱' + #numbers.formatDecimal(product.sellingPrice, 1, 2) : '-'}">-</div>
+                                </div>
+
+                                <!-- Cost Price (Only if no variants) -->
+                                <div class="col-md-6" th:if="${product.variants == null or product.variants.isEmpty()}">
+                                    <label class="form-label text-muted small">Cost Price</label>
+                                    <div class="fw-semibold"
+                                         th:text="${product.costPrice != null ? '₱' + #numbers.formatDecimal(product.costPrice, 1, 2) : '-'}">-</div>
+                                </div>
+
+                                <!-- Variant Pricing (Only if variants exist) -->
+                                <div class="col-12" th:if="${product.variants != null and !product.variants.isEmpty()}">
+                                    <label class="form-label text-muted small fw-bold">Variant Pricing</label>
+                                    <div class="border rounded-3 p-3">
+                                        <div th:each="variant, iterStat : ${product.variants}"
+                                             class="d-flex justify-content-between align-items-center"
+                                             th:classappend="${!iterStat.last ? 'border-bottom pb-2 mb-2' : ''}">
+                                            <div>
+                                                <div class="fw-bold text-dark" th:text="${variant.variantName}">Hot</div>
+                                            </div>
+                                            <div class="fw-bold text-teal"
+                                                 th:text="${variant.sellingPrice != null ? '₱' + #numbers.formatDecimal(variant.sellingPrice, 1, 2) : '-'}">
+                                                ₱130.00
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SKU -->
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">SKU</label>
+                                    <div class="fw-semibold" th:text="${product.sku ?: '-'}">-</div>
+                                </div>
+
+                                <!-- Barcode -->
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">Barcode</label>
+                                    <div class="fw-semibold" th:text="${product.barcode ?: '-'}">-</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="button"
+                                        class="btn-glossy-close d-flex align-items-center btn-modal-close"
+                                        data-bs-dismiss="modal">
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </th:block>
+        <!-- Product Main - END -->
+    </div>
+</html>

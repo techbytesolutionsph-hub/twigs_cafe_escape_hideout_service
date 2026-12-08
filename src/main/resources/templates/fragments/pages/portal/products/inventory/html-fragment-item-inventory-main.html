@@ -1,0 +1,365 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="item-inventory-main(items)">
+        <!-- Item Inventory Main - START -->
+        <div class="row kpi-cards">
+            <!-- Total Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/total-products-icon.svg" width="45" height="45" alt="Total Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Total Items
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                    <span class="kpi-circle-badge">
+                                        Active physical items
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Currently Active Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/total-stock-value-icon.svg" width="45" height="45" alt="Active Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Total Stock Value
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    ₱0.00
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                    <span class="kpi-circle-badge">
+                                         Total value of stock
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total On Leave Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/low-stocks-icon.svg" width="45" height="45" alt="Product Categories">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Low Stock Items
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                    <span class="kpi-circle-badge">
+                                        Require replenishment
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Resigned Employees count -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/out-of-stock-icon.svg" width="45" height="45" alt="Low Stock Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Out of Stock
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                    <span class="kpi-circle-badge">
+                                        Restock Needed
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/inventory-in-stock-icon.svg" width="45" height="45" alt="Low Stock Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Inventory In Stock
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                    <span class="kpi-circle-badge">
+                                        Available stock items
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/stock-wastage-icon.svg" width="45" height="45" alt="Low Stock Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Stock Wastage
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    ₱0.00
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                    <span class="kpi-circle-badge">
+                                        Wasted stock items
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/expiring-soon-icon.svg" width="45" height="45" alt="Low Stock Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Expiring Soon
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                    <span class="kpi-circle-badge">
+                                        Items nearing expiration
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card shadow h-100 py-1">
+                    <div class="card-body-white" style="background-color: white !important;">
+                        <div class="row no-gutters align-items-center">
+                            <!-- Icon -->
+                            <div class="col-auto mr-3">
+                                <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/pending-stock-icon.svg" width="45" height="45" alt="Low Stock Products">
+                                </div>
+                            </div>
+
+                            <!-- Text -->
+                            <div class="col">
+                                <div class="kpi-header text-xs font-weight-bolder mb-2">
+                                    Pending Stock
+                                </div>
+                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                    0
+                                </div>
+                                <div class="text-xs text-muted mt-2">
+                                    <span class="kpi-circle-badge">
+                                        Awaiting stock delivery
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="default-card css-default-card">
+            <div class="css-default-card-header mb-2">
+                <div class="section-title">
+                    <div class="section-title-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <div>
+                        <h2>Inventory Directory</h2>
+                        <p>Monitor stock levels, availability, and inventory items.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center ml-md-auto product-action-buttons">
+                    <a th:href="@{/app/portal/inventory-stock/add-inventory-item}"
+                       class="btn-glossy-teal mr-2 mb-2 mb-md-0"
+                       id="add-product-btn"
+                       style="text-decoration: none">
+                        <i class="bi bi-plus-circle mr-2"></i> Add Inventory Item
+                    </a>
+                </div>
+            </div>
+            <div class="reports-table-wrapper">
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Item</th>
+                                <th>Category</th>
+                                <th>Current Stock</th>
+                                <th>Low Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${items}">
+                                <td data-label="ID" th:text="${item.id}"></td>
+                                <td data-label="Item">
+                                    <div class="d-flex align-items-center">
+                                        <!-- Profile Image -->
+                                        <img th:if="${item.itemLink != null and !item.itemLink.isEmpty()}"
+                                             th:src="${item.itemLink}"
+                                             th:alt="${item.itemName}"
+                                             class="rounded me-2"
+                                             style="width:50px;height:50px;object-fit:cover;">
+
+                                        <!-- Fallback Image -->
+                                        <div th:unless="${item.itemLink != null and !item.itemLink.isEmpty()}"
+                                             class="rounded d-flex align-items-center justify-content-center me-2"
+                                             style="width:50px;height:50px;background:#e8f5f1;color:#008f78;">
+                                            <i class="bi bi-image fs-4"></i>
+                                        </div>
+
+                                        <!-- Employee Details -->
+                                        <div class="fw-bold text-dark"
+                                             th:text="${item.itemName}">
+                                            Palitaw Pop
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-label="Category">
+                                    <span class="badge rounded-pill px-3 py-2"
+                                          style="background:#e8f5f1;color:#008f78;font-weight:700;font-size:10px;"
+                                          th:text="${item.category != null ? item.category.categoryName : 'Uncategorized'}">
+                                        Desserts
+                                    </span>
+                                </td>
+                                <td data-label="Current Stock" th:text="${#numbers.formatInteger(item.openingStock, 0) + ' ' + (item.openingStock == 1 ? item.inventoryUnit.abbreviation : item.inventoryUnit.pluralAbbreviation)}"></td>
+
+                                <td data-label="Low Stock" th:text="${#numbers.formatInteger(item.lowStock, 0) + ' ' + (item.lowStock == 1 ? item.inventoryUnit.abbreviation : item.inventoryUnit.pluralAbbreviation)}"></td>
+                                <td data-label="Status">
+                                     <span class="status-badge badge-active"
+                                           th:if="${item.status != null and item.status.name() == 'ACTIVE'}">
+                                        <i class="bi bi-check-circle-fill mr-1"></i> Active
+                                    </span>
+                                    <span class="status-badge badge-inactive" th:unless="${item.status != null and item.status.name() == 'ACTIVE'}">
+                                        <i class="bi bi-pause-circle-fill mr-1"></i> Inactive
+                                    </span>
+                                </td>
+                                <td data-label="Actions">
+                                    <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
+                                        <button type="button"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center view-item-btn"
+                                                data-tooltip="View Item"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#viewItemModal"
+                                                th:data-username="${item.id}">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <button type="button"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center view-item-btn"
+                                                data-tooltip="Edit Item"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#editItemModal"
+                                                th:data-username="${item.id}">
+                                            <i class="bi bi-pen"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- Item Inventory - END -->
+    </div>
+</html>

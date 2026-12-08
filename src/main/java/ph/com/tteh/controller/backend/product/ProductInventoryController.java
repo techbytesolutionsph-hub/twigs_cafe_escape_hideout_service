@@ -7,25 +7,32 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ph.com.tteh.dto.product.AppSupplierRequest;
-import ph.com.tteh.dto.product.ProductCategoryRequest;
-import ph.com.tteh.dto.product.ProductIdentifierResponse;
-import ph.com.tteh.dto.product.ProductRequest;
+import ph.com.tteh.dto.product.*;
 import ph.com.tteh.dto.response.CommonResponse;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.service.api.product.ProductInventoryService;
 import ph.com.tteh.service.util.logging.LoggingService;
 import ph.com.tteh.service.util.uuid.GenerateUUIDService;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
-@Tag(name = "Settings Controller")
+@Tag(name = "Product/Item Inventory Controller")
 @RequestMapping("/api/v1/product-inventory")
 public class ProductInventoryController {
 
     private final ProductInventoryService productInventoryService;
     private final GenerateUUIDService generateUUIDService;
     private final LoggingService loggingService;
+
+    @Operation(summary = "Create Inventory Item")
+    @PostMapping("/create-item")
+    public ResponseEntity<CommonResponse> createInventoryItem(@Valid @RequestBody InventoryItemRequest request) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "InventoryItemRequest : " + request.toString());
+        return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createInventoryItem(uuid, request));
+    }
 
     @Operation(summary = "Create Product")
     @PostMapping("/create-product")
@@ -56,5 +63,17 @@ public class ProductInventoryController {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "AppSupplierRequest : " + request.toString());
         return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createSupplier(uuid, request));
+    }
+
+    @Operation(summary = "Get All Products")
+    @GetMapping("/get-products")
+    public ResponseEntity<List<ProductResponse>> getAllProducts() {
+        return ResponseEntity.ok(productInventoryService.getAllProducts());
+    }
+
+    @Operation(summary = "Get All Inventory Items")
+    @GetMapping("/get-inventory-items")
+    public ResponseEntity<List<InventoryItemResponse>> getAllInventoryItems() {
+        return ResponseEntity.ok(productInventoryService.getAllInventoryItems());
     }
 }

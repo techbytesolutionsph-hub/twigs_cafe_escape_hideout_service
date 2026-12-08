@@ -1780,6 +1780,67 @@ td {
         border:0
     }
 }
+
+/* =========================================
+   TABLET AND MOBILE SIDEBAR
+   Android Tablets, iPads, and Smartphones
+========================================= */
+@media (max-width: 1199.98px), (max-width: 991.98px) {
+
+    .app {
+        display: block;
+    }
+
+    /* Hide sidebar by default */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -260px;
+        width: 248px;
+        height: 100vh;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        z-index: 1050;
+        transition: left 0.22s ease;
+    }
+
+    /* Show sidebar when hamburger is clicked */
+    .sidebar.open {
+        left: 0;
+    }
+
+    /* Hide sidebar scrollbar */
+    .sidebar::-webkit-scrollbar {
+        display: none;
+        width: 0;
+    }
+
+    /* Hide breadcrumb only on tablets and mobile */
+    .breadcrumb-box,
+    .breadcrumb {
+        display: none !important;
+    }
+
+    /* Background overlay */
+    .mobile-overlay {
+        display: none;
+    }
+
+    .mobile-overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #071b12a6;
+        z-index: 1040;
+    }
+}
+
 @media (max-width:1199.98px){
     .table-responsive-xl{
         display:block;
@@ -2063,6 +2124,42 @@ td {
     border-color: rgb(220, 83, 83);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(150,40,40,0.25);
+}
+
+.btn-glossy-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.18rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: Calibri, sans-serif;
+    background-color: #21815e !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 4px;
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.25),
+            0 3px 6px rgba(16, 47, 34, 0.3);
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.btn-glossy-close:hover,
+.btn-glossy-close:focus,
+.btn-glossy-close:active {
+    color: #21815e !important;
+    background-color: #fff !important;
+    border-color: #21815e;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(16, 47, 34, 0.3);
+}
+
+@media (max-width: 991.98px) {
+    .btn-glossy-close {
+        width: 100%;
+    }
 }
 
 /* ===========================

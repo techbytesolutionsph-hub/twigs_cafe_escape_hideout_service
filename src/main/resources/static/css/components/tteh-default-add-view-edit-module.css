@@ -255,8 +255,23 @@
     background: #E8EFE3;
     border: 5px solid #CEDCC8;
     box-shadow: 0 0 0 1px #c5ded7;
+    animation: rotateBright 3s linear infinite;
 }
 
+@keyframes rotateBright {
+    0% {
+        transform: rotate(0deg);
+        filter: brightness(1);
+    }
+    50% {
+        transform: rotate(180deg);
+        filter: brightness(1.5);
+    }
+    100% {
+        transform: rotate(360deg);
+        filter: brightness(1);
+    }
+}
 .photo-icon i {
     font-size: 43px;
     color: #527B52 !important;
@@ -777,6 +792,27 @@
     border: 1px solid var(--green-700) !important;
 }
 
+.btn-remove-product-variant {
+    color: var(--green-700) !important;
+    background-color: #eaf2ed !important;
+    border: 1px solid #cbdacf !important;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-remove-product-variant:hover {
+    color: #fff !important;
+    background-color: var(--green-700) !important;
+    border-color: var(--green-700) !important;
+}
+
+.btn-remove-product-variant:disabled {
+    color: #9aaa9f !important;
+    background-color: #f1f5f2 !important;
+    border-color: #dce5df !important;
+    opacity: 1;
+}
+
 @media (max-width: 1100px) {
 
     .client-form-layout {
@@ -890,4 +926,43 @@
 .input-group .form-control {
     flex: 1 1 auto;
     min-width: 0;
+}
+
+/* The Twigs Custom Switch */
+.twigs-switch {
+    width: 2.8rem !important;
+    height: 1.4rem !important;
+    margin-top: 0;
+    cursor: pointer;
+
+    background-color: #e5e7eb !important;
+    border: 1px solid #cbd5ce !important;
+    border-radius: 2rem !important;
+
+    /* White circular thumb */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23ffffff'/%3e%3c/svg%3e") !important;
+
+    box-shadow: none !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transform: translateX(-8px);
+}
+
+/* Enabled */
+.twigs-switch:checked {
+    background-color: var(--green-700) !important;
+    border-color: var(--green-700) !important;
+
+    /* White circle positioned on the right */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23ffffff'/%3e%3c/svg%3e") !important;
+}
+
+/* Focus */
+.twigs-switch:focus {
+    border-color: var(--green-700) !important;
+    box-shadow: 0 0 0 0.2rem rgba(16, 47, 34, 0.15) !important;
+}
+
+/* Remove default blue focus styling */
+.twigs-switch:focus:not(:checked) {
+    background-color: #e5e7eb !important;
 }

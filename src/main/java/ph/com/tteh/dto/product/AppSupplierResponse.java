@@ -1,15 +1,12 @@
 package ph.com.tteh.dto.product;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
+import lombok.*;
 import ph.com.tteh.enums.product.PaymentTerms;
 
 import java.time.LocalDateTime;
 
 @Data
-@ToString
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class AppSupplierResponse {
@@ -21,7 +18,9 @@ public class AppSupplierResponse {
     private String email;
     private String phoneNumber;
     private String address;
+    private String tin;
     private PaymentTerms paymentTerms;
+    private String notes;
     private Boolean active;
 
     private LocalDateTime createdAt;
