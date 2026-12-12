@@ -1,0 +1,249 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="edit-product-main(categories, branches, items, product)">
+        <!-- Edit Product - START -->
+        <form class="editProductForm">
+            <div class="client-form-layout">
+                <div class="client-form-main">
+                    <!-- Personal Information -->
+                    <section class="client-section-card mb-2">
+                        <div class="client-section-header">
+                            <div class="section-icon">
+                                <i class="bi bi-box-seam me-2"></i>
+                            </div>
+                            <div class="section-header-content">
+                                <h3>Product Information</h3>
+                                <p>Enter the product name, category, and basic details.</p>
+                            </div>
+                        </div>
+                        <div class="client-section-body">
+                            <div class="row px-2">
+                                <input type="hidden" id="productFilename" name="productFilename" th:value="${product.productFilename}">
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-product-name" class="form-label text-sm fw-bold text-gray-700">Product Name<span class="required">*</span></label>
+                                    <input type="text" class="form-control text-sm" id="pos-product-name" th:value="${product.productName}" placeholder="Enter product name" disabled required>
+                                    <div class="invalid-feedback">
+                                        Please enter product name.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-product-branch" class="form-label text-sm fw-bold text-gray-800">Branch<span class="required">*</span></label>
+                                    <select class="form-control text-sm variation-discount-type" id="pos-product-branch" disabled required>
+                                        <option value="" disabled>Select a branch</option>
+                                        <option th:each="branch : ${branches}" th:value="${branch.branchCode}" th:text="${branch.branchName}" th:selected="${product.branch != null and product.branch.branchCode == branch.branchCode}"></option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a branch.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-product-category" class="form-label text-sm fw-bold text-gray-800">Product Category<span class="required">*</span></label>
+                                    <select class="form-control text-sm variation-discount-type" id="pos-product-category" disabled required>
+                                        <option value="" disabled>Select a category</option>
+                                        <option th:each="category : ${categories}" th:value="${category.categoryCode}" th:text="${category.categoryName}" th:selected="${product.category != null and product.category.categoryCode == category.categoryCode}"></option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a category.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-product-unit" class="form-label text-sm fw-bold text-gray-800">Unit<span class="required">*</span></label>
+                                    <select class="form-control text-sm variation-discount-type" id="pos-product-unit" disabled required>
+                                        <option value="" disabled>Select a unit</option>
+                                        <option value="PIECE" th:selected="${product.productUnit == 'PIECE'}">Piece (pc)</option>
+                                        <option value="SLICE" th:selected="${product.productUnit == 'SLICE'}">Slice</option>
+                                        <option value="GRAM" th:selected="${product.productUnit == 'GRAM'}">Gram (g)</option>
+                                        <option value="KILOGRAM" th:selected="${product.productUnit == 'KILOGRAM'}">Kilogram (kg)</option>
+                                        <option value="VOLUME" th:selected="${product.productUnit == 'VOLUME'}">Liter (L)</option>
+                                        <option value="BOTTLE" th:selected="${product.productUnit == 'BOTTLE'}">Bottle (btl)</option>
+                                        <option value="BOX" th:selected="${product.productUnit == 'BOX'}">Box (box)</option>
+                                        <option value="SACK" th:selected="${product.productUnit == 'SACK'}">Sack (sk)</option>
+                                        <option value="PACK" th:selected="${product.productUnit == 'PACK'}">Pack (pack)</option>
+                                        <option value="COMBO" th:selected="${product.productUnit == 'COMBO'}">Combo/Set (set)</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a unit.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-product-price" class="form-label text-sm fw-bold text-gray-700">Selling Price<span class="required">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₱</span>
+                                        <input type="number" class="form-control text-sm" id="pos-product-price" th:value="${product.sellingPrice}" placeholder="0.00" min="0" step="0.01" required>
+                                    </div>
+                                    <div class="invalid-feedback">
+                                        Please enter a selling price.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-product-cost-price" class="form-label text-sm fw-bold text-gray-700">Cost Price</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₱</span>
+                                        <input type="number" class="form-control text-sm" id="pos-product-cost-price" th:value="${product.costPrice}" placeholder="0.00" min="0" step="0.01">
+                                    </div>
+                                </div>
+
+                                <!-- SKU -->
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-product-sku" class="form-label text-sm fw-bold text-gray-700">
+                                        SKU <small class="text-muted fw-normal">(Auto-Generated)</small>
+                                    </label>
+                                    <input type="text" class="form-control text-sm" id="pos-product-sku" name="sku" th:value="${product.sku}" placeholder="Automatically generated" readonly disabled>
+                                </div>
+
+                                <!-- Barcode -->
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-product-barcode" class="form-label text-sm fw-bold text-gray-700">
+                                        Barcode <small class="text-muted fw-normal">(Auto-Generated)</small>
+                                    </label>
+                                    <input type="text" class="form-control text-sm" id="pos-product-barcode" name="barcode" th:value="${product.barcode}" placeholder="Automatically generated" readonly disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="client-section-card mb-2">
+                        <div class="client-section-header">
+                            <div class="section-icon">
+                                <i class="bi bi-sliders me-2"></i>
+                            </div>
+
+                            <div class="section-header-content">
+                                <h3>Product Variants</h3>
+                                <p>Manage product options such as Hot and Cold, with individual selling prices.</p>
+                            </div>
+
+                            <div class="form-check form-switch mb-0 ms-auto">
+                                <input class="form-check-input twigs-switch" type="checkbox" id="pos-product-inventory-enabled" th:checked="${product.variants != null and !product.variants.isEmpty()}">
+                            </div>
+                        </div>
+
+                        <div class="client-section-body" id="productInventorySection" th:style="${product.variants != null and !product.variants.isEmpty()} ? 'display: block;' : 'display: none;'">
+
+                            <div class="row px-2">
+                                <div class="col-12">
+                                    <div id="productVariantsContainer">
+
+                                        <!-- Variant Item -->
+                                        <div th:each="variant, iterStat : ${product.variants}" class="row product-variant-item align-items-start mb-2">
+                                            <div class="col-12 col-md-5 mt-2 mb-2 product-variant-field">
+                                                <label class="form-label text-sm fw-bold text-gray-700">Variant Name<span class="required">*</span></label>
+                                                <input type="text" class="form-control text-sm pos-product-variant-name" th:value="${variant.variantName}" placeholder="e.g. Hot" required>
+                                                <div class="invalid-feedback">Please enter variant name.</div>
+                                            </div>
+                                            <div class="col-10 col-md-5 mt-2 mb-2 product-variant-field">
+                                                <label class="form-label text-sm fw-bold text-gray-700">Selling Price<span class="required">*</span></label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">₱</span>
+                                                    <input type="number" class="form-control text-sm pos-product-variant-selling-price" th:value="${variant.sellingPrice}" placeholder="0.00" min="0" step="0.01" required>
+                                                </div>
+                                                <div class="invalid-feedback">Please enter a selling price.</div>
+                                            </div>
+                                            <div class="col-12 col-md-2 mt-2 mb-2">
+                                                <button type="button" class="btn btn-remove-product-variant w-100" th:disabled="${iterStat.size == 1}">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Add Variant -->
+                                    <div class="d-flex mt-2 mb-2">
+                                        <button type="button" class="btn btn-submit btn-sm w-100" id="btnAddProductVariant">
+                                            <i class="bi bi-plus-lg me-1"></i>
+                                            Add Variant
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="client-form-side">
+                    <section class="client-photo-card mb-4">
+                        <div class="client-photo-header">
+                            <h3>Product Image</h3>
+                            <p>Image displayed on the POS menu.</p>
+                        </div>
+
+                        <div class="client-photo-body">
+                            <div id="photoDropZone" class="photo-drop-zone">
+                                <div id="photoPlaceholder" class="photo-placeholder"
+                                     th:style="${product.productLink != null and !product.productLink.isEmpty() ? 'display: none;' : 'display: flex;'}">
+
+                                    <div class="photo-icon">
+                                        <i class="bi bi-box-seam"></i>
+                                    </div>
+
+                                    <div class="photo-upload-text">
+                                        Click to upload or drag and drop
+                                    </div>
+
+                                    <div class="photo-format">
+                                        JPG, PNG (Max. 1MB).<br>
+                                        Only your business can view it.
+                                    </div>
+                                </div>
+
+                                <img id="clientPhotoPreview" class="client-photo-preview"
+                                     th:src="${product.productLink != null and !product.productLink.isEmpty() ? product.productLink: ''}"
+                                     alt="User photo preview"
+                                     th:style="${product.productLink != null and !product.productLink.isEmpty()
+                                    ? 'display: block;' : 'display: none;'}">
+                                <input type="file" id="clientPhoto" name="profileImage" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+                            </div>
+
+                            <button type="button" id="choosePhotoBtn" class="choose-photo-btn"
+                                    th:style="${product.productLink != null and !product.productLink.isEmpty()
+                                   ? 'display: none;' : 'display: inline-flex;'}">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                Choose File
+                            </button>
+
+                            <div class="text-center">
+                                <button type="button" id="removePhotoBtn" class="remove-photo-btn"
+                                        th:style="${product.productLink != null and !product.productLink.isEmpty()
+                                    ? 'display: inline-flex;' : 'display: none;'}">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    Remove Photo
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div class="client-section-footer mb-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <button type="button" class="btn btn-back fw-semibold"
+                            id="back-product-btn"
+                            data-url="/app/portal/products">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>
+                        Back
+                    </button>
+
+                    <a th:href="@{/api/v1/product-inventory/update-product}"
+                       type="button" class="btn btn-submit fw-semibold submit-btn text-decoration-none"
+                       id="submit-btn"
+                       data-method="PUT">
+                        <i class="fa-solid fa-pen-to-square mr-2"></i> Update Product
+                    </a>
+                </div>
+            </div>
+        </form>
+        <!-- Add Product - END -->
+    </div>
+</html>

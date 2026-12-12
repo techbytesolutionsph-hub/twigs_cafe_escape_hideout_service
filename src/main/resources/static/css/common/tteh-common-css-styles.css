@@ -1841,17 +1841,132 @@ td {
     }
 }
 
-@media (max-width:1199.98px){
-    .table-responsive-xl{
-        display:block;
-        width:100%;
-        overflow-x:auto;
-        -webkit-overflow-scrolling:touch
+/* TABLET AND MOBILE OFF-CANVAS SIDEBAR */
+@media (max-width: 1199.98px) {
+
+    .app {
+        display: block !important;
+        min-height: 100vh;
     }
-    .table-responsive-xl>.table-bordered{
-        border:0
+
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 250px !important;
+        height: 100vh;
+        min-height: 0;
+        flex: none !important;
+        overflow-y: auto;
+        overflow-x: hidden;
+        z-index: 1050;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .mobile-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 27, 18, 0.65);
+        z-index: 1040;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .mobile-overlay.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .breadcrumb-box,
+    .breadcrumb {
+        display: none !important;
     }
 }
+
+/* =========================================
+   TABLET & MOBILE - FORCE FULL SIDEBAR
+   Ignore desktop collapsed appearance
+========================================= */
+@media (max-width: 1199.98px) {
+
+    /* Restore full sidebar width */
+    .app.sidebar-collapsed .sidebar {
+        width: 250px !important;
+        flex: none !important;
+    }
+
+    /* Restore logo size */
+    .app.sidebar-collapsed .brand {
+        width: 132px !important;
+        height: 132px !important;
+        min-width: 132px !important;
+        min-height: 132px !important;
+        padding: 0 !important;
+        margin: 0 auto 28px !important;
+        justify-content: center !important;
+    }
+
+    .app.sidebar-collapsed .brand img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain;
+    }
+
+    /* Restore navigation labels */
+    .app.sidebar-collapsed .nav-label {
+        display: block !important;
+    }
+
+    /* Restore navigation alignment */
+    .app.sidebar-collapsed .nav-link {
+        justify-content: flex-start !important;
+        padding: 12px 14px !important;
+        gap: 13px !important;
+    }
+
+    .app.sidebar-collapsed .nav-link .ico {
+        width: 22px !important;
+        min-width: 22px !important;
+        flex: 0 0 22px !important;
+        margin: 0 !important;
+    }
+
+    /* Restore submenu arrows and section headings */
+    .app.sidebar-collapsed .submenu-arrow {
+        display: inline-block !important;
+    }
+
+    .app.sidebar-collapsed .sidebar-heading,
+    .app.sidebar-collapsed .sidebar-divider {
+        display: block !important;
+    }
+
+    /* Restore expandable submenu */
+    .app.sidebar-collapsed .submenu {
+        display: grid !important;
+    }
+
+    /* Restore sidebar information cards */
+    .app.sidebar-collapsed .sidebar-card {
+        display: flex !important;
+    }
+}
+
 .table-responsive{
     display:block;
     width:100%;

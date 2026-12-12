@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import ph.com.tteh.dto.product.AppSupplierResponse;
 import ph.com.tteh.dto.product.InventoryItemResponse;
 import ph.com.tteh.dto.product.ProductCategoryResponse;
@@ -12,6 +13,7 @@ import ph.com.tteh.dto.product.ProductResponse;
 import ph.com.tteh.dto.settings.AppBranchResponse;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.service.api.front.PortalFrontService;
+import ph.com.tteh.service.util.logging.LoggingService;
 import ph.com.tteh.service.util.uuid.GenerateUUIDService;
 
 import java.util.List;
@@ -23,6 +25,7 @@ public class ProductViewController {
 
     private final PortalFrontService portalFrontService;
     private final GenerateUUIDService generateUUIDService;
+    private final LoggingService loggingService;
 
     @GetMapping(value = "/products")
     public String productDashboardPage(Model model) {
@@ -51,6 +54,29 @@ public class ProductViewController {
         model.addAttribute("items",  items);
 
         return "pages/portal/products/product/add/index";
+    }
+
+    @GetMapping(value = "/products/edit-product")
+    public String editProductPage(Model model, @RequestParam("sku") String sku) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        this.setupPage(model, "products", "Edit Product",
+                "Update and configure products in your catalog.");
+
+        loggingService.info(uuid, this.getClass().getName(), "", "Product SKU : " + sku);
+
+        List<ProductCategoryResponse> categories = portalFrontService.getAllProductCategories();
+        model.addAttribute("categories", categories);
+
+        List<AppBranchResponse> branches = portalFrontService.getShopBranches(uuid);
+        model.addAttribute("branches", branches);
+
+        List<InventoryItemResponse> items = portalFrontService.getAllInventoryItems();
+        model.addAttribute("items",  items);
+
+        ProductResponse product = portalFrontService.getProductBySKU(uuid, sku);
+        model.addAttribute("product", product);
+
+        return "pages/portal/products/product/edit/index";
     }
 
     @GetMapping(value = "/categories")

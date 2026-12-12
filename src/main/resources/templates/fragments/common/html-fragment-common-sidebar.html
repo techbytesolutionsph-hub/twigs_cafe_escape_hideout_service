@@ -28,16 +28,24 @@
             </a>
 
             <!-- Point of Sale -->
-            <a th:href="@{/app/portal/point-of-sale}" th:class="${nav == 'pos'} ? 'nav-link active' : 'nav-link'" data-page="Point of Sale">
-                <span class="ico"><i class="fa-solid fa-cash-register"></i></span>
-                <span class="nav-label">Point of Sale</span>
-            </a>
+            <div class="nav-group">
+                <a href="#pointOfSaleSubmenu" th:class="${nav == 'pos'} ? 'nav-link nav-toggle collapsed active' : 'nav-link nav-toggle collapsed'" data-toggle="collapse" aria-expanded="false" aria-controls="pointOfSaleSubmenu">
+                    <span class="ico"><i class="fa-solid fa-cash-register"></i></span>
+                    <span class="nav-label">Point of Sale</span>
+                    <i class="fa-solid fa-chevron-down submenu-arrow"></i>
+                </a>
 
-            <!-- Orders -->
-            <a href="#" class="nav-link" data-page="Orders">
-                <span class="ico"><i class="fa-solid fa-receipt"></i></span>
-                <span class="nav-label">Orders</span>
-            </a>
+                <div id="pointOfSaleSubmenu" th:class="${nav == 'pos'} ? 'submenu show' : 'submenu'">
+                    <a th:href="@{/app/portal/pos-dashboard}" th:class="${page == 'pos-dashboard'} ? 'submenu-link active' : 'submenu-link'" data-page="POS Dashboard">
+                        <i class="fa-solid fa-cash-register"></i>
+                        <span>POS Dashboard</span>
+                    </a>
+                    <a th:href="@{/app/portal/orders}" th:class="${page == 'orders'} ? 'submenu-link active' : 'submenu-link'" data-page="Orders">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>Orders</span>
+                    </a>
+                </div>
+            </div>
 
             <!-- Menu & Inventory -->
             <div class="nav-group">

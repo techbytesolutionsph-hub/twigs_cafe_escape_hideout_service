@@ -1,10 +1,9 @@
 package ph.com.tteh.dto.product;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.*;
 import ph.com.tteh.enums.product.InventoryUnit;
+import ph.com.tteh.enums.product.ItemStatus;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -13,6 +12,7 @@ import java.util.List;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductRequest {
 
     private String productName;
@@ -28,9 +28,15 @@ public class ProductRequest {
 
     private List<ProductVariantRequest> variants;
 
-    @Data
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class ProductVariantRequest {
+        private Long id;
         private String variantName;
         private BigDecimal sellingPrice;
+        private ItemStatus status;
     }
 }

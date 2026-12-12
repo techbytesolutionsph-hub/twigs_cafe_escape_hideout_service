@@ -30,9 +30,9 @@
                                     0
                                 </div>
                                 <div class="text-xs text-muted mt-2">
-                                            <span class="kpi-circle-badge">
-                                                Active physical products
-                                            </span>
+                                    <span class="kpi-circle-badge">
+                                        Active physical products
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -61,9 +61,9 @@
                                     0
                                 </div>
                                 <div class="text-xs text-muted mt-2">
-                                            <span class="kpi-circle-badge">
-                                                Available for sale
-                                            </span>
+                                    <span class="kpi-circle-badge">
+                                        Available for sale
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -79,22 +79,22 @@
                             <!-- Icon -->
                             <div class="col-auto mr-3">
                                 <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
-                                    <img class="lordicon-bounce" src="/img/lordicon/products/product-category-icon.svg" width="45" height="45" alt="Product Categories">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/product-category-icon.svg" width="45" height="45" alt="Total Variants">
                                 </div>
                             </div>
 
                             <!-- Text -->
                             <div class="col">
                                 <div class="kpi-header text-xs font-weight-bolder mb-2">
-                                    Product Categories
+                                    Total Variants
                                 </div>
                                 <div class="kpi-count h5 mb-0 text-gray-700">
                                     0
                                 </div>
                                 <div class="text-xs text-muted mt-2">
-                                            <span class="kpi-circle-badge">
-                                                Configured categories
-                                            </span>
+                                    <span class="kpi-circle-badge">
+                                        Available options
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -110,22 +110,22 @@
                             <!-- Icon -->
                             <div class="col-auto mr-3">
                                 <div class="p-2 bg-teal-soft border rounded d-flex align-items-center justify-content-center">
-                                    <img class="lordicon-bounce" src="/img/lordicon/products/low-stocks-icon.svg" width="45" height="45" alt="Low Stock Products">
+                                    <img class="lordicon-bounce" src="/img/lordicon/products/inactive-products-icon.svg" width="45" height="45" alt="Inactive Products">
                                 </div>
                             </div>
 
                             <!-- Text -->
                             <div class="col">
                                 <div class="kpi-header text-xs font-weight-bolder mb-2">
-                                    Low Stock Products
+                                    Inactive Products
                                 </div>
                                 <div class="kpi-count h5 mb-0 text-gray-700">
                                     0
                                 </div>
                                 <div class="text-xs text-muted mt-2">
-                                            <span class="kpi-circle-badge">
-                                                Require replenishment
-                                            </span>
+                                    <span class="kpi-circle-badge">
+                                        Unavailable for sale
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -159,90 +159,104 @@
                 <div class="table-responsive">
                     <table class="table table-bordered" id="productsTable">
                         <thead>
-                        <tr>
-                            <th>Product</th>
-                            <th>Price</th>
-                            <th>SKU</th>
-                            <th>Barcode</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>SKU</th>
+                                <th>Barcode</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr th:each="product : ${products}">
-                            <td data-label="Product">
-                                <div class="d-flex align-items-center">
-                                    <!-- Profile Image -->
-                                    <img th:if="${product.productLink != null and !product.productLink.isEmpty()}"
-                                         th:src="${product.productLink}"
-                                         th:alt="${product.productName}"
-                                         class="rounded me-2"
-                                         style="width:50px;height:50px;object-fit:cover;">
+                            <tr th:each="product : ${products}">
+                                <td data-label="Product">
+                                    <div class="d-flex align-items-center">
+                                        <!-- Product Image -->
+                                        <img th:if="${product.productLink != null and !product.productLink.isEmpty()}"
+                                             th:src="${product.productLink}"
+                                             th:alt="${product.productName}"
+                                             class="rounded me-2"
+                                             style="width:50px;height:50px;object-fit:cover;">
 
-                                    <!-- Fallback Image -->
-                                    <div th:unless="${product.productLink != null and !product.productLink.isEmpty()}"
-                                         class="rounded d-flex align-items-center justify-content-center me-2"
-                                         style="width:50px;height:50px;background:#e8f5f1;color:#008f78;">
-                                        <i class="bi bi-image fs-4"></i>
-                                    </div>
+                                        <!-- Fallback Image -->
+                                        <div th:unless="${product.productLink != null and !product.productLink.isEmpty()}"
+                                             class="rounded d-flex align-items-center justify-content-center me-2"
+                                             style="width:50px;height:50px;background:#e8f5f1;color:#008f78;">
+                                            <i class="bi bi-image fs-4"></i>
+                                        </div>
 
-                                    <!-- Employee Details -->
-                                    <div class="fw-bold text-dark"
-                                         th:text="${product.productName}">
-                                        Palitaw Pop
+                                        <!-- Product Details -->
+                                        <div>
+                                            <div class="fw-bold text-dark" th:text="${product.productName}">Palitaw Pop</div>
+                                            <div class="text-xs text-muted mt-1" th:if="${product.variants != null and !product.variants.isEmpty()}">
+                                                <span th:each="variant, iterStat : ${product.variants}">
+                                                    <span th:text="${variant.variantName}">Hot</span><span th:if="${!iterStat.last}">, </span>
+                                                </span>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                            </td>
-                            <td data-label="Price" class="fw-bold text-dark"
-                                th:text="'₱' + ${#numbers.formatDecimal(product.sellingPrice, 1, 2)}">
-                            </td>
-                            <td data-label="SKU" class="fw-bold text-dark" th:text="${product.sku}"></td>
-                            <td data-label="Barcode">
-                                <svg class="product-barcode"
-                                     th:if="${product.barcode != null and !product.barcode.isEmpty()}"
-                                     th:attr="data-barcode=${product.barcode}">
-                                </svg>
-                                <span th:unless="${product.barcode != null and !product.barcode.isEmpty()}">
-                                                -
-                                            </span>
-                            </td>
-                            <td data-label="Status">
-                                             <span class="status-badge badge-active"
-                                                   th:if="${product.status != null and product.status.name() == 'ACTIVE'}">
-                                                <i class="bi bi-check-circle-fill mr-1"></i> Active
-                                            </span>
-                                <span class="status-badge badge-inactive" th:unless="${product.status != null and product.status.name() == 'ACTIVE'}">
-                                                <i class="bi bi-pause-circle-fill mr-1"></i> Inactive
-                                            </span>
-                            </td>
-                            <td data-label="Actions">
-                                <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
-                                    <button type="button"
-                                            class="btn-glossy-teal action-btn d-flex align-items-center view-product-btn"
-                                            data-tooltip="View Product"
-                                            data-bs-toggle="modal"
-                                            th:attr="data-bs-target='#viewProductModal-' + ${product.id}">
-                                        <i class="bi bi-eye"></i>
-                                    </button>
-                                    <button type="button"
-                                            class="btn-glossy-teal action-btn d-flex align-items-center view-item-btn"
-                                            data-tooltip="Edit Item"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#editProductModal"
-                                            th:data-username="${product.id}">
-                                        <i class="bi bi-pen"></i>
-                                    </button>
-                                    <button type="button"
-                                            class="btn-glossy-teal action-btn d-flex align-items-center view-product-btn"
-                                            data-tooltip="Hide from POS"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#hideProductModal"
-                                            th:data-username="${product.id}">
-                                        <i class="bi bi-eye-slash"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                                </td>
+                                <!-- Category Badge -->
+                                <td data-label="Category">
+                                    <span class="badge category-badge"
+                                          th:text="${product.category.categoryName}">
+                                    </span>
+                                </td>
+                                <td data-label="Price" class="fw-bold text-dark"
+                                    th:text="'₱' + ${#numbers.formatDecimal(product.sellingPrice, 1, 2)}">
+                                </td>
+                                <td data-label="SKU" class="fw-bold text-dark" th:text="${product.sku}"></td>
+                                <td data-label="Barcode">
+                                    <svg class="product-barcode"
+                                         th:if="${product.barcode != null and !product.barcode.isEmpty()}"
+                                         th:attr="data-barcode=${product.barcode}">
+                                    </svg>
+                                    <span th:unless="${product.barcode != null and !product.barcode.isEmpty()}">
+                                        -
+                                    </span>
+                                </td>
+                                <td data-label="Status">
+                                     <span class="status-badge badge-active"
+                                           th:if="${product.status != null and product.status.name() == 'ACTIVE'}">
+                                        <i class="bi bi-check-circle-fill mr-1"></i> Active
+                                    </span>
+                                    <span class="status-badge badge-inactive" th:unless="${product.status != null and product.status.name() == 'ACTIVE'}">
+                                        <i class="bi bi-pause-circle-fill mr-1"></i> Inactive
+                                    </span>
+                                </td>
+                                <td data-label="Actions">
+                                    <div class="actions-buttons d-flex flex-wrap justify-content-start gap-1">
+                                        <button type="button"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center view-product-btn"
+                                                data-tooltip="View Product"
+                                                data-bs-toggle="modal"
+                                                th:attr="data-bs-target='#viewProductModal-' + ${product.id}">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <a th:href="@{|/app/portal/products/edit-product?sku=${product.sku}|}"
+                                           class="btn-glossy-teal action-btn d-flex align-items-center" data-tooltip="Edit Item">
+                                            <i class="bi bi-pen"></i>
+                                        </a>
+                                        <!-- Hide from POS (ACTIVE) -->
+                                        <button type="button" th:if="${product.status.name() == 'ACTIVE'}"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center hide-from-pos-btn"
+                                                data-tooltip="Hide from POS"
+                                                th:data-product-sku="${product.sku}">
+                                            <i class="bi bi-eye-slash"></i>
+                                        </button>
+
+                                        <!-- Unhide from POS (INACTIVE) -->
+                                        <button type="button" th:if="${product.status.name() == 'INACTIVE'}"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center unhide-from-pos-btn"
+                                                data-tooltip="Unhide from POS"
+                                                th:data-product-sku="${product.sku}">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>

@@ -103,6 +103,10 @@ public class PortalFrontService {
         return productInventoryService.getAllProducts();
     }
 
+    public ProductResponse getProductBySKU(String uuid, String sku) throws ServiceException {
+        return productInventoryService.getProductBySKU(uuid, sku);
+    }
+
     public DashboardMetricsResponse candidateKPIs() {
         LocalDate today = LocalDate.now();
         LocalDate startDate = today.withDayOfMonth(1);

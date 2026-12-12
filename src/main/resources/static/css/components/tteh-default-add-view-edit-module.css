@@ -765,7 +765,7 @@
 
 .btn-back,
 .btn-submit {
-    width: clamp(90px, 10vw, 180px) !important;
+    width: fit-content !important;
     height: clamp(37px, 4vh, 40px);
     font-size: clamp(10px, 1.2vw, 11px);
     font-weight: 700 !important;
@@ -783,6 +783,24 @@
     justify-content: center;
     text-decoration: none !important;
     vertical-align: middle;
+    width: fit-content !important;
+}
+
+.btn-back,
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    vertical-align: middle;
+    width: fit-content;
+    min-width: 100px;
+    padding: 8px 16px;
+    white-space: nowrap;
+}
+
+.btn-submit {
+    min-width: 160px;
 }
 
 .btn-back:hover,

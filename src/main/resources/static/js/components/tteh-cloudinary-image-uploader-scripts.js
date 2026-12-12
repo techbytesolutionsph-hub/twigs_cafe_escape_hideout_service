@@ -174,23 +174,31 @@ function initializeClientPhotoUpload() {
 
     /* Remove photo */
     async function removeClientPhoto() {
+        const publicId = uploadedPhoto?.public_id || extractCloudinaryPublicId($("#clientPhotoPreview").attr("src"));
+        console.log(publicId);
 
-        if (uploadedPhoto?.public_id) {
+        if (publicId) {
+            $removeButton.prop("disabled", true);
 
-            $removeButton.prop('disabled', true);
-
-            const deleted = await deleteClientPhotoFromCloudinary(
-                uploadedPhoto.public_id
-            );
+            const deleted = await deleteClientPhotoFromCloudinary(publicId);
 
             if (!deleted) {
-                $removeButton.prop('disabled', false);
-                showErrorPopup('Error', 'Unable to remove the photo. Please try again.');
+                $removeButton.prop("disabled", false);
+                showErrorPopup("Error", "Unable to remove the photo. Please try again.");
                 return;
             }
         }
 
+        uploadedPhoto = null;
+        $("#productFilename").val("");
         resetClientPhoto();
+    }
+
+    function extractCloudinaryPublicId(imageUrl) {
+        if (!imageUrl) return "";
+        const uploadIndex = imageUrl.indexOf("/upload/");
+        if (uploadIndex === -1) return "";
+        return imageUrl.substring(uploadIndex + 8).replace(/^v\d+\//, "").replace(/\.[^/.]+$/, "");
     }
 
     /* Reset photo UI */

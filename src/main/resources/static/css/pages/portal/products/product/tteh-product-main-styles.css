@@ -11,6 +11,16 @@
     margin: 0 auto;
 }
 
+.category-badge {
+    background-color: #e8f3ec;
+    color: var(--green-700);
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.2px;
+}
+
 /* Mobile and Tablet */
 @media (max-width: 991.98px) {
     #productsTable td[data-label="Barcode"] {

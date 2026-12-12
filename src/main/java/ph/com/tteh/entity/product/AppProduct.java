@@ -62,4 +62,14 @@ public class AppProduct extends AuditableEntity {
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AppProductVariant> variants = new ArrayList<>();
 
+    public void updateVariants(List<AppProductVariant> updatedVariants) {
+        this.variants.clear();
+
+        if (updatedVariants != null) {
+            updatedVariants.forEach(variant -> {
+                variant.setProduct(this);
+                this.variants.add(variant);
+            });
+        }
+    }
 }

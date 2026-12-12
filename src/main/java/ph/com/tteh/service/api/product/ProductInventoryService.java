@@ -265,6 +265,109 @@ public class ProductInventoryService {
         return responses;
     }
 
+    @Transactional
+    public CommonResponse updateProduct(String uuid, ProductRequest request) throws ServiceException {
+
+        AppBranch branch = this.getBranchByCode(uuid, request.getBranchCode());
+        AppCategory category = this.getCategoryByCode(uuid, request.getCategoryCode());
+
+        AppProduct product = this.findProductBySku(uuid, request.getSku());
+        product.setProductName(request.getProductName());
+        product.setBranch(branch);
+        product.setCategory(category);
+        product.setProductUnit(request.getProductUnit());
+
+        if (request.getVariants() == null || request.getVariants().isEmpty()) {
+            product.setSellingPrice(request.getSellingPrice());
+        } else {
+            BigDecimal lowestVariantPrice = request.getVariants().stream()
+                    .map(ProductRequest.ProductVariantRequest::getSellingPrice)
+                    .min(BigDecimal::compareTo)
+                    .orElseThrow(() -> new ServiceException(HttpStatus.BAD_REQUEST.value(), "At least one variant price is required."));
+
+            product.setSellingPrice(lowestVariantPrice);
+        }
+
+        product.setCostPrice(request.getCostPrice());
+        product.setProductLink(request.getProductLink());
+        product.setProductFilename(request.getProductFilename());
+        product.setSku(request.getSku());
+        product.setBarcode(request.getBarcode());
+        product.setStatus(ItemStatus.ACTIVE);
+
+        /* Variants */
+        List<AppProductVariant> variants = new ArrayList<>();
+
+        if (request.getVariants() != null) {
+            for (ProductRequest.ProductVariantRequest variantRequest : request.getVariants()) {
+                AppProductVariant variant = new AppProductVariant();
+                variant.setVariantName(variantRequest.getVariantName());
+                variant.setSellingPrice(variantRequest.getSellingPrice());
+                variant.setStatus(ItemStatus.ACTIVE);
+                variants.add(variant);
+            }
+        }
+
+        product.updateVariants(variants);
+
+        appProductRepository.save(product);
+
+        return CommonResponse.builder()
+                .returnCode(HttpStatus.OK.value())
+                .returnMessage("Product updated successfully!")
+                .build();
+    }
+
+    public ProductResponse getProductBySKU(String uuid, String sku) throws ServiceException {
+        AppProduct appProduct = this.findProductBySku(uuid, sku);
+        ProductResponse response = ObjectUtils.copyAs(appProduct, ProductResponse.class);
+
+        /* Branch */
+        if (appProduct.getBranch() != null) {
+            AppBranch branch = appProduct.getBranch();
+
+            response.setBranch(BranchResponse.builder()
+                    .branchId(branch.getBranchId())
+                    .branchCode(branch.getBranchCode())
+                    .branchName(branch.getBranchName())
+                    .address(branch.getAddress())
+                    .isActive(branch.isActive())
+                    .build());
+        }
+
+        /* Category */
+        if (appProduct.getCategory() != null) {
+            AppCategory category = appProduct.getCategory();
+
+            response.setCategory(ProductCategoryResponse.builder()
+                    .id(category.getId())
+                    .categoryCode(category.getCategoryCode())
+                    .categoryName(category.getCategoryName())
+                    .description(category.getDescription())
+                    .linkedItemsCount(appProductRepository.countByCategory_CategoryCode(category.getCategoryCode()))
+                    .active(category.getActive())
+                    .build());
+        }
+
+        if (appProduct.getVariants() != null && !appProduct.getVariants().isEmpty()) {
+            response.setVariants(
+                    appProduct.getVariants().stream()
+                            .map(variant -> {
+                                ProductResponse.ProductVariantResponse variantResponse =
+                                        new ProductResponse.ProductVariantResponse();
+                                variantResponse.setId(variant.getId());
+                                variantResponse.setVariantName(variant.getVariantName());
+                                variantResponse.setSellingPrice(variant.getSellingPrice());
+                                variantResponse.setStatus(variant.getStatus());
+
+                                return variantResponse;
+                            })
+                            .toList()
+            );
+        }
+        return response;
+    }
+
     public List<InventoryItemResponse> getAllInventoryItems() {
         List<AppInventoryItem> items = appInventoryItemRepository.findAll(
                 Sort.by(Sort.Direction.DESC, "id")
@@ -462,5 +565,42 @@ public class ProductInventoryService {
             throw new ServiceException(HttpStatus.NOT_FOUND.value(), "Item supplier not found.");
         }
         return supplier;
+    }
+
+    public CommonResponse deactivateProduct(String uuid, String sku) throws ServiceException {
+
+        AppProduct appProduct = this.findProductBySku(uuid, sku);
+
+        appProduct.setStatus(ItemStatus.INACTIVE);
+        appProductRepository.save(appProduct);
+
+        return CommonResponse.builder()
+                .returnCode(HttpStatus.OK.value())
+                .returnMessage("Product SKU " + sku + " has been disabled.")
+                .build();
+    }
+
+    public CommonResponse activateProduct(String uuid, String sku) throws ServiceException {
+
+        AppProduct appProduct = this.findProductBySku(uuid, sku);
+
+        appProduct.setStatus(ItemStatus.ACTIVE);
+        appProductRepository.save(appProduct);
+
+        return CommonResponse.builder()
+                .returnCode(HttpStatus.OK.value())
+                .returnMessage("Product SKU " + sku + " has been enabled.")
+                .build();
+    }
+
+    public AppProduct findProductBySku(String uuid, String sku) throws ServiceException {
+        AppProduct appProduct = appProductRepository.findBySku(sku);
+
+        if (appProduct == null) {
+            loggingService.error(uuid, getClass().getName(), "Product not found with product SKU: " +
+                    sku, HttpStatus.NOT_FOUND.value());
+            throw new ServiceException(HttpStatus.NOT_FOUND.value(), "Product not found.");
+        }
+        return appProduct;
     }
 }

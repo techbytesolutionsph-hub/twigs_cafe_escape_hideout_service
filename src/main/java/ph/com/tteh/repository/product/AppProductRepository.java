@@ -16,4 +16,6 @@ public interface AppProductRepository extends JpaRepository<AppProduct, Long> {
 
     @Query("SELECT p.sku FROM AppProduct p WHERE p.category.id = :categoryId AND p.sku IS NOT NULL")
     List<String> findSkusByCategoryId(@Param("categoryId") Long categoryId);
+
+    AppProduct findBySku(String sku);
 }

@@ -71,9 +71,40 @@ public class ProductInventoryController {
         return ResponseEntity.ok(productInventoryService.getAllProducts());
     }
 
+    @Operation(summary = "Get Product by SKU")
+    @GetMapping("/get-product-by-sku")
+    public ResponseEntity<ProductResponse> getAllProducts(@RequestParam("sku") String sku) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        return ResponseEntity.ok(productInventoryService.getProductBySKU(uuid, sku));
+    }
+
     @Operation(summary = "Get All Inventory Items")
     @GetMapping("/get-inventory-items")
     public ResponseEntity<List<InventoryItemResponse>> getAllInventoryItems() {
         return ResponseEntity.ok(productInventoryService.getAllInventoryItems());
+    }
+
+    @Operation(summary = "Update Product")
+    @PutMapping("/update-product")
+    public ResponseEntity<CommonResponse> updateProduct(@Valid @RequestBody ProductRequest request) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "ProductRequest : " + request.toString());
+        return ResponseEntity.ok(productInventoryService.updateProduct(uuid, request));
+    }
+
+    @Operation(summary = "Deactivate Product")
+    @PutMapping("/deactivate-product")
+    public ResponseEntity<CommonResponse> deactivateProduct(@RequestParam("sku") String sku) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "Product SKU : " + sku);
+        return ResponseEntity.ok(productInventoryService.deactivateProduct(uuid, sku));
+    }
+
+    @Operation(summary = "Activate Product")
+    @PutMapping("/activate-product")
+    public ResponseEntity<CommonResponse> activateProduct(@RequestParam("sku") String sku) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "Product SKU : " + sku);
+        return ResponseEntity.ok(productInventoryService.activateProduct(uuid, sku));
     }
 }

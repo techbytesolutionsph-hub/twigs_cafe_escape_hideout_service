@@ -1,7 +1,4 @@
 $(document).ready(function () {
-    initializeDatePicker('.addProductForm [name="manufacturingDate"]', "Select manufacturing date");
-    initializeDatePicker('.addProductForm [name="expirationDate"]', "Select expiration date");
-    initializeDatePicker('.addProductForm [name="deliveryDate"]', "Select delivery date");
     initializeClientPhotoUpload();
 
     const form = $('.addProductForm');
@@ -191,7 +188,7 @@ $(document).ready(function () {
             sku: $('#pos-product-sku').val(),
             barcode: $('#pos-product-barcode').val(),
             productLink: $('#clientPhotoPreview').attr('src') || '',
-            productFilename: $('#pos-product-inventory-item').find(':selected').attr('data-filename') || uploadedPhoto?.original_filename || '',
+            productFilename: uploadedPhoto?.original_filename || $('#productFilename').val() || $('#pos-product-inventory-item').find(':selected').attr('data-filename') || '',
             variants: getProductVariants()
         };
     }
