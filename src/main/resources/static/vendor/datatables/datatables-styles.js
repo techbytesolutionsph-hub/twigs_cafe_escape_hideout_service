@@ -294,6 +294,23 @@ $(document).ready(function() {
         `
     }
   });
+
+  $('#stockBatchesTable').DataTable({
+    pageLength: 5,
+    lengthMenu: [
+      [5, 10, 25, 50, 100],
+      [5, 10, 25, 50, 100]
+    ],
+    order: [[0, 'desc']],
+    language: {
+      emptyTable: `
+            <div class="icon-empty-state">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                <div>No stock batch records found</div>
+            </div>
+        `
+    }
+  });
   //
   // $('#interviewRecordsTable').DataTable({
   //   pageLength: 5,

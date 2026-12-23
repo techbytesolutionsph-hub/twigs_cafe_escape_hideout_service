@@ -7,6 +7,7 @@ import ph.com.tteh.entity.staff.generalinfo.AppEmployeeProfile;
 import ph.com.tteh.entity.user.*;
 import ph.com.tteh.enums.Gender;
 import ph.com.tteh.enums.UserRole;
+import ph.com.tteh.enums.product.InventoryHandlingArea;
 
 
 import java.util.Collection;
@@ -23,6 +24,7 @@ public class PortalUserDetails implements UserDetails {
     private final String branchCode;
     private final String branchName;
     private final Long branchId;
+    private final Set<InventoryHandlingArea> handlingAreas;
 
     public PortalUserDetails(AppUser user) {
         this.user = user;
@@ -53,6 +55,12 @@ public class PortalUserDetails implements UserDetails {
                     .anyMatch(r -> r.getUserRole() == UserRole.SUPER_ADMIN)
                 ? "Super Admin"
                 : "Unassigned";
+
+        this.handlingAreas = staff != null
+                ? staff.getEmploymentInformation()
+                .getPosition()
+                .getHandlingAreas()
+                : Set.of();
 
         this.profileImageUrl = this.resolveProfileImage(staff);
 
@@ -178,6 +186,10 @@ public class PortalUserDetails implements UserDetails {
 
     public String getPosition() {
         return position;
+    }
+
+    public Set<InventoryHandlingArea> getHandlingAreas() {
+        return handlingAreas;
     }
 
     public AppBranch getBranch() {

@@ -4,10 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import ph.com.tteh.entity.common.AuditableEntity;
 import ph.com.tteh.entity.user.AppBranch;
-import ph.com.tteh.enums.product.InventoryStorageLocation;
-import ph.com.tteh.enums.product.ItemSource;
-import ph.com.tteh.enums.product.ItemStatus;
-import ph.com.tteh.enums.product.InventoryUnit;
+import ph.com.tteh.enums.product.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -34,9 +31,16 @@ public class AppInventoryItem extends AuditableEntity {
     @JoinColumn(name = "category_id", nullable = false)
     private AppCategory category;
 
+    @Column(name = "invoice_number")
+    private String invoiceNumber;
+
     @Enumerated(EnumType.STRING)
-    @Column(name = "item_source")
-    private ItemSource itemSource;
+    @Column(name = "storage_location")
+    private InventoryStorageLocation storageLocation;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "inventory_handling_area")
+    private InventoryHandlingArea inventoryHandlingArea;
 
     @Column(name = "sku")
     private String sku;
@@ -56,15 +60,24 @@ public class AppInventoryItem extends AuditableEntity {
     @Column(name = "opening_stock", precision = 12, scale = 3)
     private BigDecimal openingStock = BigDecimal.ZERO;
 
+    @Column(name = "maximum_stock", precision = 12, scale = 3)
+    private BigDecimal maximumStock;
+
     @Column(name = "low_stock", precision = 12, scale = 3)
     private BigDecimal lowStock = BigDecimal.ZERO;
 
     @Column(name = "total_stock", precision = 12, scale = 3)
     private BigDecimal totalStock = BigDecimal.ZERO;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "storage_location")
-    private InventoryStorageLocation storageLocation;
+    @Column(name = "unit_price", precision = 12, scale = 2)
+    private BigDecimal unitPrice;
+
+    @Column(name = "expiration_date")
+    private LocalDate expirationDate;
+
+    /* Inventory Characteristics */
+    @Column(name = "is_perishable")
+    private Boolean isPerishable = false;
 
 
     /* Supplier Information */
@@ -76,25 +89,21 @@ public class AppInventoryItem extends AuditableEntity {
     @Column(name = "purchase_unit")
     private InventoryUnit purchaseUnit;
 
-    @Column(name = "unit_cost", precision = 12, scale = 2)
-    private BigDecimal unitCost;
+    @Column(name = "purchase_quantity", precision = 12, scale = 2)
+    private BigDecimal purchaseQuantity;
+
+    @Column(name = "purchase_unit_cost", precision = 12, scale = 2)
+    private BigDecimal purchaseUnitCost;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "conversion_unit")
+    private InventoryUnit conversionUnit;
 
     @Column(name = "conversion_quantity", precision = 12, scale = 2)
     private BigDecimal conversionQuantity;
 
-
-    /* Receiving Information */
-    @Column(name = "delivery_date")
-    private LocalDate deliveryDate;
-
-    @Column(name = "invoice_no")
-    private String invoiceNumber;
-
-    @Column(name = "manufacturing_date")
-    private LocalDate manufacturingDate;
-
-    @Column(name = "expiration_date")
-    private LocalDate expirationDate;
+    @Column(name = "conversion_unit_cost", precision = 12, scale = 2)
+    private BigDecimal conversionUnitCost;
 
     /* Item Image */
     @Column(name = "item_link")
@@ -110,11 +119,12 @@ public class AppInventoryItem extends AuditableEntity {
     private ItemStatus status;
 
     @Column(name = "track_stock")
-    private Boolean trackStock = true;
+    private Boolean trackStock = false;
 
     @Column(name = "track_expiration")
     private Boolean trackExpiration = false;
 
     @OneToMany(mappedBy = "inventoryItem", fetch = FetchType.LAZY)
-    private List<AppInventoryBatch> inventoryBatches = new ArrayList<>();
+    private List<AppInventoryWeeklyStock> weeklyStockRecords = new ArrayList<>();
+
 }

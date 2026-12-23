@@ -5,8 +5,11 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import ph.com.tteh.entity.product.AppInventoryItem;
+import ph.com.tteh.enums.product.InventoryHandlingArea;
+import ph.com.tteh.enums.product.ItemStatus;
 
 import java.util.List;
+import java.util.Set;
 
 @Repository
 public interface AppInventoryItemRepository extends JpaRepository<AppInventoryItem, Long> {
@@ -14,6 +17,28 @@ public interface AppInventoryItemRepository extends JpaRepository<AppInventoryIt
     long countByCategory_Id(Long categoryId);
     Long countByCategory_CategoryCode(String categoryCode);
 
+    List<AppInventoryItem> findAllByStatusOrderByIdDesc(ItemStatus status);
+
+    AppInventoryItem findBySku(String sku);
+
     @Query("SELECT i.sku FROM AppInventoryItem i WHERE i.category.id = :categoryId AND i.sku IS NOT NULL")
     List<String> findSkusByCategoryId(@Param("categoryId") Long categoryId);
+
+    List<AppInventoryItem> findByBranch_BranchCodeAndInventoryHandlingAreaAndStatusOrderByItemNameAsc(
+            String branchCode,
+            InventoryHandlingArea handlingArea,
+            ItemStatus status
+    );
+
+    List<AppInventoryItem> findByBranch_BranchCodeAndInventoryHandlingAreaInAndStatusOrderByItemNameAsc(
+            String branchCode,
+            Set<InventoryHandlingArea> handlingAreas,
+            ItemStatus status
+    );
+
+    List<AppInventoryItem> findByBranch_BranchCodeAndStatusOrderByItemNameAsc(
+            String branchCode,
+            ItemStatus status
+    );
+
 }

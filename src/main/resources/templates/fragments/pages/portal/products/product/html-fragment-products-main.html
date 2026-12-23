@@ -6,10 +6,10 @@
 -->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-    <div th:fragment="products-main(products)">
+    <div th:fragment="products-main(kpi, products)">
         <!-- Product Main - START -->
         <div class="row kpi-cards">
-            <!-- Total Employees count -->
+            <!-- Total Products count -->
             <div class="col-xl-3 col-md-6 mb-4">
                 <div class="card shadow h-100 py-1">
                     <div class="card-body-white" style="background-color: white !important;">
@@ -26,11 +26,11 @@
                                 <div class="kpi-header text-xs font-weight-bolder mb-2">
                                     Total Products
                                 </div>
-                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalProducts.value}">
                                     0
                                 </div>
                                 <div class="text-xs text-muted mt-2">
-                                    <span class="kpi-circle-badge">
+                                    <span class="kpi-circle-badge" th:text="${kpi.totalProducts.message}">
                                         Active physical products
                                     </span>
                                 </div>
@@ -40,7 +40,7 @@
                 </div>
             </div>
 
-            <!-- Total Currently Active Employees count -->
+            <!-- Total Product Categories count -->
             <div class="col-xl-3 col-md-6 mb-4">
                 <div class="card shadow h-100 py-1">
                     <div class="card-body-white" style="background-color: white !important;">
@@ -57,11 +57,11 @@
                                 <div class="kpi-header text-xs font-weight-bolder mb-2">
                                     Active Products
                                 </div>
-                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalActiveProducts.value}">
                                     0
                                 </div>
                                 <div class="text-xs text-muted mt-2">
-                                    <span class="kpi-circle-badge">
+                                    <span class="kpi-circle-badge" th:text="${kpi.totalActiveProducts.message}">
                                         Available for sale
                                     </span>
                                 </div>
@@ -71,7 +71,7 @@
                 </div>
             </div>
 
-            <!-- Total On Leave Employees count -->
+            <!-- Total Inactive Products count -->
             <div class="col-xl-3 col-md-6 mb-4">
                 <div class="card shadow h-100 py-1">
                     <div class="card-body-white" style="background-color: white !important;">
@@ -86,13 +86,13 @@
                             <!-- Text -->
                             <div class="col">
                                 <div class="kpi-header text-xs font-weight-bolder mb-2">
-                                    Total Variants
+                                    Total Categories
                                 </div>
-                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalProductCategories.value}">
                                     0
                                 </div>
                                 <div class="text-xs text-muted mt-2">
-                                    <span class="kpi-circle-badge">
+                                    <span class="kpi-circle-badge" th:text="${kpi.totalProductCategories.message}">
                                         Available options
                                     </span>
                                 </div>
@@ -119,11 +119,11 @@
                                 <div class="kpi-header text-xs font-weight-bolder mb-2">
                                     Inactive Products
                                 </div>
-                                <div class="kpi-count h5 mb-0 text-gray-700">
+                                <div class="kpi-count h5 mb-0 text-gray-700" th:text="${kpi.totalInactiveProducts.value}">
                                     0
                                 </div>
                                 <div class="text-xs text-muted mt-2">
-                                    <span class="kpi-circle-badge">
+                                    <span class="kpi-circle-badge" th:text="${kpi.totalInactiveProducts.message}">
                                         Unavailable for sale
                                     </span>
                                 </div>

@@ -33,4 +33,9 @@ public class DashboardMetricsResponse {
     private DashboardCardResponse totalSentOffers;
     private DashboardCardResponse totalAcceptedOffers;
     private DashboardCardResponse totalRejectedOffers;
+
+    private DashboardCardResponse totalProducts;
+    private DashboardCardResponse totalActiveProducts;
+    private DashboardCardResponse totalInactiveProducts;
+    private DashboardCardResponse totalProductCategories;
 }

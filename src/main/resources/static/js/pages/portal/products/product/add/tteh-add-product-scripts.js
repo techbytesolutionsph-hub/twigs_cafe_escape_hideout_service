@@ -26,7 +26,7 @@ $(document).ready(function () {
             $('#pos-product-branch').val(branchCode).trigger('change');
         }
 
-        $('#pos-product-price').val(selectedItem.data('unit-cost'));
+        $('#pos-product-cost-price').val(selectedItem.data('unit-cost'));
         $('#pos-product-sku').val(selectedItem.data('sku'));
         $('#pos-product-barcode').val(selectedItem.data('barcode'));
 

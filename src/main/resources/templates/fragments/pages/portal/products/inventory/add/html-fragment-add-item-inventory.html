@@ -6,7 +6,7 @@
 -->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-    <div th:fragment="add-item-inventory(categories, branches, suppliers)">
+    <div th:fragment="add-item-inventory(categories, branchCode, suppliers)">
         <!-- Add Item Inventory Main - START -->
         <form class="addItemForm">
             <div class="client-form-layout">
@@ -18,31 +18,18 @@
                                 <i class="bi bi-box-seam me-2"></i>
                             </div>
                             <div class="section-header-content">
-                                <h3>Item Information</h3>
+                                <h3>Item Details</h3>
                                 <p>Enter the item name, category, and basic details.</p>
                             </div>
                         </div>
                         <div class="client-section-body">
                             <div class="row px-2">
-                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                <input type="hidden" id="pos-item-branch" name="branchId" th:value="${branchCode}">
+                                <div class="col-12 col-md-12 mt-2 mb-2">
                                     <label for="pos-item-name" class="form-label text-sm fw-bold text-gray-700">Item Name<span class="required">*</span></label>
                                     <input type="text" class="form-control text-sm" id="pos-item-name" placeholder="Enter item name" required>
                                     <div class="invalid-feedback">
                                         Please enter item name.
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-md-6 mt-2 mb-2">
-                                    <label for="pos-item-branch" class="form-label text-sm fw-bold text-gray-800">Branch<span class="required">*</span></label>
-                                    <select class="form-control text-sm variation-discount-type" id="pos-item-branch" required>
-                                        <option value="" selected disabled>Select a branch</option>
-                                        <option th:each="branch : ${branches}"
-                                                th:value="${branch.branchCode}"
-                                                th:text="${branch.branchName}">
-                                        </option>
-                                    </select>
-                                    <div class="invalid-feedback">
-                                        Please select a branch.
                                     </div>
                                 </div>
 
@@ -61,15 +48,43 @@
                                 </div>
 
                                 <div class="col-12 col-md-6 mt-2 mb-2">
-                                    <label for="pos-item-source" class="form-label text-sm fw-bold text-gray-800">Item Source<span class="required">*</span></label>
-                                    <select class="form-control text-sm variation-discount-type" id="pos-item-source" required>
-                                        <option value="" selected disabled>Select an item source</option>
-                                        <option value="PURCHASED">Purchased</option>
-                                        <option value="IN_HOUSE">In House</option>
-                                        <option value="OTHERS">Others</option>
+                                    <label for="pos-item-supplier-invoice-no" class="form-label text-sm fw-bold text-gray-700">Invoice No. <small class="text-muted fw-normal">(Optional)</small></label>
+                                    <input type="text" class="form-control text-sm" id="pos-item-supplier-invoice-no" placeholder="Enter invoice number">
+                                    <div class="invalid-feedback">
+                                        Please enter invoice number.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-item-storage-location" class="form-label text-sm fw-bold text-gray-800">Storage Location<span class="required">*</span></label>
+                                    <select class="form-control text-sm variation-discount-type" id="pos-item-storage-location" required>
+                                        <option value="" selected>Select a storage location</option>
+                                        <option value="CHILLER">Chiller</option>
+                                        <option value="FREEZER">Freezer</option>
+                                        <option value="DRY_STORAGE">Dry Storage</option>
+                                        <option value="DISPLAY_AREA">Display Area</option>
+                                        <option value="BAR_AREA">Bar Area</option>
+                                        <option value="KITCHEN_AREA">Kitchen Area</option>
+                                        <option value="COUNTER_AREA">Counter Area</option>
+                                        <option value="OTHER">Other</option>
                                     </select>
                                     <div class="invalid-feedback">
-                                        Please select an item source.
+                                        Please select a valid storage location.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-item-inventory-handling-area" class="form-label text-sm fw-bold text-gray-800">Inventory Handling Area<span class="required">*</span></label>
+                                    <select class="form-control text-sm variation-discount-type" id="pos-item-inventory-handling-area" required>
+                                        <option value="" selected>Select an inventory handling area</option>
+                                        <option value="KITCHEN">Kitchen</option>
+                                        <option value="BAR">Bar</option>
+                                        <option value="SERVICE_AREA">Service Area</option>
+                                        <option value="STORAGE">Storage</option>
+                                        <option value="OFFICE">Office</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select an inventory handling area.
                                     </div>
                                 </div>
 
@@ -131,6 +146,33 @@
                                 </div>
 
                                 <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-item-unit-price" class="form-label text-sm fw-bold text-gray-700">Cost Per Unit</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₱</span>
+                                        <input type="number" class="form-control text-sm" id="pos-item-unit-price" placeholder="0.00" min="0" step="0.01">
+                                    </div>
+                                    <div class="invalid-feedback">
+                                        Please enter a unit price.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-item-max-stock" class="form-label text-sm fw-bold text-gray-700">Maximum Stock<span class="required">*</span></label>
+                                    <input type="number" class="form-control text-sm" id="pos-item-max-stock" min="0" placeholder="0" required>
+                                    <div class="invalid-feedback">
+                                        Please enter a maximum stock.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                    <label for="pos-item-low-stock" class="form-label text-sm fw-bold text-gray-700">Low-stock Threshold<span class="required">*</span></label>
+                                    <input type="number" class="form-control text-sm" id="pos-item-low-stock" min="0" placeholder="0" required>
+                                    <div class="invalid-feedback">
+                                        Please enter a low-stock threshold.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6 mt-2 mb-2">
                                     <label for="pos-item-opening-stock" class="form-label text-sm fw-bold text-gray-700">Opening Stock<span class="required">*</span></label>
                                     <input type="number" class="form-control text-sm" id="pos-item-opening-stock" min="0" placeholder="0" required>
                                     <div class="invalid-feedback">
@@ -138,29 +180,54 @@
                                     </div>
                                 </div>
 
-                                <div class="col-12 col-md-6 mt-2 mb-2">
-                                    <label for="pos-item-low-stock" class="form-label text-sm fw-bold text-gray-700">Low Stock Threshold<span class="required">*</span></label>
-                                    <input type="number" class="form-control text-sm" id="pos-item-low-stock" min="0" placeholder="0" required>
-                                    <div class="invalid-feedback">
-                                        Please enter a low stock threshold.
+                                <div class="col-12 col-md-6 mt-1 mb-2">
+                                    <label for="pos-item-expiration-date" class="text-sm fw-bold text-gray-700">Expiration  <small class="text-muted fw-normal">(Optional)</small></label>
+                                    <div class="date-input-wrapper">
+                                        <input type="text" name="expirationDate" id="pos-item-expiration-date" class="form-control" placeholder="Select expiration date">
+                                        <i class="bi bi-calendar-event calendar-icon"></i>
+                                        <div class="invalid-feedback">
+                                            Please select expiration date.
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="col-12 col-md-6 mt-2 mb-2">
-                                    <label for="pos-item-storage-location" class="form-label text-sm fw-bold text-gray-800">Storage Location<span class="required">*</span></label>
-                                    <select class="form-control text-sm variation-discount-type" id="pos-item-storage-location" required>
-                                        <option value="" selected>Select a storage location</option>
-                                        <option value="CHILLER">Chiller</option>
-                                        <option value="FREEZER">Freezer</option>
-                                        <option value="DRY_STORAGE">Dry Storage</option>
-                                        <option value="DISPLAY_AREA">Display Area</option>
-                                        <option value="BAR_AREA">Bar Area</option>
-                                        <option value="KITCHEN_AREA">Kitchen Area</option>
-                                        <option value="COUNTER_AREA">Counter Area</option>
-                                        <option value="OTHER">Other</option>
-                                    </select>
-                                    <div class="invalid-feedback">
-                                        Please select a valid storage location.
+                                <!-- Inventory Characteristics -->
+                                <div class="col-12 col-md-12 mt-2 mb-2">
+                                    <div class="d-flex align-items-center justify-content-between border rounded p-3">
+                                        <div>
+                                            <label for="pos-item-perishable" class="form-label text-sm fw-bold text-gray-800">
+                                                Perishable Item
+                                            </label>
+                                            <p class="text-muted text-xs mb-0">
+                                                Enable if this item can spoil or has a limited shelf life.
+                                            </p>
+                                        </div>
+
+                                        <div class="form-check form-switch mb-0">
+                                            <input type="checkbox" class="form-check-input twigs-switch" id="pos-item-perishable" name="isPerishable" value="true" role="switch">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-12 mt-2 mb-2">
+                                    <div class="d-flex align-items-center justify-content-between border rounded p-3">
+                                        <div>
+                                            <label for="pos-item-track-stock" class="form-label text-sm fw-bold text-gray-800">
+                                                Track Stock
+                                            </label>
+                                            <p class="text-muted text-xs mb-0">
+                                                Enable if you want to monitor this item's inventory quantity and stock movements.
+                                            </p>
+                                        </div>
+
+                                        <div class="form-check form-switch mb-0">
+                                            <input type="checkbox"
+                                                   class="form-check-input twigs-switch"
+                                                   id="pos-item-track-stock"
+                                                   name="trackStock"
+                                                   value="true"
+                                                   role="switch">
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -173,8 +240,8 @@
                                 <i class="bi bi-truck me-2"></i>
                             </div>
                             <div class="section-header-content">
-                                <h3>Supplier Information</h3>
-                                <p>Assign a preferred supplier for this product.</p>
+                                <h3>Supplier & Purchase Information</h3>
+                                <p>Configure the preferred supplier, purchase unit, item cost and conversion quantity.</p>
                             </div>
 
                             <div class="form-check form-switch mb-0 ms-auto">
@@ -184,7 +251,7 @@
 
                         <div class="client-section-body" id="itemInventorySection" style="display: none;">
                             <div class="row px-2">
-                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                <div class="col-12 col-md-12 mt-2 mb-2">
                                     <label for="pos-item-supplier" class="form-label text-sm fw-bold text-gray-700">
                                         Preferred Supplier<span class="required">*</span>
                                     </label>
@@ -202,11 +269,12 @@
                                     </div>
                                 </div>
 
-                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                <div class="col-12 col-md-4 mt-2 mb-2">
                                     <label for="pos-item-purchase-unit" class="form-label text-sm fw-bold text-gray-800">Purchase Unit<span class="required">*</span></label>
                                     <select class="form-control text-sm variation-discount-type" id="pos-item-purchase-unit" required>
                                         <option value="" selected disabled>Select a purchase unit</option>
                                         <option value="PIECE">Piece (pc)</option>
+                                        <option value="SLICE">Slice</option>
                                         <option value="GRAM">Gram (g)</option>
                                         <option value="KILOGRAM">Kilogram (kg)</option>
                                         <option value="VOLUME">Liter (L)</option>
@@ -222,89 +290,69 @@
                                     </div>
                                 </div>
 
-                                <div class="col-12 col-md-6 mt-2 mb-2">
-                                    <label for="pos-item-unit-cost" class="form-label text-sm fw-bold text-gray-700">Purchase Unit Cost<span class="required">*</span></label>
+                                <div class="col-12 col-md-4 mt-2 mb-2">
+                                    <label for="pos-item-purchase-quantity" class="form-label text-sm fw-bold text-gray-700">Purchase Quantity<span class="required">*</span></label>
+                                    <input type="number" class="form-control text-sm" id="pos-item-purchase-quantity" min="0" placeholder="0" required>
+                                    <div class="invalid-feedback">
+                                        Please enter a purchase quantity.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 mt-2 mb-2">
+                                    <label for="pos-item-purchase-unit-cost" class="form-label text-sm fw-bold text-gray-700">Purchase Unit Cost<span class="required">*</span></label>
                                     <div class="input-group">
                                         <span class="input-group-text">₱</span>
-                                        <input type="number" class="form-control text-sm" id="pos-item-unit-cost" placeholder="0.00" min="0" step="0.01" required>
+                                        <input type="number" class="form-control text-sm" id="pos-item-purchase-unit-cost" placeholder="0.00" min="0" step="0.01" required>
                                     </div>
                                     <div class="invalid-feedback">
                                         Please enter a purchase unit cost.
                                     </div>
                                 </div>
 
-                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                <div class="col-12 col-md-4 mt-2 mb-2">
+                                    <label for="pos-item-conversion-unit" class="form-label text-sm fw-bold text-gray-800">Conversion Unit<span class="required">*</span></label>
+                                    <select class="form-control text-sm variation-discount-type" id="pos-item-conversion-unit" required>
+                                        <option value="" selected disabled>Select a purchase unit</option>
+                                        <option value="PIECE">Piece (pc)</option>
+                                        <option value="SLICE">Slice</option>
+                                        <option value="GRAM">Gram (g)</option>
+                                        <option value="KILOGRAM">Kilogram (kg)</option>
+                                        <option value="VOLUME">Liter (L)</option>
+                                        <option value="VOLUME">Milliliter (ml)</option>
+                                        <option value="BOTTLE">Bottle (btl)</option>
+                                        <option value="BOX">Box (box)</option>
+                                        <option value="SACK">Sack (sk)</option>
+                                        <option value="PACK">Pack (pack)</option>
+                                        <option value="COMBO">Combo/Set (set)</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a conversion unit.
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4 mt-2 mb-2">
                                     <label for="pos-item-conversion-quantity" class="form-label text-sm fw-bold text-gray-700">
                                         Conversion Quantity<span class="required">*</span>
                                     </label>
                                     <div class="input-group">
-                                        <input type="number"
-                                               class="form-control text-sm"
-                                               id="pos-item-conversion-quantity"
-                                               placeholder="0.00"
-                                               min="0"
-                                               step="0.01"
-                                               required>
-                                        <span class="input-group-text text-sm">pcs/box</span>
+                                        <input type="number" class="form-control text-sm" id="pos-item-conversion-quantity" placeholder="0.00" min="0" step="0.01" required>
+                                        <span id="pos-item-conversion-label" class="input-group-text text-sm">
+                                            slices/cake
+                                        </span>
                                     </div>
                                     <div class="invalid-feedback">
-                                        Please enter a unit cost.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="client-section-card mb-2" id="receivingInformationSection" style="display: none;">
-                        <div class="client-section-header">
-                            <div class="section-icon">
-                                <i class="bi bi-calendar me-2"></i>
-                            </div>
-                            <div class="section-header-content">
-                                <h3>Receiving Information</h3>
-                                <p>Record delivery details, batch information, and product expiration dates.</p>
-                            </div>
-                        </div>
-                        <div class="client-section-body">
-                            <div class="row px-2">
-                                <div class="col-12 col-md-6 mt-1 mb-2">
-                                    <label for="pos-item-delivery-date" class="text-sm fw-bold text-gray-700">Delivery Date<span class="required">*</span></label>
-                                    <div class="date-input-wrapper">
-                                        <input type="text" name="deliveryDate" id="pos-item-delivery-date" class="form-control" placeholder="Select delivery date" required>
-                                        <i class="bi bi-calendar-event calendar-icon"></i>
-                                        <div class="invalid-feedback">
-                                            Please select delivery date.
-                                        </div>
+                                        Please enter a conversion quantity.
                                     </div>
                                 </div>
 
-                                <div class="col-12 col-md-6 mt-2 mb-2">
-                                    <label for="pos-item-invoice-no" class="form-label text-sm fw-bold text-gray-700">Invoice No.</label>
-                                    <input type="text" class="form-control text-sm" id="pos-item-invoice-no" placeholder="Enter invoice number">
+                                <div class="col-12 col-md-4 mt-2 mb-2">
+                                    <label for="pos-item-conversion-unit-cost" class="form-label text-sm fw-bold text-gray-700">Conversion Unit Cost<span class="required">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₱</span>
+                                        <input type="number" class="form-control text-sm" id="pos-item-conversion-unit-cost" placeholder="0.00" min="0" step="0.01" readonly required>
+                                    </div>
                                     <div class="invalid-feedback">
-                                        Please enter invoice number.
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-md-6 mt-1 mb-2">
-                                    <label for="pos-item-manufacturing-date" class="text-sm fw-bold text-gray-700">Manufacturing Date<span class="required">*</span></label>
-                                    <div class="date-input-wrapper">
-                                        <input type="text" name="manufacturingDate" id="pos-item-manufacturing-date" class="form-control" placeholder="Select manufacturing date" required>
-                                        <i class="bi bi-calendar-event calendar-icon"></i>
-                                        <div class="invalid-feedback">
-                                            Please select manufacturing date.
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-md-6 mt-1 mb-2">
-                                    <label for="pos-item-expiration-date" class="text-sm fw-bold text-gray-700">Expiration Date<span class="required">*</span></label>
-                                    <div class="date-input-wrapper">
-                                        <input type="text" name="expirationDate" id="pos-item-expiration-date" class="form-control" placeholder="Select expiration date" required>
-                                        <i class="bi bi-calendar-event calendar-icon"></i>
-                                        <div class="invalid-feedback">
-                                            Please select expiration date.
-                                        </div>
+                                        Please enter a conversion unit cost.
                                     </div>
                                 </div>
                             </div>

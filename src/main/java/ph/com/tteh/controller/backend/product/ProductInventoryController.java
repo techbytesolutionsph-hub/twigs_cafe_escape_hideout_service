@@ -34,35 +34,58 @@ public class ProductInventoryController {
         return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createInventoryItem(uuid, request));
     }
 
+    @Operation(summary = "Get Inventory Item by SKU")
+    @GetMapping("/get-inventory-items")
+    public ResponseEntity<List<InventoryItemResponse>> getAllInventoryItems() {
+        return ResponseEntity.ok(productInventoryService.getAllInventoryItems());
+    }
+
+    @Operation(summary = "Get All Inventory Items by SKU")
+    @GetMapping("/get-inventory-item-by-sku")
+    public ResponseEntity<InventoryItemResponse> getInventoryItemResponseBySku(@RequestParam("sku") String sku) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "Item SKU : " + sku);
+        return ResponseEntity.ok(productInventoryService.getInventoryItemResponseBySku(uuid, sku));
+    }
+
+    @Operation(summary = "Get All Inventory Items by Branch")
+    @GetMapping("/get-inventory-item-by-branch")
+    public ResponseEntity<List<InventoryStockAdjustmentItemResponse>> getInventoryItemsForAdjustment(@RequestParam("branchCode") String branchCode) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "Branch code : " + branchCode);
+        return ResponseEntity.ok(productInventoryService.getInventoryItemsForAdjustment(branchCode));
+    }
+
+    @Operation(summary = "Update Inventory Item")
+    @PutMapping("/update-item")
+    public ResponseEntity<CommonResponse> updateInventoryItem(@Valid @RequestBody InventoryItemRequest request) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "InventoryItemRequest : " + request.toString());
+        return ResponseEntity.ok(productInventoryService.updateInventoryItem(uuid, request));
+    }
+
+    @Operation(summary = "Deactivate Item")
+    @PutMapping("/deactivate-item")
+    public ResponseEntity<CommonResponse> deactivateItem(@RequestParam("sku") String sku) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "Item SKU : " + sku);
+        return ResponseEntity.ok(productInventoryService.deactivateItem(uuid, sku));
+    }
+
+    @Operation(summary = "Activate Item")
+    @PutMapping("/activate-item")
+    public ResponseEntity<CommonResponse> activateItem(@RequestParam("sku") String sku) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "Item SKU : " + sku);
+        return ResponseEntity.ok(productInventoryService.activateItem(uuid, sku));
+    }
+
     @Operation(summary = "Create Product")
     @PostMapping("/create-product")
     public ResponseEntity<CommonResponse> createProduct(@Valid @RequestBody ProductRequest request) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "ProductRequest : " + request.toString());
         return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createProduct(uuid, request));
-    }
-
-    @Operation(summary = "Create Category")
-    @PostMapping("/create-category")
-    public ResponseEntity<CommonResponse> createProductCategory(@Valid @RequestBody ProductCategoryRequest request) throws ServiceException {
-        String uuid = generateUUIDService.generateUUID();
-        loggingService.info(uuid, this.getClass().getName(), "", "ProductCategoryRequest : " + request.toString());
-        return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createProductCategory(uuid, request));
-    }
-
-    @Operation(summary = "Generate Product Identifiers")
-    @GetMapping("/generate-product-identifiers")
-    public ResponseEntity<ProductIdentifierResponse> generateProductIdentifiers(
-            @RequestParam String productName, @RequestParam String categoryCode) {
-        return ResponseEntity.ok(productInventoryService.generateProductIdentifiers(productName, categoryCode));
-    }
-
-    @Operation(summary = "Create Supplier")
-    @PostMapping("/create-supplier")
-    public ResponseEntity<CommonResponse> createSupplier(@Valid @RequestBody AppSupplierRequest request) throws ServiceException {
-        String uuid = generateUUIDService.generateUUID();
-        loggingService.info(uuid, this.getClass().getName(), "", "AppSupplierRequest : " + request.toString());
-        return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createSupplier(uuid, request));
     }
 
     @Operation(summary = "Get All Products")
@@ -76,12 +99,6 @@ public class ProductInventoryController {
     public ResponseEntity<ProductResponse> getAllProducts(@RequestParam("sku") String sku) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         return ResponseEntity.ok(productInventoryService.getProductBySKU(uuid, sku));
-    }
-
-    @Operation(summary = "Get All Inventory Items")
-    @GetMapping("/get-inventory-items")
-    public ResponseEntity<List<InventoryItemResponse>> getAllInventoryItems() {
-        return ResponseEntity.ok(productInventoryService.getAllInventoryItems());
     }
 
     @Operation(summary = "Update Product")
@@ -107,4 +124,36 @@ public class ProductInventoryController {
         loggingService.info(uuid, this.getClass().getName(), "", "Product SKU : " + sku);
         return ResponseEntity.ok(productInventoryService.activateProduct(uuid, sku));
     }
+
+    @Operation(summary = "Create Category")
+    @PostMapping("/create-category")
+    public ResponseEntity<CommonResponse> createProductCategory(@Valid @RequestBody ProductCategoryRequest request) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "ProductCategoryRequest : " + request.toString());
+        return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createProductCategory(uuid, request));
+    }
+
+    @Operation(summary = "Generate Product Identifiers")
+    @GetMapping("/generate-product-identifiers")
+    public ResponseEntity<ProductIdentifierResponse> generateProductIdentifiers(
+            @RequestParam String productName, @RequestParam String categoryCode) {
+        return ResponseEntity.ok(productInventoryService.generateProductIdentifiers(productName, categoryCode));
+    }
+
+    @Operation(summary = "Create Supplier")
+    @PostMapping("/create-supplier")
+    public ResponseEntity<CommonResponse> createSupplier(@Valid @RequestBody AppSupplierRequest request) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "AppSupplierRequest : " + request.toString());
+        return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createSupplier(uuid, request));
+    }
+
+    @Operation(summary = "Get Daily Stocks")
+    @GetMapping("/daily-stock")
+    public ResponseEntity<InventoryDailyStockResponse> getInventoryDailyStock(@Valid @ModelAttribute InventoryDailyStockRequest request) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "InventoryDailyStockRequest : " + request.toString());
+        return ResponseEntity.ok(productInventoryService.getInventoryDailyStock(uuid, request));
+    }
+
 }

@@ -6,6 +6,18 @@
     display: block !important;
 }
 
+#pos-product-name:disabled,
+#pos-product-branch:disabled,
+#pos-product-category:disabled,
+#pos-product-unit:disabled,
+#pos-product-sku:disabled,
+#pos-product-barcode:disabled{
+    background-color: #e9ecef !important;
+    color: #495057 !important;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
 @media (max-width: 991.98px) {
     .product-variant-item .product-variant-field {
         width: 100% !important;

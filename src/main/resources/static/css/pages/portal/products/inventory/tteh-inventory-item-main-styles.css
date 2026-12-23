@@ -1,0 +1,521 @@
+/* ==========================================
+   THE TWIGS - ITEM DETAIL MODAL
+========================================== */
+.view-item-modal .modal-dialog {
+    max-width: 760px;
+}
+
+.view-item-modal .modal-content {
+    border: 0;
+    border-radius: 16px !important;
+    overflow: hidden;
+    background: #f7f8f5;
+}
+
+/* Modal Body */
+.view-item-modal .modal-body {
+    background: #f7f8f5;
+    padding: 20px 24px 24px !important;
+}
+
+.view-item-modal .modal-body > .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* ==========================================
+   PRODUCT OVERVIEW
+========================================== */
+
+.item-overview-card {
+    background: #ffffff;
+    border: 1px solid #e7ece6;
+    border-radius: 13px;
+    padding: 16px;
+    margin-bottom: 2px;
+}
+
+.item-overview-image {
+    width: 92px;
+    height: 92px;
+    min-width: 92px;
+    border-radius: 11px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf4ee;
+    color: #398267;
+    font-size: 30px;
+}
+
+.item-overview-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-overview-card h5 {
+    font-size: 17px;
+    letter-spacing: -0.3px;
+    overflow-wrap: anywhere;
+}
+
+.item-status-badge,
+.item-category-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.item-status-badge.active {
+    color: #24734f;
+    background: #e5f4e9;
+}
+
+.item-status-badge.inactive {
+    color: #777777;
+    background: #eeeeee;
+}
+
+.item-category-badge {
+    color: #397765;
+    background: #edf3f2;
+}
+
+/* ==========================================
+   INFORMATION CARDS
+========================================== */
+
+.item-detail-card {
+    background: #ffffff;
+    border: 1px solid #e6ebe5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 7px rgba(16, 47, 34, 0.025);
+}
+
+.item-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0eb;
+    background: #ffffff;
+}
+
+.item-detail-header h6 {
+    color: #245e45;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 3px;
+}
+
+.item-detail-header p {
+    color: #929a92;
+    font-size: 10px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.item-detail-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.icon-green {
+    background: #eaf3ed;
+    color: #327755;
+}
+
+.icon-gold {
+    background: #f6f2e7;
+    color: #927a3f;
+}
+
+.icon-blue {
+    background: #edf3f2;
+    color: #397765;
+}
+
+.item-detail-body {
+    padding: 16px;
+}
+
+/* ==========================================
+   FIELD LABELS AND VALUES
+========================================== */
+
+.view-item-modal .item-detail-body label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #929a92;
+    margin-bottom: 5px;
+    letter-spacing: 0.25px;
+}
+
+.detail-value {
+    color: #34443a;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    background: #f8faf7;
+    border: 1px solid #edf0eb;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #68766b;
+}
+
+.detail-row strong {
+    color: #34443a;
+    font-size: 12px;
+    text-align: right;
+}
+
+/* ==========================================
+   PRICING
+========================================== */
+
+.price-detail-box {
+    height: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+}
+
+.selling-price-box {
+    background: #edf5ef;
+    border-color: #dceade;
+}
+
+.purchase-price-box {
+    background: #f5f3e9;
+    border-color: #eae4d3;
+}
+
+.price-detail-box label {
+    color: #748176 !important;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.price-detail-box .price-value {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.selling-price-box .price-value {
+    color: #216747;
+}
+
+.purchase-price-box .price-value {
+    color: #776331;
+}
+
+.price-detail-box span {
+    display: block;
+    color: #929a92;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+/* ==========================================
+   INVENTORY METRICS
+========================================== */
+
+.stock-metric-card {
+    position: relative;
+    height: 100%;
+    min-height: 108px;
+    border-radius: 10px;
+    padding: 12px 10px;
+    border: 1px solid transparent;
+    overflow: hidden;
+}
+
+.stock-metric-label {
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+}
+
+.stock-metric-value {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-top: 7px;
+    position: relative;
+    z-index: 1;
+}
+
+.stock-metric-unit {
+    font-size: 9px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+.stock-metric-icon {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    font-size: 24px;
+    opacity: 0.13;
+}
+
+.maximum-stock {
+    background: #edf4ee;
+    border-color: #dce9de;
+    color: #285b3c;
+}
+
+.maximum-stock .stock-metric-value {
+    color: #102f22;
+}
+
+.low-stock {
+    background: #f5f3e9;
+    border-color: #e9e3d2;
+    color: #8a7540;
+}
+
+.low-stock .stock-metric-value {
+    color: #66552b;
+}
+
+.opening-stock {
+    background: #edf3f2;
+    border-color: #d8e6e2;
+    color: #397765;
+}
+
+.opening-stock .stock-metric-value {
+    color: #24594b;
+}
+
+/* ==========================================
+   STOCK SUMMARY
+========================================== */
+
+.stock-summary-box {
+    padding: 12px;
+    background: #f8faf7;
+    border: 1px solid #edf0eb;
+    border-radius: 8px;
+    height: 100%;
+}
+
+/* ==========================================
+   FEATURE STATUS
+========================================== */
+
+.detail-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 10px;
+    border: 1px solid #edf0eb;
+    border-radius: 8px;
+    background: #fafbf9;
+    font-size: 10px;
+    color: #68766b;
+}
+
+.feature-status {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.feature-status.enabled {
+    color: #24734f;
+    background: #e5f4e9;
+}
+
+.feature-status.disabled {
+    color: #818781;
+    background: #eeeeee;
+}
+
+/* ==========================================
+   SUPPLIER
+========================================== */
+
+.supplier-overview {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #f8faf7;
+    border: 1px solid #edf0eb;
+}
+
+.supplier-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f0df;
+    color: #89733e;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.supplier-status {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+.supplier-status.active {
+    color: #24734f;
+    background: #e5f4e9;
+}
+
+.supplier-status.inactive {
+    color: #777777;
+    background: #eeeeee;
+}
+
+.supplier-notes {
+    font-size: 11px;
+    color: #68766b;
+    background: #f8faf7;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.empty-detail-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    color: #929a92;
+    font-size: 11px;
+    background: #f8faf7;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   CONVERSION
+========================================== */
+
+.conversion-summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    background: #edf3f2;
+    border: 1px solid #dce9e5;
+    border-radius: 8px;
+    color: #52736b;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.conversion-summary > i {
+    font-size: 17px;
+    flex-shrink: 0;
+    color: #397765;
+}
+
+.conversion-summary strong {
+    color: #24594b;
+}
+
+/* ==========================================
+   MODAL SCROLLBAR
+========================================== */
+
+.view-item-modal .modal-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.view-item-modal .modal-body::-webkit-scrollbar-thumb {
+    background: #cbd8cc;
+    border-radius: 10px;
+}
+
+.view-item-modal .modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 576px) {
+
+    .view-item-modal .modal-body {
+        padding: 14px !important;
+    }
+
+    .item-overview-image {
+        width: 72px;
+        height: 72px;
+        min-width: 72px;
+    }
+
+    .stock-metric-card {
+        min-height: 100px;
+        padding: 10px 7px;
+    }
+
+    .stock-metric-label {
+        font-size: 9px;
+    }
+
+    .stock-metric-value {
+        font-size: 19px;
+    }
+
+    .stock-metric-icon {
+        font-size: 19px;
+    }
+
+    .item-detail-body {
+        padding: 13px;
+    }
+
+    .item-detail-header {
+        padding: 12px;
+    }
+
+    .detail-status-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

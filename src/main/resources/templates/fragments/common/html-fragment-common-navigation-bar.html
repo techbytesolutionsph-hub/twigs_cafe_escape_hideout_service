@@ -35,8 +35,8 @@
                                 <div class="notification-content">
                                     <div class="notification-date">Today</div>
                                     <span class="notification-message">
-                                    Your daily sales report is ready to view.
-                                </span>
+                                        Your daily sales report is ready to view.
+                                    </span>
                                 </div>
                             </a>
 
@@ -47,8 +47,8 @@
                                 <div class="notification-content">
                                     <div class="notification-date">Yesterday</div>
                                     <span class="notification-message">
-                                    A new payment has been recorded.
-                                </span>
+                                        A new payment has been recorded.
+                                    </span>
                                 </div>
                             </a>
 
@@ -67,6 +67,40 @@
                             <a class="notification-footer" href="#">Show All Notifications</a>
                         </div>
                     </div>
+
+                    <!-- Branch Switcher - Start -->
+                    <div class="branch-switcher" sec:authorize="isAuthenticated()">
+                        <button class="branch-trigger" type="button" id="branchMenuToggle" aria-expanded="false" aria-controls="branchDropdown">
+                            <i class="fa-solid fa-store branch-icon"></i>
+
+                            <span class="branch-name"
+                                  th:text="${#authentication.principal.branchName != null
+                                        ? #authentication.principal.branchName
+                                        : 'No Assigned Branch'}">
+                                Pagbilao Branch
+                            </span>
+
+                            <i class="fa-solid fa-chevron-down branch-chevron"></i>
+                        </button>
+
+                        <div class="branch-dropdown" id="branchDropdown" hidden>
+                            <div class="branch-dropdown-header">
+                                Available Branches
+                            </div>
+
+                            <!-- Current Assigned Branch -->
+                            <div class="branch-dropdown-item active">
+                                <i class="fa-solid fa-store"></i>
+
+                                <span th:text="${#authentication.principal.branchName}">
+                                    Pagbilao Branch
+                                </span>
+
+                                <i class="fa-solid fa-check branch-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Branch Switcher - End -->
 
                     <div class="user-menu">
                         <button class="user-trigger" type="button" id="userMenuToggle" aria-expanded="false" aria-controls="userDropdown">

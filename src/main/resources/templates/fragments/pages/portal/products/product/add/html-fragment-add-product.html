@@ -6,7 +6,7 @@
 -->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-    <div th:fragment="add-product-main(categories, branches, items)">
+    <div th:fragment="add-product-main(categories, items, branchCode)">
         <!-- Add Product - START -->
         <form class="addProductForm">
             <div class="client-form-layout">
@@ -23,6 +23,7 @@
                             </div>
                         </div>
                         <div class="client-section-body">
+                            <input type="hidden" id="pos-product-branch" name="branchId" th:value="${branchCode}">
                             <div class="row px-2">
                                 <div class="col-12 col-md-12 mt-2 mb-4">
                                     <label for="pos-product-inventory-item" class="form-label text-sm fw-bold text-gray-800">Inventory Item</label>
@@ -37,8 +38,13 @@
                                                 th:data-item-name="${item.itemName}"
                                                 th:data-branch="${item.branch.branchCode}"
                                                 th:data-category="${item.category.categoryCode}"
-                                                th:data-unit="${item.inventoryUnit}"
-                                                th:data-unit-cost="${item.unitCost}"
+                                                th:data-unit="${item.conversionUnit != null && item.conversionQuantity != null
+                                                    ? item.conversionUnit
+                                                    : item.inventoryUnit}"
+
+                                                th:data-unit-cost="${item.conversionUnitCost != null && item.conversionQuantity != null
+                                                    ? item.conversionUnitCost
+                                                    : item.purchaseUnitCost}"
                                                 th:data-sku="${item.sku}"
                                                 th:data-barcode="${item.barcode}"
                                                 th:data-image="${item.itemLink}"
@@ -49,30 +55,13 @@
                                     <small class="text-muted fw-normal">
                                         Select an existing inventory item to link it to this POS product.
                                     </small>
-                                    <div class="invalid-feedback">
-                                        Please select a branch.
-                                    </div>
                                 </div>
 
-                                <div class="col-12 col-md-6 mt-2 mb-2">
+                                <div class="col-12 col-md-12 mt-2 mb-2">
                                     <label for="pos-product-name" class="form-label text-sm fw-bold text-gray-700">Product Name<span class="required">*</span></label>
                                     <input type="text" class="form-control text-sm" id="pos-product-name" placeholder="Enter product name" required>
                                     <div class="invalid-feedback">
                                         Please enter product name.
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-md-6 mt-2 mb-2">
-                                    <label for="pos-product-branch" class="form-label text-sm fw-bold text-gray-800">Branch<span class="required">*</span></label>
-                                    <select class="form-control text-sm variation-discount-type" id="pos-product-branch" required>
-                                        <option value="" selected disabled>Select a branch</option>
-                                        <option th:each="branch : ${branches}"
-                                                th:value="${branch.branchCode}"
-                                                th:text="${branch.branchName}">
-                                        </option>
-                                    </select>
-                                    <div class="invalid-feedback">
-                                        Please select a branch.
                                     </div>
                                 </div>
 

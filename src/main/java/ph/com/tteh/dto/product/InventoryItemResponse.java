@@ -6,12 +6,10 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 import ph.com.tteh.enums.product.InventoryStorageLocation;
 import ph.com.tteh.enums.product.InventoryUnit;
-import ph.com.tteh.enums.product.ItemSource;
 import ph.com.tteh.enums.product.ItemStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.List;
 
 @Data
 @ToString
@@ -23,31 +21,33 @@ public class InventoryItemResponse {
     private String itemName;
     private BranchResponse branch;
     private ProductCategoryResponse category;
-    private ItemSource itemSource;
+    private String invoiceNumber;
     private String sku;
     private String barcode;
     private String description;
 
     private InventoryUnit inventoryUnit;
-    private BigDecimal openingStock;
+    private BigDecimal unitPrice;
+    private BigDecimal maximumStock;
     private BigDecimal lowStock;
-    InventoryStorageLocation storageLocation;
+    private BigDecimal openingStock;
+    private BigDecimal totalStock;
+    private BigDecimal totalStockValue;
+    private LocalDate expirationDate;
+    private Boolean isPerishable;
+    private Boolean trackStock;
 
     private AppSupplierResponse supplier;
     private InventoryUnit purchaseUnit;
-    private BigDecimal unitCost;
+    private BigDecimal purchaseQuantity;
+    private BigDecimal purchaseUnitCost;
+    private InventoryUnit conversionUnit;
     private BigDecimal conversionQuantity;
-
-    private LocalDate deliveryDate;
-    private String invoiceNumber;
-    private LocalDate manufacturingDate;
-    private LocalDate expirationDate;
+    private BigDecimal conversionUnitCost;
 
     private String itemLink;
     private String itemFilename;
 
     private ItemStatus status;
-
-    private List<AppInventoryBatchResponse> inventoryBatches;
 
 }

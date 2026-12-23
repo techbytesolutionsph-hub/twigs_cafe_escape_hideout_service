@@ -545,6 +545,189 @@ button {
     }
 }
 
+/* ========================================
+   THE TWIGS - BRANCH SWITCHER
+======================================== */
+
+.branch-switcher {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+    padding-right: 20px;
+}
+
+/* Vertical Separator */
+
+.branch-switcher::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 34px;
+    background: #c8cec9;
+}
+
+/* Branch Trigger */
+
+.branch-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #171717;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.branch-trigger:hover {
+    background: #f5f7f5;
+}
+
+.branch-trigger:focus-visible {
+    outline: 2px solid #164b32;
+    outline-offset: 2px;
+}
+
+/* Store Icon */
+
+.branch-icon {
+    font-size: 23px;
+    color: #164b32;
+}
+
+/* Branch Name */
+
+.branch-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #171717;
+    white-space: nowrap;
+}
+
+/* Dropdown Chevron */
+
+.branch-chevron {
+    font-size: 12px;
+    color: #171717;
+    transition: transform 0.2s ease;
+}
+
+.branch-trigger.active .branch-chevron {
+    transform: rotate(180deg);
+}
+
+
+/* ========================================
+   BRANCH DROPDOWN
+======================================== */
+
+.branch-dropdown {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+    width: 245px;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid #e9ece9;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    z-index: 1050;
+}
+
+.branch-dropdown[hidden] {
+    display: none !important;
+}
+
+/* Dropdown Header */
+
+.branch-dropdown-header {
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #929b95;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+/* Branch Dropdown Item */
+
+.branch-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    margin-bottom: 2px;
+    color: #343c36;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.branch-dropdown-item i:first-child {
+    width: 18px;
+    font-size: 15px;
+    color: #164b32;
+}
+
+.branch-dropdown-item:hover {
+    background: #f3f7f4;
+    color: #164b32;
+}
+
+.branch-dropdown-item.active {
+    background: #edf4ef;
+    color: #164b32;
+    font-weight: 600;
+}
+
+/* Active Branch Check Icon */
+
+.branch-check {
+    margin-left: auto;
+    font-size: 12px;
+    color: #164b32;
+}
+
+/* Empty State */
+
+.branch-empty {
+    padding: 14px;
+    color: #929b95;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .branch-switcher {
+        display: none !important;
+    }
+
+    .branch-switcher::after {
+        display: none;
+    }
+
+}
+
+
 .user-menu {
     position: relative;
 }

@@ -1,0 +1,1222 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <th:block th:insert="~{fragments/common/html-fragment-default-meta :: meta}"></th:block>
+        <title th:text="${title}">Sample Page | The Twigs</title>
+        <th:block th:insert="~{fragments/common/html-fragment-common-css-links :: commoncss}"></th:block>
+        <link rel="stylesheet" th:href="@{/css/common/tteh-common-css-styles.css}"/>
+        <style>
+
+            /* =========================================
+               STOCK ADJUSTMENTS PAGE
+            ========================================= */
+
+            .stock-adjustment-page {
+                padding: 24px;
+                color: #26352d;
+            }
+
+            /* HEADER */
+
+            .stock-adjustment-page .adjustment-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 15px;
+                margin-bottom: 24px;
+            }
+
+            .stock-adjustment-page .adjustment-title {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .stock-adjustment-page .adjustment-title-icon {
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #e8f1eb;
+                color: #164b32;
+                border-radius: 12px;
+                font-size: 23px;
+            }
+
+            .stock-adjustment-page .adjustment-title h2 {
+                margin: 0 0 5px;
+                color: var(--green-800);
+                font-size: 21px;
+                font-weight: 700;
+            }
+
+            .stock-adjustment-page .adjustment-title p {
+                margin: 0;
+                color: #78847d;
+                font-size: 12px;
+            }
+
+            .stock-adjustment-page .adjustment-status {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                padding: 7px 13px;
+                background: #eaf3ec;
+                color: #267747;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .stock-adjustment-page .adjustment-status i {
+                font-size: 7px;
+            }
+
+            /* MAIN CARD */
+
+            .stock-adjustment-page .adjustment-card,
+            .stock-adjustment-page .adjustment-history-card {
+                padding: 24px;
+                background: #fff;
+                border: 1px solid #e9eeeb;
+                border-radius: 14px;
+                box-shadow: 0 3px 15px rgba(16, 47, 34, .04);
+            }
+
+            /* SECTION HEADING */
+
+            .stock-adjustment-page .section-heading {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                margin-bottom: 14px;
+                color: #263d30;
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+            .stock-adjustment-page .section-heading i {
+                color: #164b32;
+                font-size: 16px;
+            }
+
+            /* ADJUSTMENT TYPE */
+
+            .stock-adjustment-page .adjustment-type-selection {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .stock-adjustment-page .adjustment-type-option {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                min-height: 100px;
+                padding: 17px;
+                background: #fff;
+                border: 1px solid #e3e9e5;
+                border-radius: 10px;
+                text-align: left;
+                transition: all .2s ease;
+            }
+
+            .stock-adjustment-page .adjustment-type-option:hover {
+                border-color: #9bb6a2;
+                background: #fafcfb;
+            }
+
+            .stock-adjustment-page .adjustment-type-option.active[data-type="ADD"] {
+                background: #edf6ef;
+                border: 2px solid #267747;
+            }
+
+            .stock-adjustment-page .adjustment-type-option.active[data-type="WASTAGE"] {
+                background: #fff6ed;
+                border: 2px solid #d88b3d;
+            }
+
+            .stock-adjustment-page .adjustment-type-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                color: #fff;
+                font-size: 23px;
+            }
+
+            .stock-adjustment-page .add-icon {
+                background: #368c55;
+            }
+
+            .stock-adjustment-page .wastage-icon {
+                background: #d88b3d;
+            }
+
+            .stock-adjustment-page .adjustment-type-content {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                padding-right: 15px;
+            }
+
+            .stock-adjustment-page .adjustment-type-content strong {
+                color: #263d30;
+                font-size: 15px;
+            }
+
+            .stock-adjustment-page .adjustment-type-content small {
+                color: #78847d;
+                font-size: 12px;
+            }
+
+            .stock-adjustment-page .selection-check {
+                display: none;
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                color: #267747;
+                font-size: 17px;
+            }
+
+            .stock-adjustment-page .adjustment-type-option.active .selection-check {
+                display: block;
+            }
+
+            .stock-adjustment-page .adjustment-type-option.active[data-type="WASTAGE"]
+            .selection-check {
+                color: #c47b35;
+            }
+
+            /* FORM CONTROLS */
+
+            .stock-adjustment-page .adjustment-label {
+                display: block;
+                margin-bottom: 7px;
+                color: #53645a;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .stock-adjustment-page .optional-label {
+                color: #9aa69f;
+                font-size: 11px;
+                font-weight: 400;
+            }
+
+            .stock-adjustment-page .adjustment-control {
+                min-height: 42px;
+                padding: 9px 12px;
+                border: 1px solid #dfe7e2;
+                border-radius: 8px;
+                color: #34483b;
+                font-size: 13px;
+                box-shadow: none;
+            }
+
+            .stock-adjustment-page textarea.adjustment-control {
+                min-height: 42px;
+                resize: vertical;
+            }
+
+            .stock-adjustment-page .adjustment-control:focus {
+                border-color: #164b32;
+                box-shadow: 0 0 0 3px rgba(22, 75, 50, .08);
+            }
+
+            .stock-adjustment-page .adjustment-control:read-only {
+                background: #f3f6f4;
+                color: #65756a;
+            }
+
+            /* SUMMARY */
+
+            .stock-adjustment-page .adjustment-summary {
+                display: flex;
+                align-items: flex-start;
+                gap: 13px;
+                padding: 15px;
+                background: #edf4ef;
+                border: 1px solid #dce9df;
+                border-radius: 10px;
+                transition: background .2s ease;
+            }
+
+            .stock-adjustment-page .adjustment-summary.wastage-summary {
+                background: #fff5e9;
+                border-color: #f0dfc9;
+            }
+
+            .stock-adjustment-page .summary-icon {
+                color: #267747;
+                font-size: 21px;
+            }
+
+            .stock-adjustment-page .wastage-summary .summary-icon {
+                color: #c47b35;
+            }
+
+            .stock-adjustment-page .summary-content {
+                flex: 1;
+            }
+
+            .stock-adjustment-page .summary-content > strong {
+                display: block;
+                margin-bottom: 9px;
+                color: #164b32;
+                font-size: 13px;
+            }
+
+            .stock-adjustment-page .wastage-summary .summary-content > strong {
+                color: #a56624;
+            }
+
+            .stock-adjustment-page .summary-details {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 35px;
+            }
+
+            .stock-adjustment-page .summary-details div {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                font-size: 12px;
+            }
+
+            .stock-adjustment-page .summary-details span {
+                color: #66776b;
+            }
+
+            .stock-adjustment-page .summary-details strong {
+                color: #164b32;
+                font-weight: 700;
+            }
+
+            .stock-adjustment-page .wastage-summary .summary-details strong {
+                color: #a56624;
+            }
+
+            /* ACTION BUTTONS */
+
+            .stock-adjustment-page .adjustment-actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+                margin-top: 20px;
+            }
+
+            .stock-adjustment-page .btn-adjustment-outline,
+            .stock-adjustment-page .btn-adjustment-primary {
+                min-height: 40px;
+                padding: 9px 17px;
+                border-radius: 8px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .stock-adjustment-page .btn-adjustment-outline {
+                background: #fff;
+                border: 1px solid #164b32;
+                color: #164b32;
+            }
+
+            .stock-adjustment-page .btn-adjustment-outline:hover {
+                background: #edf4ef;
+            }
+
+            .stock-adjustment-page .btn-adjustment-primary {
+                background: #164b32;
+                border: 1px solid #164b32;
+                color: #fff;
+            }
+
+            .stock-adjustment-page .btn-adjustment-primary:hover {
+                background: #102f22;
+                color: #fff;
+            }
+
+            /* HISTORY */
+
+            .stock-adjustment-page .history-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 15px;
+                margin-bottom: 16px;
+            }
+
+            .stock-adjustment-page .history-header h5 {
+                margin: 0 0 5px;
+                color: #263d30;
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+            .stock-adjustment-page .history-header h5 i {
+                color: #164b32;
+            }
+
+            .stock-adjustment-page .history-header p {
+                margin: 0;
+                color: #89968e;
+                font-size: 11px;
+            }
+
+            .stock-adjustment-page .history-search {
+                position: relative;
+                width: 250px;
+            }
+
+            .stock-adjustment-page .history-search i {
+                position: absolute;
+                top: 50%;
+                left: 12px;
+                transform: translateY(-50%);
+                color: #89968e;
+                font-size: 13px;
+            }
+
+            .stock-adjustment-page .history-search input {
+                height: 38px;
+                padding-left: 34px;
+                border: 1px solid #dfe7e2;
+                border-radius: 8px;
+                font-size: 12px;
+                box-shadow: none;
+            }
+
+            .stock-adjustment-page .history-table-wrapper {
+                width: 100%;
+                overflow-x: auto;
+                border: 1px solid #e8eeea;
+                border-radius: 9px;
+            }
+
+            .stock-adjustment-page .adjustment-history-table {
+                width: 100%;
+                min-width: 850px;
+                margin: 0;
+                border-collapse: separate;
+                border-spacing: 0;
+            }
+
+            .stock-adjustment-page .adjustment-history-table thead th {
+                padding: 12px;
+                background: #f3f7f4;
+                color: #52645a;
+                border-bottom: 1px solid #e4ebe6;
+                font-size: 10px;
+                font-weight: 700;
+                text-transform: uppercase;
+                white-space: nowrap;
+            }
+
+            .stock-adjustment-page .adjustment-history-table tbody td {
+                padding: 12px;
+                color: #53645a;
+                border-bottom: 1px solid #edf1ee;
+                font-size: 12px;
+                vertical-align: middle;
+            }
+
+            .stock-adjustment-page .adjustment-history-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+            .stock-adjustment-page .adjustment-history-table tbody tr:hover td {
+                background: #fafcfb;
+            }
+
+            .stock-adjustment-page .history-item-name {
+                color: #263d30 !important;
+                font-weight: 600;
+            }
+
+            .stock-adjustment-page .adjustment-badge {
+                display: inline-block;
+                padding: 5px 9px;
+                border-radius: 20px;
+                font-size: 10px;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+            .stock-adjustment-page .add-badge {
+                background: #e5f3e8;
+                color: #267747;
+            }
+
+            .stock-adjustment-page .wastage-badge {
+                background: #fff0df;
+                color: #bd7025;
+            }
+
+            .stock-adjustment-page .quantity-add {
+                color: #267747;
+            }
+
+            .stock-adjustment-page .quantity-wastage {
+                color: #bd7025;
+            }
+
+            .stock-adjustment-page .history-empty {
+                padding: 40px 15px !important;
+                color: #89968e !important;
+                text-align: center;
+            }
+
+            .stock-adjustment-page .history-empty i {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 25px;
+            }
+
+            /* TABLET */
+
+            @media (max-width: 991.98px) {
+                .stock-adjustment-page {
+                    padding: 18px;
+                }
+
+                .stock-adjustment-page .adjustment-card,
+                .stock-adjustment-page .adjustment-history-card {
+                    padding: 18px;
+                }
+            }
+
+            /* MOBILE */
+
+            @media (max-width: 575.98px) {
+
+                .stock-adjustment-page {
+                    padding: 12px;
+                }
+
+                .stock-adjustment-page .adjustment-header {
+                    align-items: flex-start;
+                }
+
+                .stock-adjustment-page .adjustment-title {
+                    gap: 10px;
+                }
+
+                .stock-adjustment-page .adjustment-title-icon {
+                    width: 40px;
+                    height: 40px;
+                    font-size: 19px;
+                }
+
+                .stock-adjustment-page .adjustment-title h2 {
+                    font-size: 18px;
+                }
+
+                .stock-adjustment-page .adjustment-title p {
+                    max-width: 220px;
+                    font-size: 11px;
+                    line-height: 1.5;
+                }
+
+                .stock-adjustment-page .adjustment-status {
+                    padding: 6px 9px;
+                    font-size: 10px;
+                    white-space: nowrap;
+                }
+
+                .stock-adjustment-page .adjustment-card,
+                .stock-adjustment-page .adjustment-history-card {
+                    padding: 14px;
+                    border-radius: 10px;
+                }
+
+                .stock-adjustment-page .adjustment-type-selection {
+                    grid-template-columns: 1fr;
+                    gap: 9px;
+                }
+
+                .stock-adjustment-page .adjustment-type-option {
+                    min-height: 78px;
+                    padding: 12px;
+                }
+
+                .stock-adjustment-page .adjustment-type-icon {
+                    width: 40px;
+                    height: 40px;
+                    font-size: 19px;
+                }
+
+                .stock-adjustment-page .adjustment-type-content strong {
+                    font-size: 13px;
+                }
+
+                .stock-adjustment-page .adjustment-type-content small {
+                    font-size: 11px;
+                }
+
+                .stock-adjustment-page .adjustment-control {
+                    font-size: 12px;
+                }
+
+                .stock-adjustment-page .summary-details {
+                    flex-direction: column;
+                    gap: 7px;
+                }
+
+                .stock-adjustment-page .adjustment-actions {
+                    flex-direction: column-reverse;
+                }
+
+                .stock-adjustment-page .adjustment-actions button {
+                    width: 100%;
+                }
+
+                .stock-adjustment-page .history-header {
+                    align-items: stretch;
+                    flex-direction: column;
+                }
+
+                .stock-adjustment-page .history-search {
+                    width: 100%;
+                }
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="app">
+            <!-- Sidebar - START -->
+            <th:block th:insert="~{fragments/common/html-fragment-common-sidebar :: tteh-common-sidebar(${nav})}"></th:block>
+            <!-- Sidebar - END -->
+
+            <div class="mobile-overlay" id="overlay"></div>
+
+            <main class="main">
+                <!-- Navigation Bar - START -->
+                <th:block th:insert="~{fragments/common/html-fragment-common-navigation-bar :: tteh-common-navigation-bar}"></th:block>
+                <!-- Navigation Bar - END -->
+
+                <!-- Page Heading and Breadcrumbs - Start -->
+<!--                <th:block th:insert="~{fragments/common/html-fragment-common-breadcrumbs-no-greetings :: staff-breadcrumb-section(${pageTitle}, ${pageSubTitle}, ${breadcrumbs})}"></th:block>-->
+                <!-- Page Heading and Breadcrumbs - End -->
+
+                <!-- Main Content - START -->
+<!--                <th:block th:insert="~{fragments/pages/portal/products/inventory/html-fragment-item-inventory-main :: item-inventory-main(${items})}"></th:block>-->
+
+                <div class="stock-adjustment-page">
+
+                    <!-- PAGE HEADER -->
+                    <div class="adjustment-header">
+                        <div class="adjustment-title">
+                            <div class="adjustment-title-icon">
+                                <i class="bi bi-clipboard2-check"></i>
+                            </div>
+
+                            <div>
+                                <h2>Stock Adjustments</h2>
+                                <p>Record stock additions and wastage.</p>
+                            </div>
+                        </div>
+
+                        <span class="adjustment-status">
+            <i class="bi bi-circle-fill"></i>
+            New Adjustment
+        </span>
+                    </div>
+
+                    <div class="adjustment-card">
+
+                        <form id="stock-adjustment-form" autocomplete="off">
+
+                            <!-- HIDDEN FIELDS -->
+<!--                            <input type="hidden"-->
+<!--                                   name="branchCode"-->
+<!--                                   th:value="${adjustments.branch.branchCode}">-->
+
+                            <input type="hidden"
+                                   name="adjustmentType"
+                                   id="adjustmentType"
+                                   value="ADD">
+
+                            <!-- ADJUSTMENT TYPE -->
+                            <div class="section-heading">
+                                <i class="bi bi-arrow-left-right"></i>
+                                Adjustment Type
+                            </div>
+
+                            <div class="adjustment-type-selection">
+
+                                <button type="button"
+                                        class="adjustment-type-option active"
+                                        data-type="ADD">
+
+                    <span class="adjustment-type-icon add-icon">
+                        <i class="bi bi-plus-lg"></i>
+                    </span>
+
+                                    <span class="adjustment-type-content">
+                        <strong>Add Stock</strong>
+                        <small>Increase available inventory.</small>
+                    </span>
+
+                                    <i class="bi bi-check-circle-fill selection-check"></i>
+                                </button>
+
+                                <button type="button"
+                                        class="adjustment-type-option"
+                                        data-type="WASTAGE">
+
+                    <span class="adjustment-type-icon wastage-icon">
+                        <i class="bi bi-dash-lg"></i>
+                    </span>
+
+                                    <span class="adjustment-type-content">
+                        <strong>Wastage</strong>
+                        <small>Record damaged, spoiled, or discarded stock.</small>
+                    </span>
+
+                                    <i class="bi bi-check-circle-fill selection-check"></i>
+                                </button>
+
+                            </div>
+
+                            <!-- ADJUSTMENT DETAILS -->
+                            <div class="section-heading mt-4">
+                                <i class="bi bi-list-ul"></i>
+                                Adjustment Details
+                            </div>
+
+                            <div class="row g-3">
+
+                                <!-- BRANCH -->
+                                <div class="col-md-6">
+                                    <label class="adjustment-label">Branch</label>
+                                    <input type="text"
+                                           class="form-control adjustment-control"
+                                           th:value="${#authentication.principal.branchName != null
+                                           ? #authentication.principal.branchName
+                                           : 'No Assigned Branch'}"
+                                           readonly>
+                                </div>
+
+                                <!-- DATE -->
+                                <div class="col-md-6">
+                                    <label class="adjustment-label">Adjustment Date</label>
+                                    <input type="date"
+                                           class="form-control adjustment-control"
+                                           name="adjustmentDate"
+                                           id="adjustmentDate"
+                                           th:value="${adjustmentDate}"
+                                           readonly>
+                                </div>
+
+                                <!-- INVENTORY ITEM -->
+                                <div class="col-md-6">
+                                    <label class="adjustment-label">Inventory Item</label>
+
+                                    <select class="form-select adjustment-control"
+                                            name="inventoryItemId"
+                                            id="inventoryItemId"
+                                            required>
+
+                                        <option value="">Select inventory item</option>
+
+                                        <option th:each="item : ${items}"
+                                                th:value="${item.inventoryItemId}"
+                                                th:data-unit="${item.inventoryUnit != null ? item.inventoryUnit.abbreviation : ''}"
+                                                th:data-plural-unit="${item.inventoryUnit != null ? item.inventoryUnit.pluralAbbreviation : ''}"
+                                                th:text="${item.itemName}">
+                                        </option>
+
+                                    </select>
+                                </div>
+
+                                <!-- QUANTITY -->
+                                <div class="col-md-3">
+                                    <label class="adjustment-label">Quantity</label>
+
+                                    <input type="number"
+                                           class="form-control adjustment-control"
+                                           name="quantity"
+                                           id="adjustmentQuantity"
+                                           min="0.001"
+                                           step="0.001"
+                                           placeholder="Enter quantity"
+                                           required>
+                                </div>
+
+                                <!-- UNIT -->
+                                <div class="col-md-3">
+                                    <label class="adjustment-label">Unit</label>
+
+                                    <input type="text"
+                                           class="form-control adjustment-control"
+                                           id="adjustmentUnit"
+                                           placeholder="Auto-filled"
+                                           readonly>
+                                </div>
+
+                                <!-- REASON -->
+                                <div class="col-md-6">
+                                    <label class="adjustment-label">Reason</label>
+
+                                    <select class="form-select adjustment-control"
+                                            name="reason"
+                                            id="adjustmentReason"
+                                            required>
+
+                                        <option value="">Select reason</option>
+
+                                        <optgroup label="Add Stock" data-type="ADD">
+                                            <option value="SUPPLIER_DELIVERY">Supplier Delivery</option>
+                                            <option value="IN_HOUSE_PRODUCTION">In-house Production</option>
+                                            <option value="BRANCH_TRANSFER_IN">Branch Transfer In</option>
+                                            <option value="STOCK_RETURN">Stock Return</option>
+                                            <option value="MANUAL_CORRECTION">Manual Stock Correction</option>
+                                            <option value="OTHER">Other</option>
+                                        </optgroup>
+
+                                        <optgroup label="Wastage" data-type="WASTAGE" disabled>
+                                            <option value="EXPIRED">Expired</option>
+                                            <option value="SPOILED">Spoiled</option>
+                                            <option value="DAMAGED">Damaged</option>
+                                            <option value="PREPARATION_ERROR">Preparation Error</option>
+                                            <option value="OTHER">Other</option>
+                                        </optgroup>
+
+                                    </select>
+                                </div>
+
+                                <!-- REMARKS -->
+                                <div class="col-md-6">
+                                    <label class="adjustment-label">
+                                        Remarks <span class="optional-label">(Optional)</span>
+                                    </label>
+
+                                    <textarea class="form-control adjustment-control"
+                                              name="remarks"
+                                              id="adjustmentRemarks"
+                                              rows="1"
+                                              placeholder="Additional details..."></textarea>
+                                </div>
+
+                            </div>
+
+                            <!-- ADJUSTMENT SUMMARY -->
+                            <div class="adjustment-summary mt-4">
+
+                                <div class="summary-icon">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+
+                                <div class="summary-content">
+                                    <strong>Adjustment Summary</strong>
+
+                                    <div class="summary-details">
+                                        <div>
+                                            <span>Adjustment Type:</span>
+                                            <strong id="summaryType">Add Stock</strong>
+                                        </div>
+
+                                        <div>
+                                            <span>Quantity:</span>
+                                            <strong id="summaryQuantity">+0 pcs</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- FORM ACTIONS -->
+                            <div class="adjustment-actions">
+
+                                <button type="reset"
+                                        class="btn btn-adjustment-outline"
+                                        id="resetAdjustment">
+
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                    Reset
+                                </button>
+
+                                <button type="submit"
+                                        class="btn btn-adjustment-primary">
+
+                                    <i class="bi bi-floppy me-1"></i>
+                                    Save Adjustment
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                    <!-- ADJUSTMENT HISTORY -->
+                    <div class="adjustment-history-card mt-4">
+
+                        <div class="history-header">
+
+                            <div>
+                                <h5>
+                                    <i class="bi bi-clock-history me-2"></i>
+                                    Adjustment History
+                                </h5>
+
+                                <p>Review previously recorded stock movements.</p>
+                            </div>
+
+                            <div class="history-search">
+                                <i class="bi bi-search"></i>
+
+                                <input type="text"
+                                       id="adjustmentHistorySearch"
+                                       class="form-control"
+                                       placeholder="Search adjustments...">
+                            </div>
+
+                        </div>
+
+                        <div class="history-table-wrapper">
+
+                            <table class="table adjustment-history-table">
+
+                                <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Item</th>
+                                    <th>Type</th>
+                                    <th>Quantity</th>
+                                    <th>Reason</th>
+                                    <th>Remarks</th>
+                                    <th>Created By</th>
+                                </tr>
+                                </thead>
+
+                                <tbody id="adjustmentHistoryBody">
+
+<!--                                <tr th:each="history : ${adjustments.history}"-->
+<!--                                    class="adjustment-history-row">-->
+
+<!--                                    <td th:text="${history.adjustmentDate}"></td>-->
+
+<!--                                    <td class="history-item-name"-->
+<!--                                        th:text="${history.itemName}"></td>-->
+
+<!--                                    <td>-->
+<!--                        <span th:class="${history.adjustmentType.name() == 'ADD'-->
+<!--                            ? 'adjustment-badge add-badge'-->
+<!--                            : 'adjustment-badge wastage-badge'}"-->
+<!--                              th:text="${history.adjustmentType.name() == 'ADD'-->
+<!--                            ? 'Add Stock'-->
+<!--                            : 'Wastage'}">-->
+<!--                        </span>-->
+<!--                                    </td>-->
+
+<!--                                    <td>-->
+<!--                                        <strong th:class="${history.adjustmentType.name() == 'ADD'-->
+<!--                            ? 'quantity-add'-->
+<!--                            : 'quantity-wastage'}"-->
+<!--                                                th:text="${(history.adjustmentType.name() == 'ADD' ? '+' : '-') + history.quantity + ' ' + history.unit}">-->
+<!--                                        </strong>-->
+<!--                                    </td>-->
+
+<!--                                    <td th:text="${history.reasonDisplay}"></td>-->
+
+<!--                                    <td th:text="${history.remarks != null && !history.remarks.isEmpty()-->
+<!--                        ? history.remarks : '-'}"></td>-->
+
+<!--                                    <td th:text="${history.createdBy}"></td>-->
+
+<!--                                </tr>-->
+
+<!--                                <tr th:if="${#lists.isEmpty(adjustments.history)}">-->
+<!--                                    <td colspan="7" class="history-empty">-->
+<!--                                        <i class="bi bi-inbox"></i>-->
+<!--                                        <span>No adjustment records found.</span>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Main Content - END -->
+
+                <!-- Footer - START -->
+                <th:block th:insert="~{fragments/common/html-fragment-common-footer :: tteh-common-footer}"></th:block>
+                <!-- Footer - END -->
+            </main>
+
+        </div>
+
+        <th:block th:insert="~{fragments/common/html-fragment-common-js-scripts :: login-common-js}"></th:block>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<!--        <script th:src="@{/js/pages/portal/dashboard/tteh-dashboard-main-scripts.js}" type="text/javascript"></script>-->
+        <script>
+
+            $(document).ready(function () {
+
+                const $form = $('#stock-adjustment-form');
+
+                /* =========================================
+                   ADJUSTMENT TYPE
+                ========================================= */
+
+                function updateAdjustmentType(type) {
+
+                    $('#adjustmentType').val(type);
+
+                    $('.adjustment-type-option').removeClass('active');
+
+                    $('.adjustment-type-option[data-type="' + type + '"]')
+                        .addClass('active');
+
+                    const isAdd = type === 'ADD';
+
+                    // Update summary label
+                    $('#summaryType').text(
+                        isAdd ? 'Add Stock' : 'Wastage'
+                    );
+
+                    // Update reason options
+                    $('#adjustmentReason optgroup').each(function () {
+
+                        const groupType = $(this).data('type');
+                        const selected = groupType === type;
+
+                        $(this).prop('disabled', !selected);
+
+                        $(this).find('option').prop('disabled', !selected);
+                    });
+
+                    // Reset selected reason when switching types
+                    $('#adjustmentReason').val('');
+
+                    // Update summary appearance
+                    $('.adjustment-summary')
+                        .toggleClass('wastage-summary', !isAdd);
+
+                    // Update button label
+                    $('.btn-adjustment-primary').html(
+                        '<i class="bi bi-floppy me-1"></i> Save ' +
+                        (isAdd ? 'Stock Addition' : 'Wastage')
+                    );
+
+                    updateAdjustmentSummary();
+                }
+
+                $('.adjustment-type-option').on('click', function () {
+
+                    const type = $(this).data('type');
+
+                    updateAdjustmentType(type);
+                });
+
+
+                /* =========================================
+                   INVENTORY ITEM UNIT
+                ========================================= */
+
+                $('#inventoryItemId').on('change', function () {
+
+                    const selectedOption = $(this).find(':selected');
+
+                    const singularUnit = selectedOption.data('unit') || '';
+                    const pluralUnit = selectedOption.data('plural-unit') || '';
+
+                    updateUnitDisplay(singularUnit, pluralUnit);
+
+                    updateAdjustmentSummary();
+                });
+
+                function updateUnitDisplay(singularUnit, pluralUnit) {
+
+                    const quantity = parseFloat(
+                        $('#adjustmentQuantity').val()
+                    );
+
+                    if (!singularUnit) {
+                        $('#adjustmentUnit').val('');
+                        return;
+                    }
+
+                    const unit = quantity === 1
+                        ? singularUnit
+                        : (pluralUnit || singularUnit);
+
+                    $('#adjustmentUnit').val(unit);
+                }
+
+
+                /* =========================================
+                   ADJUSTMENT SUMMARY
+                ========================================= */
+
+                $('#adjustmentQuantity').on('input change', function () {
+                    updateAdjustmentSummary();
+                });
+
+                function updateAdjustmentSummary() {
+
+                    const type = $('#adjustmentType').val();
+
+                    const quantity = parseFloat(
+                        $('#adjustmentQuantity').val()
+                    ) || 0;
+
+                    const unit = $('#adjustmentUnit').val() || 'unit';
+
+                    const sign = type === 'ADD' ? '+' : '-';
+
+                    const formattedQuantity = Number(quantity.toFixed(3));
+
+                    $('#summaryQuantity').text(
+                        sign + formattedQuantity + ' ' + unit
+                    );
+                }
+
+
+                /* =========================================
+                   ADJUSTMENT HISTORY SEARCH
+                ========================================= */
+
+                $('#adjustmentHistorySearch').on('input', function () {
+
+                    const searchValue = $(this).val().toLowerCase();
+
+                    $('.adjustment-history-row').each(function () {
+
+                        const rowText = $(this).text().toLowerCase();
+
+                        $(this).toggle(
+                            rowText.includes(searchValue)
+                        );
+                    });
+                });
+
+
+                /* =========================================
+                   FORM RESET
+                ========================================= */
+
+                $('#resetAdjustment').on('click', function () {
+
+                    setTimeout(function () {
+
+                        updateAdjustmentType('ADD');
+
+                        $('#adjustmentUnit').val('');
+
+                        updateAdjustmentSummary();
+
+                    }, 0);
+                });
+
+
+                /* =========================================
+                   REQUEST BUILDER
+                ========================================= */
+
+                function buildAdjustmentRequest() {
+
+                    const selectedOption = $('#inventoryItemId')
+                        .find(':selected');
+
+                    return {
+                        branchCode: $('input[name="branchCode"]').val(),
+                        adjustmentDate: $('#adjustmentDate').val(),
+                        adjustmentType: $('#adjustmentType').val(),
+                        inventoryItemId: Number($('#inventoryItemId').val()),
+                        quantity: Number($('#adjustmentQuantity').val()),
+                        unit: $('#adjustmentUnit').val(),
+                        reason: $('#adjustmentReason').val(),
+                        remarks: $('#adjustmentRemarks').val().trim()
+                    };
+                }
+
+
+                /* =========================================
+                   FORM SUBMISSION
+                ========================================= */
+
+                $form.on('submit', function (event) {
+
+                    event.preventDefault();
+
+                    const form = this;
+
+                    if (!form.checkValidity()) {
+
+                        form.reportValidity();
+
+                        return;
+                    }
+
+                    const quantity = Number(
+                        $('#adjustmentQuantity').val()
+                    );
+
+                    if (!Number.isFinite(quantity) || quantity <= 0) {
+
+                        alert('Please enter a valid quantity greater than zero.');
+
+                        return;
+                    }
+
+                    const request = buildAdjustmentRequest();
+
+                    console.log('Stock Adjustment Request:');
+                    console.log(request);
+
+                    /*
+                     * TODO:
+                     * Call your stock adjustment API here.
+                     *
+                     * Example:
+                     *
+                     * $.ajax({
+                     *     url: '/api/v1/stock-adjustments',
+                     *     type: 'POST',
+                     *     contentType: 'application/json',
+                     *     data: JSON.stringify(request),
+                     *     success: function(response) {
+                     *         // Show success popup
+                     *         // Refresh adjustment history
+                     *     },
+                     *     error: function(xhr) {
+                     *         // Show error popup
+                     *     }
+                     * });
+                     */
+
+                });
+
+
+                /* =========================================
+                   INITIALIZATION
+                ========================================= */
+
+                updateAdjustmentType('ADD');
+
+            });
+
+        </script>
+    </body>
+</html>

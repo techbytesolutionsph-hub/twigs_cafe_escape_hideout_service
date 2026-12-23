@@ -340,17 +340,30 @@
                                                 class="btn-glossy-teal action-btn d-flex align-items-center view-item-btn"
                                                 data-tooltip="View Item"
                                                 data-bs-toggle="modal"
-                                                data-bs-target="#viewItemModal"
-                                                th:data-username="${item.id}">
+                                                th:attr="data-bs-target='#viewItemModal-' + ${item.id}">
                                             <i class="bi bi-eye"></i>
                                         </button>
-                                        <button type="button"
-                                                class="btn-glossy-teal action-btn d-flex align-items-center view-item-btn"
-                                                data-tooltip="Edit Item"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#editItemModal"
-                                                th:data-username="${item.id}">
+                                        <a th:href="@{/app/portal/inventory-stock/edit-inventory-item(sku=${item.sku})}"
+                                           class="btn-glossy-teal action-btn d-flex align-items-center view-item-btn"
+                                           data-tooltip="Edit Item"
+                                           id="edit-product-btn"
+                                           style="text-decoration: none">
                                             <i class="bi bi-pen"></i>
+                                        </a>
+                                        <!-- Hide from POS (ACTIVE) -->
+                                        <button type="button" th:if="${item.status.name() == 'ACTIVE'}"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center hide-from-pos-btn"
+                                                data-tooltip="Deactivate Item"
+                                                th:data-product-sku="${item.sku}">
+                                            <i class="bi bi-eye-slash"></i>
+                                        </button>
+
+                                        <!-- Unhide from POS (INACTIVE) -->
+                                        <button type="button" th:if="${item.status.name() == 'INACTIVE'}"
+                                                class="btn-glossy-teal action-btn d-flex align-items-center unhide-from-pos-btn"
+                                                data-tooltip="Activate Item"
+                                                th:data-product-sku="${item.sku}">
+                                            <i class="bi bi-eye-fill"></i>
                                         </button>
                                     </div>
                                 </td>
@@ -360,6 +373,486 @@
                 </div>
             </div>
         </section>
+
+        <th:block th:each="item : ${items}">
+            <div class="modal fade view-item-modal" th:id="'viewItemModal-' + ${item.id}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-md modal-dialog-centered modal-dialog-scrollable">
+                    <div class="modal-content border-0 rounded-4 shadow">
+                        <!-- Header -->
+                        <div class="modal-header border-0 px-4 pt-4 pb-2">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="section-title-icon flex-shrink-0">
+                                    <i class="bi bi-box-seam"></i>
+                                </div>
+                                <div>
+                                    <h5 class="modal-title fw-bold text-teal">
+                                        View Item
+                                    </h5>
+                                    <p class="text-muted text-xxsmall mb-0 mt-1">
+                                        View complete item information, inventory settings, stock tracking, pricing, category, and supplier details.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <!-- Body -->
+
+                        <!-- MODAL BODY -->
+                        <div class="modal-body px-4 pt-3 pb-4">
+
+                            <div class="row g-3">
+
+                                <!-- ==========================================
+                                     PRODUCT OVERVIEW
+                                =========================================== -->
+                                <div class="col-12">
+                                    <div class="item-overview-card">
+                                        <div class="d-flex align-items-center gap-3">
+
+                                            <div class="item-overview-image">
+                                                <img th:if="${item.itemLink != null and !item.itemLink.isEmpty()}"
+                                                     th:src="${item.itemLink}"
+                                                     th:alt="${item.itemName}">
+
+                                                <i th:unless="${item.itemLink != null and !item.itemLink.isEmpty()}"
+                                                   class="bi bi-image"></i>
+                                            </div>
+
+                                            <div class="d-flex align-items-start gap-3">
+                                                <div class="flex-grow-1 min-width-0">
+                                                    <h5 class="fw-bold text-dark mb-1"
+                                                        th:text="${item.itemName ?: '-'}">
+                                                        Cloud Cake
+                                                    </h5>
+
+                                                    <div class="text-muted text-xs">
+                                                        <i class="bi bi-upc me-1"></i>
+                                                        <span th:text="${item.sku ?: '-'}">CAK-CC-000002</span>
+                                                    </div>
+
+                                                    <div class="text-muted text-xs mt-1">
+                                                        <i class="bi bi-geo-alt me-1"></i>
+                                                        <span th:text="${item.branch != null ? item.branch.branchName : '-'}">
+                                                            Pagbilao Branch
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <span class="item-status-badge ms-auto flex-shrink-0 align-self-start"
+                                                      th:classappend="${item.status != null && item.status.name() == 'ACTIVE'} ? ' active' : ' inactive'"
+                                                      th:text="${item.status != null ? item.status : '-'}">
+                                                    ACTIVE
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="item-detail-card">
+                                        <div class="item-detail-header">
+                                            <div class="item-detail-icon icon-green">
+                                                <i class="bi bi-info-circle"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Item Information</h6>
+                                                <p>Basic identification and item classification.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="item-detail-body">
+                                            <div class="row g-3">
+                                                <div class="col-6">
+                                                    <label>Item Name</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.itemName ?: '-'}">
+                                                        Cloud Cake
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <label>SKU</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.sku ?: '-'}">
+                                                        CAK-CC-000002
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <label>Barcode</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.barcode ?: '-'}">
+                                                        2005695927074
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <label>Category</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.category != null ? item.category.categoryName : '-'}">
+                                                        Cakes
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12">
+                                                    <label>Description</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.description ?: '-'}">
+                                                        Cloud Cake Desc
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="item-detail-card">
+                                        <div class="item-detail-header">
+                                            <div class="item-detail-icon icon-green">
+                                                <i class="bi bi-boxes"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Inventory Settings</h6>
+                                                <p>Stock limits, inventory unit, and opening balance.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="item-detail-body">
+                                            <div class="row g-2 mb-3">
+                                                <div class="col-4">
+                                                    <div class="stock-metric-card maximum-stock">
+                                                        <div class="stock-metric-label">Maximum Stock</div>
+                                                        <div class="stock-metric-value"
+                                                             th:text="${item.maximumStock != null ? #numbers.formatDecimal(item.maximumStock, 1, 0) : '-'}">
+                                                            10
+                                                        </div>
+
+                                                        <div class="stock-metric-unit"
+                                                             th:text="${item.inventoryUnit != null ? (item.maximumStock != null && item.maximumStock > 1 ? item.inventoryUnit.getPluralAbbreviation() : item.inventoryUnit.getAbbreviation()) : '-'}">
+                                                            pcs
+                                                        </div>
+
+                                                        <i class="bi bi-box-seam stock-metric-icon"></i>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Low Stock -->
+                                                <div class="col-4">
+                                                    <div class="stock-metric-card low-stock">
+                                                        <div class="stock-metric-label">Low Stock</div>
+                                                        <div class="stock-metric-value"
+                                                             th:text="${item.lowStock != null ? #numbers.formatDecimal(item.lowStock, 1, 0) : '-'}">
+                                                            5
+                                                        </div>
+
+                                                        <div class="stock-metric-unit"
+                                                             th:text="${item.inventoryUnit != null ? (item.lowStock != null && item.lowStock > 1 ? item.inventoryUnit.getPluralAbbreviation() : item.inventoryUnit.getAbbreviation()) : '-'}">
+                                                            pcs
+                                                        </div>
+
+                                                        <i class="bi bi-exclamation-circle stock-metric-icon"></i>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Opening Stock -->
+                                                <div class="col-4">
+                                                    <div class="stock-metric-card opening-stock">
+                                                        <div class="stock-metric-label">Opening Stock</div>
+                                                        <div class="stock-metric-value"
+                                                             th:text="${item.openingStock != null ? #numbers.formatDecimal(item.openingStock, 1, 0) : '-'}">
+                                                            10
+                                                        </div>
+
+                                                        <div class="stock-metric-unit"
+                                                             th:text="${item.inventoryUnit != null ? (item.openingStock != null && item.openingStock > 1 ? item.inventoryUnit.getPluralAbbreviation() : item.inventoryUnit.getAbbreviation()) : '-'}">
+                                                            pcs
+                                                        </div>
+
+                                                        <i class="bi bi-box-arrow-in-down stock-metric-icon"></i>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row g-3">
+                                                <div class="col-6">
+                                                    <div class="detail-status-row">
+                                                        <span>Track Stock</span>
+                                                        <span class="feature-status"
+                                                              th:text="${item.inventoryUnit != null ? item.inventoryUnit.getDescription() : '-'}">
+                                                            Enabled
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <div class="detail-status-row">
+                                                        <span>Expiration Date</span>
+                                                        <span class="feature-status"
+                                                              th:text="${item.expirationDate != null
+                                                                 ? #temporals.format(item.expirationDate, 'MMM dd, yyyy')
+                                                                 : 'Not specified'}">
+                                                            Enabled
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <div class="detail-status-row">
+                                                        <span>Track Stock</span>
+                                                        <span class="feature-status"
+                                                              th:classappend="${item.trackStock} ? ' enabled' : ' disabled'"
+                                                              th:text="${item.trackStock ? 'Enabled' : 'Disabled'}">
+                                                            Enabled
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <div class="detail-status-row">
+                                                        <span>Perishable Item</span>
+
+                                                        <span class="feature-status"
+                                                              th:classappend="${item.isPerishable} ? ' enabled' : ' disabled'"
+                                                              th:text="${item.isPerishable ? 'Yes' : 'No'}">
+                                                            No
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="item-detail-card">
+
+                                        <div class="item-detail-header">
+                                            <div class="item-detail-icon icon-gold">
+                                                <i class="bi bi-currency-exchange"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Pricing Information</h6>
+                                                <p>Selling price and purchasing cost information.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="item-detail-body">
+                                            <div class="row g-2">
+                                                <div class="col-6">
+                                                    <div class="price-detail-box selling-price-box">
+                                                        <label>Purchase Unit Cost</label>
+                                                        <div class="price-value"
+                                                             th:text="${item.purchaseUnitCost != null ? '₱' + #numbers.formatDecimal(item.purchaseUnitCost, 1, 2) : '-'}">
+                                                            ₱100.00
+                                                        </div>
+                                                        <span>
+                                                            Per
+                                                            <small class="text-lowercase"
+                                                                   th:text="${item.purchaseUnit.getDescription()}">
+                                                                Piece
+                                                            </small>
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <div class="price-detail-box purchase-price-box">
+                                                        <label>Conversion Unit Cost</label>
+                                                        <div class="price-value"
+                                                             th:text="${item.conversionUnitCost != null ? '₱' + #numbers.formatDecimal(item.conversionUnitCost, 1, 2) : '-'}">
+                                                            ₱100.00
+                                                        </div>
+                                                        <span>
+                                                            Per
+                                                            <small class="text-lowercase"
+                                                                   th:text="${item.conversionUnit.getDescription()}">
+                                                                Piece
+                                                            </small>
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <div class="detail-row">
+                                                        <span>Purchase Quantity</span>
+                                                        <strong th:text="${item.purchaseQuantity != null ? #numbers.formatDecimal(item.purchaseQuantity, 1, 0) : '-'}">
+                                                            10
+                                                        </strong>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <div class="detail-row">
+                                                        <span>Conversion Quantity</span>
+                                                        <strong th:text="${item.conversionQuantity != null ? #numbers.formatDecimal(item.conversionQuantity, 1, 0) : '-'}">
+                                                            10
+                                                        </strong>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <div class="detail-row">
+                                                        <span>Purchase Unit</span>
+                                                        <strong th:text="${item.purchaseUnit != null ? item.purchaseUnit.getDescription() : '-'}">
+                                                            PIECE
+                                                        </strong>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <div class="detail-row">
+                                                        <span>Conversion Unit</span>
+                                                        <strong th:text="${item.conversionUnit != null ? item.conversionUnit.getDescription() : '-'}">
+                                                            PIECE
+                                                        </strong>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12">
+                                                    <div class="conversion-summary">
+                                                        <i class="bi bi-arrow-repeat"></i>
+                                                        <span>
+                                                            <strong th:text="${item.purchaseQuantity != null ? #numbers.formatDecimal(item.purchaseQuantity, 1, 0) : '0'}">10</strong>
+                                                            <span th:text="${item.purchaseUnit != null
+                                                                ? (item.purchaseQuantity != null && item.purchaseQuantity == 1
+                                                                    ? item.purchaseUnit.getAbbreviation()
+                                                                    : item.purchaseUnit.getPluralAbbreviation())
+                                                                : 'purchase units'}">
+                                                                pcs
+                                                            </span>
+
+                                                            <i class="bi bi-arrow-right mx-1"></i>
+                                                            <strong th:text="${item.conversionQuantity != null ? #numbers.formatDecimal(item.conversionQuantity, 1, 0) : '0'}">1</strong>
+                                                            <span th:text="${item.conversionUnit != null ? #strings.toLowerCase(item.conversionUnit.getDescription()) : 'conversion units'}">conversion units</span>
+                                                            per
+                                                            <span th:text="${item.purchaseUnit != null ? #strings.toLowerCase(item.purchaseUnit.getDescription()) : 'purchase unit'}">purchase unit</span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="item-detail-card">
+                                        <div class="item-detail-header">
+                                            <div class="item-detail-icon icon-gold">
+                                                <i class="bi bi-truck"></i>
+                                            </div>
+                                            <div>
+                                                <h6>Supplier Information</h6>
+                                                <p>Preferred supplier and contact details.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="item-detail-body" th:if="${item.supplier != null}">
+                                            <div class="supplier-overview mb-3">
+                                                <div class="supplier-avatar">
+                                                    <i class="bi bi-building"></i>
+                                                </div>
+
+                                                <div class="flex-grow-1">
+                                                    <div class="fw-bold text-dark"
+                                                         th:text="${item.supplier.supplierName}">
+                                                        The Cake Factory
+                                                    </div>
+
+                                                    <div class="text-muted text-xs"
+                                                         th:text="${item.supplier.supplierCode}">
+                                                        SUP-2026-000002
+                                                    </div>
+                                                </div>
+
+                                                <span class="supplier-status"
+                                                      th:classappend="${item.supplier.active} ? ' active' : ' inactive'"
+                                                      th:text="${item.supplier.active ? 'Active' : 'Inactive'}">
+                                                    Active
+                                                </span>
+                                            </div>
+
+                                            <div class="row g-3">
+                                                <div class="col-6">
+                                                    <label>Contact Person</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.supplier.contactPerson ?: '-'}">
+                                                        Heero Yuy
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <label>Phone Number</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.supplier.phoneNumber ?: '-'}">
+                                                        09106121529
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <label>Email Address</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.supplier.email ?: '-'}">
+                                                        heero.yuy@gmail.com
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-6">
+                                                    <label>Payment Terms</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.supplier.paymentTerms.getValue() ?: '-'}">
+                                                        NET_7
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12">
+                                                    <label>Supplier Address</label>
+                                                    <div class="detail-value"
+                                                         th:text="${item.supplier.address ?: '-'}">
+                                                        Supplier Address
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12"
+                                                     th:if="${item.supplier.notes != null && !item.supplier.notes.isEmpty()}">
+                                                    <label>Supplier Notes</label>
+                                                    <div class="supplier-notes"
+                                                         th:text="${item.supplier.notes}">
+                                                        For Consignments - 7 days
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="item-detail-body"
+                                             th:unless="${item.supplier != null}">
+                                            <div class="empty-detail-state">
+                                                <i class="bi bi-truck"></i>
+                                                <span>No supplier information available.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- MODAL ACTION -->
+                            <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                                <button type="button"
+                                        class="btn-glossy-close d-flex align-items-center btn-modal-close"
+                                        data-bs-dismiss="modal">
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </th:block>
         <!-- Item Inventory - END -->
     </div>
 </html>

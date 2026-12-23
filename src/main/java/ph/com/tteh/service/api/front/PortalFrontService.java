@@ -5,10 +5,7 @@ import org.springframework.stereotype.Service;
 import ph.com.tteh.dto.admin.AppUserResponse;
 import ph.com.tteh.dto.hris.ApplicantOfferResponse;
 import ph.com.tteh.dto.hris.ApplicantResponse;
-import ph.com.tteh.dto.product.AppSupplierResponse;
-import ph.com.tteh.dto.product.InventoryItemResponse;
-import ph.com.tteh.dto.product.ProductCategoryResponse;
-import ph.com.tteh.dto.product.ProductResponse;
+import ph.com.tteh.dto.product.*;
 import ph.com.tteh.dto.response.DashboardCardResponse;
 import ph.com.tteh.dto.response.DashboardMetricsResponse;
 import ph.com.tteh.dto.settings.AppBranchResponse;
@@ -17,6 +14,7 @@ import ph.com.tteh.entity.staff.generalinfo.AppEmployeeProfile;
 import ph.com.tteh.enums.OfferStatus;
 import ph.com.tteh.enums.ScheduleStatus;
 import ph.com.tteh.enums.hris.ApplicantStatus;
+import ph.com.tteh.enums.product.ItemStatus;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.service.api.admin.UserAccountService;
 import ph.com.tteh.service.api.hris.ApplicantJobOfferService;
@@ -97,6 +95,22 @@ public class PortalFrontService {
 
     public List<InventoryItemResponse> getAllInventoryItems() {
         return productInventoryService.getAllInventoryItems();
+    }
+
+    public List<InventoryItemResponse> getAllActiveInventoryItems() {
+        return productInventoryService.getAllActiveInventoryItems();
+    }
+
+    public InventoryItemResponse getInventoryItemResponseBySku(String uuid, String sku) throws ServiceException {
+        return productInventoryService.getInventoryItemResponseBySku(uuid, sku);
+    }
+
+    public InventoryDailyStockResponse getInventoryDailyStock(String uuid, InventoryDailyStockRequest request) throws ServiceException {
+        return productInventoryService.getInventoryDailyStock(uuid, request);
+    }
+
+    public List<InventoryStockAdjustmentItemResponse> getInventoryItemsForAdjustment(String branchCode) {
+        return productInventoryService.getInventoryItemsForAdjustment(branchCode);
     }
 
     public List<ProductResponse> getAllProducts() {
@@ -303,6 +317,40 @@ public class PortalFrontService {
                 .totalSentOffers(totalSentOffers)
                 .totalAcceptedOffers(totalAcceptedOffers)
                 .totalRejectedOffers(totalRejectedOffers)
+                .build();
+    }
+
+    public DashboardMetricsResponse productsKPIs() {
+
+        long totalProductsCount = productInventoryService.countAllProducts();
+        DashboardCardResponse totalProducts = DashboardCardResponse.builder()
+                .value(String.valueOf(totalProductsCount))
+                .message("Active physical products")
+                .build();
+
+        long totalActiveProductsCount = productInventoryService.countAllProductsByStatus(ItemStatus.ACTIVE);
+        DashboardCardResponse totalActiveProducts = DashboardCardResponse.builder()
+                .value(String.valueOf(totalActiveProductsCount))
+                .message("Available for sale")
+                .build();
+
+        long totalProductCategoriesCount = productInventoryService.countUniqueCategoryCodes();
+        DashboardCardResponse totalProductCategories = DashboardCardResponse.builder()
+                .value(String.valueOf(totalProductCategoriesCount))
+                .message("Product categories")
+                .build();
+
+        long totalInactiveProductsCount = productInventoryService.countAllProductsByStatus(ItemStatus.INACTIVE);
+        DashboardCardResponse totalInactiveProducts = DashboardCardResponse.builder()
+                .value(String.valueOf(totalInactiveProductsCount))
+                .message("Unavailable for sale")
+                .build();
+
+        return DashboardMetricsResponse.builder()
+                .totalProducts(totalProducts)
+                .totalActiveProducts(totalActiveProducts)
+                .totalProductCategories(totalProductCategories)
+                .totalInactiveProducts(totalInactiveProducts)
                 .build();
     }
 }

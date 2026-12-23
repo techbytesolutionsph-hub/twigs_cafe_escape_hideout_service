@@ -4,9 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
+import ph.com.tteh.enums.product.InventoryHandlingArea;
 import ph.com.tteh.enums.product.InventoryStorageLocation;
 import ph.com.tteh.enums.product.InventoryUnit;
-import ph.com.tteh.enums.product.ItemSource;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -18,40 +18,35 @@ import java.util.List;
 @AllArgsConstructor
 public class InventoryItemRequest {
 
+    private Long id;
     private String itemName;
     private String branchCode;
     private String categoryCode;
-    private ItemSource itemSource;
+    private String invoiceNumber;
+    private InventoryStorageLocation storageLocation;
+    private InventoryHandlingArea inventoryHandlingArea;
     private String sku;
     private String barcode;
     private String description;
 
     private InventoryUnit inventoryUnit;
-    private BigDecimal openingStock;
+    private BigDecimal unitPrice;
+    private BigDecimal maximumStock;
     private BigDecimal lowStock;
-    InventoryStorageLocation storageLocation;
+    private BigDecimal openingStock;
+    private LocalDate expirationDate;
+    private Boolean isPerishable;
+    private Boolean trackStock;
 
     private Boolean inventoryEnabled;
     private String supplierCode;
     private InventoryUnit purchaseUnit;
-    private BigDecimal unitCost;
+    private BigDecimal purchaseQuantity;
+    private BigDecimal purchaseUnitCost;
+    private InventoryUnit conversionUnit;
     private BigDecimal conversionQuantity;
-
-    private LocalDate deliveryDate;
-    private String invoiceNumber;
-    private LocalDate manufacturingDate;
-    private LocalDate expirationDate;
+    private BigDecimal conversionUnitCost;
 
     private String itemLink;
     private String itemFilename;
-
-    private List<AppInventoryBatchRequest> inventoryBatches;
-
-    @Data
-    public static class AppInventoryBatchRequest{
-        private BigDecimal quantityReceived;
-        private BigDecimal quantityRemaining;
-        private BigDecimal unitCost;
-        private LocalDate expirationDate;
-    }
 }
