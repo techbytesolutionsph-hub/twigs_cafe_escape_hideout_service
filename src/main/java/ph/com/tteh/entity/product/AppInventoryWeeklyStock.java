@@ -48,9 +48,6 @@ public class AppInventoryWeeklyStock extends AuditableEntity {
     @Column(name = "wastage_monday", precision = 12, scale = 3)
     private BigDecimal wastageMonday = BigDecimal.ZERO;
 
-//    @Column(name = "used_monday", precision = 12, scale = 3)
-//    private BigDecimal usedMonday = BigDecimal.ZERO;
-
     @Column(name = "restock_quantity_monday", precision = 12, scale = 3)
     private BigDecimal restockQuantityMonday = BigDecimal.ZERO;
 
@@ -75,9 +72,6 @@ public class AppInventoryWeeklyStock extends AuditableEntity {
 
     @Column(name = "wastage_tuesday", precision = 12, scale = 3)
     private BigDecimal wastageTuesday = BigDecimal.ZERO;
-
-//    @Column(name = "used_tuesday", precision = 12, scale = 3)
-//    private BigDecimal usedTuesday = BigDecimal.ZERO;
 
     @Column(name = "restock_quantity_tuesday", precision = 12, scale = 3)
     private BigDecimal restockQuantityTuesday = BigDecimal.ZERO;
@@ -104,9 +98,6 @@ public class AppInventoryWeeklyStock extends AuditableEntity {
     @Column(name = "wastage_wednesday", precision = 12, scale = 3)
     private BigDecimal wastageWednesday = BigDecimal.ZERO;
 
-//    @Column(name = "used_wednesday", precision = 12, scale = 3)
-//    private BigDecimal usedWednesday = BigDecimal.ZERO;
-
     @Column(name = "restock_quantity_wednesday", precision = 12, scale = 3)
     private BigDecimal restockQuantityWednesday = BigDecimal.ZERO;
 
@@ -131,9 +122,6 @@ public class AppInventoryWeeklyStock extends AuditableEntity {
 
     @Column(name = "wastage_thursday", precision = 12, scale = 3)
     private BigDecimal wastageThursday = BigDecimal.ZERO;
-
-//    @Column(name = "used_thursday", precision = 12, scale = 3)
-//    private BigDecimal usedThursday = BigDecimal.ZERO;
 
     @Column(name = "restock_quantity_thursday", precision = 12, scale = 3)
     private BigDecimal restockQuantityThursday = BigDecimal.ZERO;
@@ -160,9 +148,6 @@ public class AppInventoryWeeklyStock extends AuditableEntity {
     @Column(name = "wastage_friday", precision = 12, scale = 3)
     private BigDecimal wastageFriday = BigDecimal.ZERO;
 
-//    @Column(name = "used_friday", precision = 12, scale = 3)
-//    private BigDecimal usedFriday = BigDecimal.ZERO;
-
     @Column(name = "restock_quantity_friday", precision = 12, scale = 3)
     private BigDecimal restockQuantityFriday = BigDecimal.ZERO;
 
@@ -188,9 +173,6 @@ public class AppInventoryWeeklyStock extends AuditableEntity {
     @Column(name = "wastage_saturday", precision = 12, scale = 3)
     private BigDecimal wastageSaturday = BigDecimal.ZERO;
 
-//    @Column(name = "used_saturday", precision = 12, scale = 3)
-//    private BigDecimal usedSaturday = BigDecimal.ZERO;
-
     @Column(name = "restock_quantity_saturday", precision = 12, scale = 3)
     private BigDecimal restockQuantitySaturday = BigDecimal.ZERO;
 
@@ -215,9 +197,6 @@ public class AppInventoryWeeklyStock extends AuditableEntity {
 
     @Column(name = "wastage_sunday", precision = 12, scale = 3)
     private BigDecimal wastageSunday = BigDecimal.ZERO;
-
-//    @Column(name = "used_sunday", precision = 12, scale = 3)
-//    private BigDecimal usedSunday = BigDecimal.ZERO;
 
     @Column(name = "restock_quantity_sunday", precision = 12, scale = 3)
     private BigDecimal restockQuantitySunday = BigDecimal.ZERO;

@@ -20,6 +20,8 @@ import ph.com.tteh.service.api.admin.UserAccountService;
 import ph.com.tteh.service.api.hris.ApplicantJobOfferService;
 import ph.com.tteh.service.api.hris.RecruitmentService;
 import ph.com.tteh.service.api.management.EmploymentRegistryService;
+import ph.com.tteh.service.api.product.DailyInventoryService;
+import ph.com.tteh.service.api.product.InventoryItemService;
 import ph.com.tteh.service.api.product.ProductInventoryService;
 import ph.com.tteh.service.api.settings.SettingsService;
 import ph.com.tteh.utils.LocalDateUtils;
@@ -39,6 +41,8 @@ public class PortalFrontService {
     private final EmploymentRegistryService employmentRegistryService;
     private final ApplicantJobOfferService applicantJobOfferService;
     private final ProductInventoryService productInventoryService;
+    private final InventoryItemService inventoryItemService;
+    private final DailyInventoryService dailyInventoryService;
     private final SettingsService settingsService;
 
     public List<AppUserResponse> getAllUsers(){
@@ -94,23 +98,23 @@ public class PortalFrontService {
     }
 
     public List<InventoryItemResponse> getAllInventoryItems() {
-        return productInventoryService.getAllInventoryItems();
+        return inventoryItemService.getAllInventoryItems();
     }
 
     public List<InventoryItemResponse> getAllActiveInventoryItems() {
-        return productInventoryService.getAllActiveInventoryItems();
+        return inventoryItemService.getAllActiveInventoryItems();
     }
 
     public InventoryItemResponse getInventoryItemResponseBySku(String uuid, String sku) throws ServiceException {
-        return productInventoryService.getInventoryItemResponseBySku(uuid, sku);
+        return inventoryItemService.getInventoryItemResponseBySku(uuid, sku);
     }
 
     public InventoryDailyStockResponse getInventoryDailyStock(String uuid, InventoryDailyStockRequest request) throws ServiceException {
-        return productInventoryService.getInventoryDailyStock(uuid, request);
+        return dailyInventoryService.getInventoryDailyStock(uuid, request);
     }
 
     public List<InventoryStockAdjustmentItemResponse> getInventoryItemsForAdjustment(String branchCode) {
-        return productInventoryService.getInventoryItemsForAdjustment(branchCode);
+        return inventoryItemService.getInventoryItemsForAdjustment(branchCode);
     }
 
     public List<ProductResponse> getAllProducts() {
@@ -119,6 +123,10 @@ public class PortalFrontService {
 
     public ProductResponse getProductBySKU(String uuid, String sku) throws ServiceException {
         return productInventoryService.getProductBySKU(uuid, sku);
+    }
+
+    public List<StockAdjustmentResponse> getAllStockAdjustments(){
+        return inventoryItemService.getAllStockAdjustments();
     }
 
     public DashboardMetricsResponse candidateKPIs() {

@@ -159,6 +159,9 @@ public class ProductViewController {
         List<InventoryStockAdjustmentItemResponse> items = portalFrontService.getInventoryItemsForAdjustment(branchCode);
         model.addAttribute("items",  items);
 
+        List<StockAdjustmentResponse> stockAdjustments = portalFrontService.getAllStockAdjustments();
+        model.addAttribute("stockAdjustments",  stockAdjustments);
+
         return "pages/portal/products/stock-adjustment/index";
     }
 
@@ -174,11 +177,7 @@ public class ProductViewController {
         String branchCode = userDetails.getBranchCode();
         InventoryDailyStockRequest request = MethodBuilder.buildInventoryDailyStockRequest(branchCode, userDetails.getHandlingAreas());
         InventoryDailyStockResponse inventories = portalFrontService.getInventoryDailyStock(uuid, request);
-        loggingService.info(uuid, this.getClass().getName(), "", "Inventories : " + inventories.toString());
-        loggingService.info(uuid, this.getClass().getName(), "", "branchCode : " + branchCode);
         model.addAttribute("inventories",  inventories);
-
-        model.addAttribute("branchCode", branchCode);
 
         return "pages/portal/products/inventory-form/index";
     }

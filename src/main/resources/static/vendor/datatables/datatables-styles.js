@@ -295,7 +295,7 @@ $(document).ready(function() {
     }
   });
 
-  $('#stockBatchesTable').DataTable({
+  $('#stockAdjustmentHistoryTable').DataTable({
     pageLength: 5,
     lengthMenu: [
       [5, 10, 25, 50, 100],
@@ -306,7 +306,7 @@ $(document).ready(function() {
       emptyTable: `
             <div class="icon-empty-state">
                 <i class="fa-solid fa-file-circle-exclamation"></i>
-                <div>No stock batch records found</div>
+                <div>No adjustment history records found</div>
             </div>
         `
     }

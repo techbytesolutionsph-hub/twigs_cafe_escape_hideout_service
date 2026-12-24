@@ -118,6 +118,10 @@ public class AppInventoryItem extends AuditableEntity {
     @Column(name = "status")
     private ItemStatus status;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "inv_stock_status")
+    private InventoryStockStatus inventoryStockStatus;
+
     @Column(name = "track_stock")
     private Boolean trackStock = false;
 
@@ -126,5 +130,8 @@ public class AppInventoryItem extends AuditableEntity {
 
     @OneToMany(mappedBy = "inventoryItem", fetch = FetchType.LAZY)
     private List<AppInventoryWeeklyStock> weeklyStockRecords = new ArrayList<>();
+
+    @OneToMany(mappedBy = "inventoryItem", fetch = FetchType.LAZY)
+    private List<AppStockAdjustment> stockAdjustments = new ArrayList<>();
 
 }

@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import ph.com.tteh.dto.product.*;
 import ph.com.tteh.dto.response.CommonResponse;
 import ph.com.tteh.exception.ServiceException;
+import ph.com.tteh.service.api.product.DailyInventoryService;
+import ph.com.tteh.service.api.product.InventoryItemService;
 import ph.com.tteh.service.api.product.ProductInventoryService;
 import ph.com.tteh.service.util.logging.LoggingService;
 import ph.com.tteh.service.util.uuid.GenerateUUIDService;
@@ -23,6 +25,8 @@ import java.util.List;
 public class ProductInventoryController {
 
     private final ProductInventoryService productInventoryService;
+    private final InventoryItemService inventoryItemService;
+    private final DailyInventoryService dailyInventoryService;
     private final GenerateUUIDService generateUUIDService;
     private final LoggingService loggingService;
 
@@ -31,13 +35,13 @@ public class ProductInventoryController {
     public ResponseEntity<CommonResponse> createInventoryItem(@Valid @RequestBody InventoryItemRequest request) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "InventoryItemRequest : " + request.toString());
-        return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createInventoryItem(uuid, request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(inventoryItemService.createInventoryItem(uuid, request));
     }
 
     @Operation(summary = "Get Inventory Item by SKU")
     @GetMapping("/get-inventory-items")
     public ResponseEntity<List<InventoryItemResponse>> getAllInventoryItems() {
-        return ResponseEntity.ok(productInventoryService.getAllInventoryItems());
+        return ResponseEntity.ok(inventoryItemService.getAllInventoryItems());
     }
 
     @Operation(summary = "Get All Inventory Items by SKU")
@@ -45,7 +49,7 @@ public class ProductInventoryController {
     public ResponseEntity<InventoryItemResponse> getInventoryItemResponseBySku(@RequestParam("sku") String sku) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "Item SKU : " + sku);
-        return ResponseEntity.ok(productInventoryService.getInventoryItemResponseBySku(uuid, sku));
+        return ResponseEntity.ok(inventoryItemService.getInventoryItemResponseBySku(uuid, sku));
     }
 
     @Operation(summary = "Get All Inventory Items by Branch")
@@ -53,7 +57,7 @@ public class ProductInventoryController {
     public ResponseEntity<List<InventoryStockAdjustmentItemResponse>> getInventoryItemsForAdjustment(@RequestParam("branchCode") String branchCode) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "Branch code : " + branchCode);
-        return ResponseEntity.ok(productInventoryService.getInventoryItemsForAdjustment(branchCode));
+        return ResponseEntity.ok(inventoryItemService.getInventoryItemsForAdjustment(branchCode));
     }
 
     @Operation(summary = "Update Inventory Item")
@@ -61,7 +65,7 @@ public class ProductInventoryController {
     public ResponseEntity<CommonResponse> updateInventoryItem(@Valid @RequestBody InventoryItemRequest request) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "InventoryItemRequest : " + request.toString());
-        return ResponseEntity.ok(productInventoryService.updateInventoryItem(uuid, request));
+        return ResponseEntity.ok(inventoryItemService.updateInventoryItem(uuid, request));
     }
 
     @Operation(summary = "Deactivate Item")
@@ -69,7 +73,7 @@ public class ProductInventoryController {
     public ResponseEntity<CommonResponse> deactivateItem(@RequestParam("sku") String sku) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "Item SKU : " + sku);
-        return ResponseEntity.ok(productInventoryService.deactivateItem(uuid, sku));
+        return ResponseEntity.ok(inventoryItemService.deactivateItem(uuid, sku));
     }
 
     @Operation(summary = "Activate Item")
@@ -77,7 +81,7 @@ public class ProductInventoryController {
     public ResponseEntity<CommonResponse> activateItem(@RequestParam("sku") String sku) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "Item SKU : " + sku);
-        return ResponseEntity.ok(productInventoryService.activateItem(uuid, sku));
+        return ResponseEntity.ok(inventoryItemService.activateItem(uuid, sku));
     }
 
     @Operation(summary = "Create Product")
@@ -148,12 +152,33 @@ public class ProductInventoryController {
         return ResponseEntity.status(HttpStatus.CREATED).body(productInventoryService.createSupplier(uuid, request));
     }
 
+    @Operation(summary = "Save or Update Daily Inventory Form")
+    @PostMapping("/save-update-daily-inventory-form")
+    public ResponseEntity<CommonResponse> saveOrUpdateDailyInventoryForm(@Valid @RequestBody DailyStockRequest request) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "DailyStockRequest : " + request.toString());
+        return ResponseEntity.ok(dailyInventoryService.saveOrUpdateDailyInventoryForm(uuid, request));
+    }
+
     @Operation(summary = "Get Daily Stocks")
     @GetMapping("/daily-stock")
     public ResponseEntity<InventoryDailyStockResponse> getInventoryDailyStock(@Valid @ModelAttribute InventoryDailyStockRequest request) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "InventoryDailyStockRequest : " + request.toString());
-        return ResponseEntity.ok(productInventoryService.getInventoryDailyStock(uuid, request));
+        return ResponseEntity.ok(dailyInventoryService.getInventoryDailyStock(uuid, request));
     }
 
+    @Operation(summary = "Add Stock Adjustment")
+    @PostMapping("/add-stock-adjustment")
+    public ResponseEntity<CommonResponse> addStockAdjustment(@Valid @RequestBody StockAdjustmentRequest request) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "StockAdjustmentRequest : " + request.toString());
+        return ResponseEntity.ok(dailyInventoryService.addStockAdjustment(uuid, request));
+    }
+
+    @Operation(summary = "Get Stock Adjustments")
+    @GetMapping("/get-stock-adjustments")
+    public ResponseEntity<List<StockAdjustmentResponse>> getAllStockAdjustments(){
+        return ResponseEntity.ok(inventoryItemService.getAllStockAdjustments());
+    }
 }

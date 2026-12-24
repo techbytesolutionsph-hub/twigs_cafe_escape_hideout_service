@@ -1,0 +1,242 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="inventor-form-main(inventories)">
+        <!-- Inventory Form - START -->
+        <div class="inventory-page">
+            <div class="inventory-header">
+                <div class="inventory-title">
+                    <div class="inventory-title-icon">
+                        <i class="bi bi-clipboard2-check"></i>
+                    </div>
+
+                    <div>
+                        <h2>Daily Inventory Form</h2>
+                        <p>Record opening stock, replenishments, wastage and closing count.</p>
+                    </div>
+                </div>
+
+                <span class="inventory-status">
+                    <i class="bi bi-circle-fill"></i>
+                    Draft
+                </span>
+            </div>
+
+            <div class="inventory-card">
+                <form id="submit-inventory-form" autocomplete="off" class="needs-validation">
+
+                    <!-- HIDDEN FIELDS -->
+                    <input type="hidden" name="branchCode" th:value="${inventories.branch.branchCode}">
+                    <input type="hidden" name="inventoryDate" th:value="${inventories.inventoryDate}">
+
+                    <!-- FILTERS -->
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="filter-label">Branch</label>
+                            <input type="text" class="form-control filter-control" th:value="${inventories.branch.branchName}" readonly>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="filter-label">Inventory Date</label>
+                            <input type="date" class="form-control filter-control" id="inventoryDateDisplay" th:value="${inventories.inventoryDate}" readonly>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="filter-label">Handling Areas</label>
+                            <select class="form-select filter-control" id="handlingAreaFilter" multiple>
+                                <option th:each="area : ${inventories.handlingAreas}"
+                                        th:value="${area}"
+                                        th:text="${area}"
+                                        selected>
+                                </option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- WEEK INFORMATION -->
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <small class="text-muted">
+                            Week:
+                            <strong th:text="${inventories.weekStartDate}"></strong>
+                            -
+                            <strong th:text="${inventories.weekEndDate}"></strong>
+                        </small>
+                    </div>
+
+                    <!-- TOOLBAR -->
+                    <div class="inventory-toolbar">
+                        <div class="inventory-search">
+                            <i class="bi bi-search"></i>
+                            <input type="text" class="form-control" id="inventorySearch" placeholder="Search item...">
+                        </div>
+
+                        <div class="text-muted small">
+                            Total Items:
+                            <strong id="totalItems" th:text="${#lists.size(inventories.items)}">0</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- INVENTORY TABLE -->
+                    <div class="inventory-table-wrapper">
+                        <table class="table inventory-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 27%;">Item Name</th>
+                                    <th style="width: 14%;">Unit</th>
+                                    <th style="width: 12%;">Max Stock</th>
+                                    <th style="width: 12%;">Low-stock</th>
+                                    <th style="width: 12%;">Restock Qty</th>
+                                    <th style="width: 15%;">Opening</th>
+                                    <th style="width: 15%;">Closing</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="inventoryTableBody">
+
+                            <tr th:each="item, stat : ${inventories.items}" class="inventory-row">
+
+                                <!-- ITEM NAME -->
+                                <td>
+                                    <div class="inventory-item-name" th:text="${item.itemName}">Chocolate Cake</div>
+                                    <input type="hidden" th:name="|items[${stat.index}].inventoryItemId|" th:value="${item.inventoryItemId}">
+                                </td>
+
+                                <!-- UNIT -->
+                                <td>
+                                    <span class="inventory-unit"
+                                          th:data-unit="${item.inventoryUnit != null ? item.inventoryUnit.name() : ''}"
+                                          th:text="${item.inventoryUnit != null
+                                              ? (item.openingStock == 1
+                                                  ? item.inventoryUnit.abbreviation
+                                                  : item.inventoryUnit.pluralAbbreviation)
+                                              : ''}">
+                                    </span>
+                                </td>
+
+                                <!-- MAX STOCK -->
+                                <td>
+                                    <input type="number"
+                                           class="stock-input maximum-stock"
+                                           th:value="${#numbers.formatDecimal(item.maximumStock, 1, 0)}"
+                                           readonly>
+                                </td>
+
+                                <!-- LOW-STOCK THRESHOLD -->
+                                <td>
+                                    <input type="number"
+                                           class="stock-input low-stock"
+                                           th:value="${#numbers.formatDecimal(item.lowStock, 1, 0)}"
+                                           readonly>
+                                </td>
+
+                                <!-- RESTOCK QUANTITY -->
+                                <td>
+                                    <input type="number"
+                                           class="stock-input restock-quantity"
+                                           min="0"
+                                           step="1"
+                                           value="0"
+                                           readonly>
+                                </td>
+
+                                <!-- OPENING -->
+                                <td>
+                                    <input type="number"
+                                           class="stock-input"
+                                           th:name="|items[${stat.index}].openingStock|"
+                                           th:value="${#numbers.formatDecimal(item.openingStock, 1, 0)}"
+                                           min="0"
+                                           step="0.001"
+                                           readonly>
+                                </td>
+
+                                <!-- CLOSING -->
+                                <td>
+                                    <input type="number"
+                                           class="stock-input editable actual-closing"
+                                           th:name="|items[${stat.index}].closingStock|"
+                                           min="0"
+                                           step="0.001"
+                                           placeholder="0"
+                                           th:readonly="${item.finalized}">
+                                </td>
+                            </tr>
+
+                            <!-- EMPTY STATE -->
+                            <tr th:if="${#lists.isEmpty(inventories.items)}">
+                                <td colspan="6" class="empty-row">
+                                    <i class="bi bi-inbox fs-4 d-block mb-2"></i>
+                                    No inventory items found.
+                                </td>
+                            </tr>
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <!-- FOOTER -->
+                    <div class="inventory-footer">
+                        <div class="inventory-guide">
+                            <div class="inventory-guide-header">
+                                <i class="bi bi-info-circle-fill"></i>
+                                <span>Inventory Guide</span>
+                            </div>
+
+                            <div class="inventory-guide-grid">
+                                <div class="inventory-guide-item">
+                                    <strong>Maximum Stock</strong>
+                                    <p>The target quantity to maintain for each inventory item.</p>
+                                </div>
+
+                                <div class="inventory-guide-item">
+                                    <strong>Low Stock</strong>
+                                    <p>The minimum stock threshold. A warning appears when closing stock reaches or falls below this level.</p>
+                                </div>
+
+                                <div class="inventory-guide-item">
+                                    <strong>Restock Quantity</strong>
+                                    <p>The additional quantity needed to replenish the item up to its maximum stock level.</p>
+                                </div>
+
+                                <div class="inventory-guide-item">
+                                    <strong>Opening Stock</strong>
+                                    <p>The physical stock carried over from the previous day's closing inventory.</p>
+                                </div>
+
+                                <div class="inventory-guide-item">
+                                    <strong>Closing Stock</strong>
+                                    <p>The actual physical quantity remaining at the end of the day.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="inventory-actions">
+                            <button type="button" class="btn btn-twigs-outline"
+                                    onclick="submitSavedDraftInventory()"
+                                    th:disabled="${inventories.isFinalized}">
+                                <i class="bi bi-floppy me-1"></i>
+                                Save Draft
+                            </button>
+
+                            <button type="button" class="btn btn-twigs-primary"
+                                    onclick="confirmFinalizedInventory()"
+                                    th:disabled="${inventories.isFinalized}">
+                                <i class="bi bi-check2-circle me-1"></i>
+                                Finalize Inventory
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Inventory Form - END -->
+    </div>
+</html>

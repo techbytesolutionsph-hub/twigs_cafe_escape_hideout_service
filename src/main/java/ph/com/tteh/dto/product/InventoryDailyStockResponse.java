@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Set;
 
 @Data
-@ToString
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class InventoryDailyStockResponse {
@@ -21,13 +21,14 @@ public class InventoryDailyStockResponse {
     private LocalDate inventoryDate;
     private LocalDate weekStartDate;
     private LocalDate weekEndDate;
+    private Boolean isFinalized;
     private Set<InventoryHandlingArea> handlingAreas;
 
     private List<ItemInventoryResponse> items;
 
     @Getter
     @Setter
-    @ToString
+    @Builder
     @NoArgsConstructor
     @AllArgsConstructor
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -39,7 +40,6 @@ public class InventoryDailyStockResponse {
 
         private BigDecimal maximumStock;
         private BigDecimal lowStock;
-
         private BigDecimal openingStock;
         private BigDecimal closingStock;
 

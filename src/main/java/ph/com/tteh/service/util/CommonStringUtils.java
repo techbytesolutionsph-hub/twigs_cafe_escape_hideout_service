@@ -18,6 +18,12 @@ public class CommonStringUtils {
     public static final String  ERR_CODE_LOGIN_USERNAME_NOT_CONNECTED = "The username you entered is not connected to an account.";
     public static final String  ERR_CODE_LOGIN_TEMPORARY_LOCKED = "You have entered an incorrect password too many times and your account is temporarily locked. Please contact the administrator to resolve this issue.";
 
+    /*==========================CUSTOM SUCCESS/ERROR MESSAGES FOR DAILY INVENTORY ========================*/
+    public static final String ERR_INVENTORY_DATE_MUST_BE_WITHIN_SELECTED_WEEK =
+            "Inventory date must be within the selected inventory week.";
+    public static final String ERR_INVENTORY_WEEK_MUST_START_ON_MONDAY_AND_END_ON_SUNDAY =
+            "The inventory week must start on Monday and end on Sunday.";
+
     /*==========================CUSTOM ERROR MESSAGES FOR PRODUCT ========================*/
     public static final String  ERR_CODE_PRODUCT_NOT_FOUND = "Product not found";
     public static final String  ERR_CODE_CATEGORY_NOT_FOUND = "Category not found";

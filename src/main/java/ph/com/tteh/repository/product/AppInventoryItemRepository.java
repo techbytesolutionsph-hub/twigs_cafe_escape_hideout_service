@@ -36,9 +36,45 @@ public interface AppInventoryItemRepository extends JpaRepository<AppInventoryIt
             ItemStatus status
     );
 
+    @Query("""
+        SELECT i FROM AppInventoryItem i
+        WHERE i.branch.branchCode = :branchCode
+          AND i.inventoryHandlingArea IN :handlingAreas
+          AND i.status = :status
+        ORDER BY i.itemName ASC
+    """)
+    List<AppInventoryItem> findItems(
+            @Param("branchCode") String branchCode,
+            @Param("handlingAreas") Set<InventoryHandlingArea> handlingAreas,
+            @Param("status") ItemStatus status
+    );
+
     List<AppInventoryItem> findByBranch_BranchCodeAndStatusOrderByItemNameAsc(
             String branchCode,
             ItemStatus status
+    );
+
+    @Query("""
+        SELECT i FROM AppInventoryItem i
+        WHERE i.branch.branchCode = :branchCode
+          AND i.status = :status
+        ORDER BY i.itemName ASC
+    """)
+    List<AppInventoryItem> findItems(
+            @Param("branchCode") String branchCode,
+            @Param("status") ItemStatus status
+    );
+
+    @Query("""
+        SELECT i
+        FROM AppInventoryItem i
+        WHERE i.branch.branchCode = :branchCode
+          AND i.status = :status
+        ORDER BY i.id DESC
+    """)
+    List<AppInventoryItem> findAllByBranchAndStatusOrderByIdDesc(
+            @Param("branchCode") String branchCode,
+            @Param("status") ItemStatus status
     );
 
 }

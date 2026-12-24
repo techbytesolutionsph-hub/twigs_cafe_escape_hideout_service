@@ -1,0 +1,254 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="stock-adjustments-main(items, stockAdjustments)">
+        <!-- Stock Adjustments - START -->
+        <div class="stock-adjustment-page">
+            <div class="adjustment-header">
+                <div class="adjustment-title">
+                    <div class="adjustment-title-icon">
+                        <i class="bi bi-clipboard2-check"></i>
+                    </div>
+
+                    <div>
+                        <h2>Stock Adjustments</h2>
+                        <p>Record stock additions and wastage.</p>
+                    </div>
+                </div>
+
+                <span class="adjustment-status">
+                    <i class="bi bi-circle-fill"></i>
+                    New Adjustment
+                </span>
+            </div>
+
+            <div class="adjustment-card">
+                <form id="stock-adjustment-form" autocomplete="off">
+                    <!-- HIDDEN FIELDS -->
+                    <input type="hidden" name="branchCode" th:value="${#authentication.principal.branchCode}">
+                    <input type="hidden" id="adjustmentType" name="adjustmentType" value="ADD_STOCK">
+
+                    <!-- ADJUSTMENT TYPE -->
+                    <div class="css-default-card-header mb-2">
+                        <div class="section-title">
+                            <div class="section-title-icon">
+                                <i class="bi bi-arrow-left-right"></i>
+                            </div>
+                            <div>
+                                <h2>Adjustment Type</h2>
+                                <p>Choose an adjustment type to record an inventory addition or wastage.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="adjustment-type-selection">
+
+                        <button type="button" class="adjustment-type-option active" data-type="ADD_STOCK">
+                            <span class="adjustment-type-icon add-icon">
+                                <i class="bi bi-plus-lg"></i>
+                            </span>
+
+                            <span class="adjustment-type-content">
+                                <strong>Add Stock</strong>
+                                <small>Increase available inventory.</small>
+                            </span>
+
+                            <i class="bi bi-check-circle-fill selection-check"></i>
+                        </button>
+
+                        <button type="button" class="adjustment-type-option" data-type="WASTAGE">
+                            <span class="adjustment-type-icon wastage-icon">
+                                <i class="bi bi-dash-lg"></i>
+                            </span>
+
+                            <span class="adjustment-type-content">
+                                <strong>Wastage</strong>
+                                <small>Record damaged, spoiled, or discarded stock.</small>
+                            </span>
+
+                            <i class="bi bi-check-circle-fill selection-check"></i>
+                        </button>
+                    </div>
+
+                    <div class="row g-3 mt-4">
+
+                        <!-- BRANCH -->
+                        <div class="col-md-6">
+                            <label class="adjustment-label">Branch</label>
+                            <input type="text" class="form-control adjustment-control"
+                                   th:value="${#authentication.principal.branchName != null
+                                           ? #authentication.principal.branchName
+                                           : 'No Assigned Branch'}" readonly>
+                        </div>
+
+                        <!-- DATE -->
+                        <div class="col-md-6">
+                            <label class="adjustment-label">Adjustment Date</label>
+                            <input type="date" class="form-control adjustment-control"
+                                   name="adjustmentDate"
+                                   id="adjustmentDate"
+                                   th:value="${adjustmentDate}"
+                                   readonly>
+                        </div>
+
+                        <!-- INVENTORY ITEM -->
+                        <div class="col-md-6">
+                            <label class="adjustment-label">Inventory Item</label>
+
+                            <select class="form-select adjustment-control" name="inventoryItemId" id="inventoryItemId" required>
+                                <option value="">Select inventory item</option>
+                                <option th:each="item : ${items}"
+                                        th:value="${item.inventoryItemId}"
+                                        th:data-unit="${item.inventoryUnit != null ? item.inventoryUnit.name() : ''}"
+                                        th:data-unit-abbreviation="${item.inventoryUnit != null ? item.inventoryUnit.abbreviation : ''}"
+                                        th:data-plural-unit="${item.inventoryUnit != null ? item.inventoryUnit.pluralAbbreviation : ''}"
+                                        th:text="${item.itemName}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- QUANTITY -->
+                        <div class="col-md-3">
+                            <label class="adjustment-label">Quantity</label>
+                            <input type="number" class="form-control adjustment-control" name="quantity" id="adjustmentQuantity"
+                                   min="0.001" step="0.001" placeholder="Enter quantity" required>
+                        </div>
+
+                        <!-- UNIT -->
+                        <div class="col-md-3">
+                            <label class="adjustment-label">Unit</label>
+                            <input type="text" class="form-control adjustment-control" id="adjustmentUnit" placeholder="Auto-filled" readonly>
+                        </div>
+
+                        <!-- REASON -->
+                        <div class="col-md-6">
+                            <label class="adjustment-label">Reason</label>
+                            <select class="form-select adjustment-control" name="reason" id="adjustmentReason" required>
+                                <option value="" disabled>Select reason</option>
+
+                                <optgroup label="Add Stock" data-type="ADD_STOCK">
+                                    <option value="SUPPLIER_DELIVERY">Supplier Delivery</option>
+                                    <option value="IN_HOUSE_PRODUCTION">In-house Production</option>
+                                    <option value="BRANCH_TRANSFER_IN">Branch Transfer In</option>
+                                    <option value="STOCK_RETURN">Stock Return</option>
+                                    <option value="MANUAL_CORRECTION">Manual Stock Correction</option>
+                                    <option value="OTHER">Other</option>
+                                </optgroup>
+
+                                <optgroup label="Wastage" data-type="WASTAGE">
+                                    <option value="EXPIRED">Expired</option>
+                                    <option value="SPOILED">Spoiled</option>
+                                    <option value="DAMAGED">Damaged</option>
+                                    <option value="PREPARATION_ERROR">Preparation Error</option>
+                                    <option value="OTHER">Other</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- REMARKS -->
+                        <div class="col-md-6">
+                            <label class="adjustment-label">
+                                Remarks <span class="optional-label">(Optional)</span>
+                            </label>
+
+                            <textarea class="form-control adjustment-control" name="remarks" id="adjustmentRemarks" rows="1" placeholder="Additional details..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <!-- ADJUSTMENT SUMMARY -->
+                    <div class="adjustment-summary mt-4">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </div>
+
+                        <div class="summary-content">
+                            <strong>Adjustment Summary</strong>
+
+                            <div class="summary-details">
+                                <div>
+                                    <span>Adjustment Type:</span>
+                                    <strong id="summaryType">Add Stock</strong>
+                                </div>
+
+                                <div>
+                                    <span>Quantity:</span>
+                                    <strong id="summaryQuantity">+0 pcs</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- FORM ACTIONS -->
+                    <div class="adjustment-actions">
+                        <button type="reset" class="btn btn-adjustment-outline" id="resetAdjustment">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>
+                            Reset
+                        </button>
+
+                        <button type="submit" class="btn btn-adjustment-primary">
+                            <i class="bi bi-floppy me-1"></i>
+                            Save Adjustment
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ADJUSTMENT HISTORY -->
+            <div class="adjustment-history-card mt-4">
+                <div class="css-default-card-header mb-2">
+                    <div class="section-title">
+                        <div class="section-title-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div>
+                            <h2>Adjustment History</h2>
+                            <p>Review previously recorded stock movements.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reports-table-wrapper">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="stockAdjustmentHistoryTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Item</th>
+                                    <th>Type</th>
+                                    <th>Quantity</th>
+                                    <th>Unit</th>
+                                    <th>Reason</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="stockAdjustment : ${stockAdjustments}">
+                                    <td data-label="Date" th:text="${#temporals.format(stockAdjustment.adjustmentDate, 'MMM dd, yyyy')}"></td>
+                                    <td data-label="Item" th:text="${stockAdjustment.itemName}"></td>
+                                    <td data-label="Type" th:text="${stockAdjustment.adjustmentType.value}"></td>
+                                    <td data-label="Quantity" th:text="${#numbers.formatDecimal(stockAdjustment.quantity, 1, 0)}"></td>
+                                    <td data-label="Unit"
+                                        th:text="${stockAdjustment.quantity == 1
+                                                    ? stockAdjustment.inventoryUnit.abbreviation
+                                                    : stockAdjustment.inventoryUnit.pluralAbbreviation}">
+                                    </td>
+                                    <td data-label="Reason" th:text="${stockAdjustment.reason.value}"></td>
+                                    <td data-label="Remarks" th:text="${stockAdjustment.remarks}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Stock Adjustments - END -->
+    </div>
+</html>
