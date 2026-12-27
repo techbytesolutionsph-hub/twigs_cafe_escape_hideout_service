@@ -15,7 +15,6 @@ import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.repository.product.*;
 import ph.com.tteh.repository.settings.AppBranchRepository;
 import ph.com.tteh.service.db.SequenceGeneratorService;
-import ph.com.tteh.service.util.CalendarHelper;
 import ph.com.tteh.service.util.IdGeneratorUtils;
 import ph.com.tteh.service.util.logging.LoggingService;
 import ph.com.tteh.service.util.product.ProductCodeGenerator;
@@ -30,14 +29,12 @@ public class ProductInventoryService {
 
     private final AppProductRepository appProductRepository;
     private final AppInventoryItemRepository appInventoryItemRepository;
-    private final AppInventoryWeeklyStockRepository appInventoryWeeklyStockRepository;
     private final AppProductCategoryRepository appProductCategoryRepository;
     private final AppSupplierRepository appSupplierRepository;
     private final AppBranchRepository appBranchRepository;
     private final SequenceGeneratorService sequenceGeneratorService;
     private final IdGeneratorUtils idGeneratorUtils;
     private final LoggingService loggingService;
-    private final CalendarHelper calendarHelper;
 
     @Transactional
     public CommonResponse createProduct(String uuid, ProductRequest request) throws ServiceException {
@@ -468,7 +465,7 @@ public class ProductInventoryService {
     }
 
     public AppInventoryItem findInventoryItemBySku(String uuid, String sku) throws ServiceException {
-        AppInventoryItem appInventoryItem = this.findInventoryItemBySku(uuid, sku);
+        AppInventoryItem appInventoryItem = appInventoryItemRepository.findBySku(sku);
 
         if (appInventoryItem == null) {
             loggingService.error(uuid, getClass().getName(), "Inventory item not found with product SKU: " +

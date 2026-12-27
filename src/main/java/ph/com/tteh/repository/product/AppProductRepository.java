@@ -4,6 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import ph.com.tteh.entity.product.AppCategory;
 import ph.com.tteh.entity.product.AppProduct;
 import ph.com.tteh.enums.product.ItemStatus;
 
@@ -29,4 +30,17 @@ public interface AppProductRepository extends JpaRepository<AppProduct, Long> {
     AppProduct findBySku(String sku);
 
     boolean existsBySku(String sku);
+
+    @Query("SELECT p FROM AppProduct p WHERE p.branch.branchCode = :branchCode AND p.status = :status ORDER BY p.productName ASC")
+    List<AppProduct> findProductsByBranchAndStatus(@Param("branchCode") String branchCode, @Param("status") ItemStatus status);
+
+    @Query("""
+        SELECT DISTINCT p.category
+        FROM AppProduct p
+        WHERE p.branch.branchCode = :branchCode
+          AND p.status = 'ACTIVE'
+          AND p.category IS NOT NULL
+        ORDER BY p.category.categoryName ASC
+    """)
+    List<AppCategory> findActiveCategoriesWithProducts(@Param("branchCode") String branchCode);
 }
