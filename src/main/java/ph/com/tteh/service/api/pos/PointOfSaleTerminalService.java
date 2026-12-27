@@ -5,8 +5,11 @@ import org.springframework.stereotype.Service;
 import ph.com.tteh.dto.pos.CategoryResponse;
 import ph.com.tteh.dto.pos.ProductResponse;
 import ph.com.tteh.dto.pos.ProductVariantResponse;
+import ph.com.tteh.dto.pos.trm.TransactionDataResponse;
+import ph.com.tteh.dto.pos.trm.TransactionRequest;
 import ph.com.tteh.entity.product.AppProduct;
 import ph.com.tteh.enums.product.ItemStatus;
+import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.repository.product.AppProductCategoryRepository;
 import ph.com.tteh.repository.product.AppProductRepository;
 
@@ -68,6 +71,10 @@ public class PointOfSaleTerminalService {
                 });
 
         return responses;
+    }
+
+    public TransactionDataResponse createTransaction(String uuid, TransactionRequest request) throws ServiceException {
+        return TransactionDataResponse.builder().build();
     }
 
     private String getCategoryIcon(String categoryName) {

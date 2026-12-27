@@ -504,7 +504,7 @@ $(document).ready(function () {
             customerIdNumber: appliedDiscountDetails.customerIdNumber,
 
             items: appliedDiscountDetails.items.map((item) => ({
-                transactionItemId: item.transactionItemId,
+                productId: Number(item.productId),
                 discountAmount: roundMoney(item.discountAmount)
             }))
         }];
@@ -536,32 +536,85 @@ $(document).ready(function () {
     }
 
     function buildTransactionRequest(transaction) {
-        const transactionItems = transaction.items.map((item, index) => ({
-            transactionItemId: index + 1,
-            productId: Number(item.productId),
-            variantName: item.variant || "",
-            quantity: Number(item.quantity),
-            unitPrice: roundMoney(item.price),
-            taxType: normalizeTaxType(item.taxType)
-        }));
-
-        const customerIdValue = $("#customerId").val();
 
         return {
-            branchCode: $("#branchCode").val(),
-            terminalId: Number($("#terminalId").val() || 1),
-            customerId: customerIdValue
-                ? Number(customerIdValue)
-                : null,
-            items: transactionItems,
-            discounts: buildDiscountRequest(),
-            payments: buildPaymentRequest(transaction)
+            branchCode: transaction.branchCode,
+            customerId: transaction.customerId,
+            transactionDate: transaction.transactionDate,
+            paymentMethod: transaction.paymentMethod,
+            deviceDetails: transaction.deviceDetails,
+
+            items: transaction.items.map((item, index) => ({
+                productId: Number(item.productId),
+                name: item.name,
+                variantName: item.variant || "",
+                quantity: Number(item.quantity),
+                unitPrice: roundMoney(item.price),
+                taxType: normalizeTaxType(item.taxType)
+            })),
+
+            discounts: buildDiscountRequest(transaction),
+            payments: buildPaymentRequest(transaction),
+
+            subtotal: roundMoney(transaction.subtotal),
+            discount: roundMoney(transaction.discount),
+            withholdingTax: roundMoney(transaction.withholdingTax),
+
+            vatBreakdown: transaction.vatBreakdown,
+
+            total: roundMoney(transaction.total),
+            cashReceived: roundMoney(transaction.cashReceived),
+            change: roundMoney(transaction.change)
+        };
+    }
+
+    /* GET DEVICE NAME */
+    function getDeviceDetails() {
+
+        const ua = navigator.userAgent;
+
+        let operatingSystem = "UNKNOWN";
+        let browser = "UNKNOWN";
+        let deviceType = "UNKNOWN";
+
+        if (/Windows/i.test(ua)) operatingSystem = "WINDOWS";
+        else if (/Android/i.test(ua)) operatingSystem = "ANDROID";
+        else if (/iPhone|iPad|iPod/i.test(ua)) operatingSystem = "IOS";
+        else if (/Macintosh/i.test(ua)) operatingSystem = "MAC";
+        else if (/Linux/i.test(ua)) operatingSystem = "LINUX";
+
+        if (/Edg/i.test(ua)) browser = "EDGE";
+        else if (/Chrome/i.test(ua)) browser = "CHROME";
+        else if (/Firefox/i.test(ua)) browser = "FIREFOX";
+        else if (/Safari/i.test(ua)) browser = "SAFARI";
+
+        deviceType = /Android|iPhone|iPad|iPod/i.test(ua)
+            ? "MOBILE"
+            : "DESKTOP";
+
+        const browserVersionMatch = ua.match(
+            /(?:Edg|Chrome|Firefox|Version)\/([\d.]+)/
+        );
+
+        return {
+            deviceName: `${operatingSystem}-${browser}`,
+            deviceType: deviceType,
+            operatingSystem: operatingSystem,
+            browser: browser,
+            browserVersion: browserVersionMatch
+                ? browserVersionMatch[1]
+                : "UNKNOWN",
+            platform: navigator.platform,
+            userAgent: ua,
+            screenResolution: `${screen.width}x${screen.height}`,
+            language: navigator.language,
+            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
         };
     }
 
     /* =========== CASH PAYMENT DETAILS ========== */
     function updateCashPaymentDetails(amountDue) {
-        const isCash = selectedPaymentMethod === "Cash";
+        const isCash = selectedPaymentMethod === "CASH";
 
         $("#cashPaymentDetails").toggle(isCash);
 
@@ -577,7 +630,7 @@ $(document).ready(function () {
     }
 
     function getCashPaymentDetails(amountDue) {
-        if (selectedPaymentMethod !== "Cash") {
+        if (selectedPaymentMethod !== "CASH") {
             return {
                 cashReceived: 0,
                 change: 0,
@@ -697,14 +750,14 @@ $(document).ready(function () {
     function openPaymentModal() {
         if (!cart.length) return;
 
-        selectedPaymentMethod = "Cash";
+        selectedPaymentMethod = "CASH";
         paymentDiscount = 0;
         appliedDiscountDetails = null;
         withholdingTaxEnabled = false;
         selectedDiscountItems = [];
 
         $(".payment-method").removeClass("active");
-        $('.payment-method[data-method="Cash"]').addClass("active");
+        $('.payment-method[data-method="CASH"]').addClass("active");
 
         $("#withholdingTax").prop("checked", false);
 
@@ -826,9 +879,7 @@ $(document).ready(function () {
             itemDiscount = Math.min(itemDiscount, lineGross);
 
             return {
-                transactionItemId: cart.findIndex(
-                    (cartItem) => cartItem.key === item.key,
-                ) + 1,
+                productId: Number(item.productId),
                 discountAmount: itemDiscount,
             };
         });
@@ -875,7 +926,7 @@ $(document).ready(function () {
         const cashPayment = getCashPaymentDetails(payment.amountDue);
 
         /* Validate cash payment */
-        if (selectedPaymentMethod === "Cash") {
+        if (selectedPaymentMethod === "CASH") {
             if (cashPayment.cashReceived <= 0) {
                 showToast("Please enter the cash received.");
 
@@ -892,14 +943,17 @@ $(document).ready(function () {
         }
 
         /* =========== ORIGINAL POS TRANSACTION ========== */
+
+        /* =========== SAMPLE TRANSACTION RESPONSE FOR RECEIPT ========== */
         const transaction = {
             invoiceNumber: "INV-" + Date.now(),
             branchCode: $("#branchCode").val(),
-            terminalId: Number($("#terminalId").val() || 1),
             customerId: $("#customerId").val()
                 ? Number($("#customerId").val())
                 : null,
-            date: new Date().toISOString(),
+            deviceDetails: getDeviceDetails(),
+            transactionDate: new Date().toLocaleString("sv-SE", {
+                timeZone: "Asia/Manila"}).replace(" ", "T"),
             paymentMethod: selectedPaymentMethod,
 
             items: cart.map((item) => ({
@@ -926,27 +980,29 @@ $(document).ready(function () {
         const transactionRequest = buildTransactionRequest(transaction);
 
         console.log(
-            "Transaction:",
-            JSON.stringify(transaction, null, 4),
-        );
-
-        console.log(
             "POS Transaction Request:",
             JSON.stringify(transactionRequest, null, 4),
         );
 
+        submitTransaction(transactionRequest);
+
+        // console.log(
+        //     "Transaction Response for Receipt:",
+        //     JSON.stringify(transaction, null, 4),
+        // );
+
         /* DISPLAY RECEIPT */
-        displayReceipt(transaction);
-        closePaymentModal();
+        // displayReceipt(transaction);
+        // closePaymentModal();
 
         $("#receiptModal").addClass("active");
     });
 
     /* =========== DISPLAY RECEIPT ========== */
     function displayReceipt(transaction) {
-        const date = transaction.date instanceof Date
-            ? transaction.date
-            : new Date(transaction.date);
+        const date = transaction.transactionDate instanceof Date
+            ? transaction.transactionDate
+            : new Date(transaction.transactionDate);
 
         const vat = transaction.vatBreakdown ||
             calculateVatBreakdown(transaction.items, transaction.discount);
@@ -978,7 +1034,7 @@ $(document).ready(function () {
                         <tr>
                             <td>
                                 ${item.name}
-                                ${item.variant ? `<br><small>${item.variant}</small>` : ""}
+                                ${item.variantName ? `<br><small>${item.variantName}</small>` : ""}
                             </td>
                             <td>${item.quantity}</td>
                             <td>${peso(item.price * item.quantity)}</td>
@@ -1091,4 +1147,54 @@ $(document).ready(function () {
             $(this).removeClass("show");
         }
     });
+
+    function submitTransaction(transaction) {
+
+        const $confirmButton = $("#confirmPaymentBtn");
+
+        $confirmButton.prop("disabled", true);
+
+        $.ajax({
+            url: "/api/v1/pos/create-transaction",
+            type: "POST",
+            contentType: "application/json",
+            dataType: "json",
+            data: JSON.stringify(transaction),
+
+            success: function(response) {
+                console.log("Transaction created:", response);
+
+                // Use the backend response for the receipt
+                const transactionResponse = response.data || response;
+
+                displayReceipt(transactionResponse);
+
+                closePaymentModal();
+
+                $("#receiptModal").addClass("active");
+
+                // Clear cart only after successful transaction
+                cart = [];
+
+                renderCart();
+            },
+
+            error: function(xhr) {
+
+                console.error("Transaction creation failed:", xhr);
+
+                let message = "Unable to complete transaction.";
+
+                if (xhr.responseJSON) {
+                    message = xhr.responseJSON.message || message;
+                }
+
+                alert(message);
+            },
+
+            complete: function() {
+                $confirmButton.prop("disabled", false);
+            }
+        });
+    }
 });
