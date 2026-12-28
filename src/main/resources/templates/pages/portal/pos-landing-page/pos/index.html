@@ -241,20 +241,20 @@
 
                         <!-- Store Discount -->
                         <div class="discount-form-section" id="storeDiscountFields">
-                            <div class="discount-fields">
+                            <div class="discount-fields-three-columns">
                                 <div class="discount-field">
                                     <label for="discountAppliesTo">Applies To</label>
                                     <select id="discountAppliesTo">
-                                        <option value="total">Total Bill</option>
-                                        <option value="selected">Selected Items</option>
+                                        <option value="TOTAL_BILL">Total Bill</option>
+                                        <option value="PER_ITEM">Per Item</option>
                                     </select>
                                 </div>
 
                                 <div class="discount-field">
                                     <label for="discountType">Type</label>
                                     <select id="discountType">
-                                        <option value="percentage">Percentage</option>
-                                        <option value="fixed">Fixed Amount</option>
+                                        <option value="PERCENTAGE">Percentage</option>
+                                        <option value="PESO">Peso</option>
                                     </select>
                                 </div>
 
@@ -267,6 +267,7 @@
                                 </div>
                             </div>
                         </div>
+
 
                         <!-- Senior Citizen / PWD -->
                         <div class="discount-form-section" id="statutoryDiscountFields" hidden>
@@ -294,29 +295,43 @@
                                 <div class="discount-field">
                                     <label for="statutoryDiscountCategory">Discount Category</label>
                                     <select id="statutoryDiscountCategory">
-                                        <option value="20">20% statutory discount</option>
+                                        <option value="STATUTORY_DISCOUNT_20">20% Statutory Discount</option>
+                                        <option value="BN_PC_5">5% Basic Necessities / Prime Commodities</option>
                                     </select>
+                                </div>
+
+                                <!-- BNPC WEEKLY PURCHASES -->
+                                <div class="discount-field full-width" id="bnpcWeeklyPurchasesField" hidden>
+                                    <label for="bnpcWeeklyPurchases">
+                                        Purchases this calendar week (before this transaction)
+                                    </label>
+                                    <input type="number" id="bnpcWeeklyPurchases" min="0" max="2500" step="0.01" placeholder="Enter previous purchases">
+                                </div>
+
+                                <!-- BNPC VERIFICATION -->
+                                <div class="discount-field full-width" id="bnpcFourKindsField" hidden>
+                                    <label class="bnpc-verification-label" for="bnpcFourKindsVerified">
+                                        <input type="checkbox" id="bnpcFourKindsVerified">
+                                        <span style="font-size: 11.5px">If using the full allowance, I verified at least four kinds of eligible BNPC goods.</span>
+                                    </label>
                                 </div>
 
                                 <div class="discount-field">
                                     <label for="statutoryAppliesTo">Applies To</label>
                                     <select id="statutoryAppliesTo">
-                                        <option value="total">Total Bill</option>
-                                        <option value="selected">Selected Items</option>
+                                        <option value="PER_ITEM">Per Item</option>
+                                        <option value="TOTAL_BILL_20">Total Bill (20%)</option>
                                     </select>
                                 </div>
+                            </div>
 
-                                <div class="discount-field">
-                                    <label for="numberOfCustomers">Number of Customers</label>
-                                    <input type="number" id="numberOfCustomers" min="1" value="1">
-                                </div>
-
-                                <div class="discount-field">
-                                    <label for="qualifiedCustomerCount">Qualified Customers</label>
-                                    <input type="number" id="qualifiedCustomerCount" min="1" value="1">
-                                </div>
+                            <!-- STATUTORY ITEM PICKER -->
+                            <div class="discount-item-picker">
+                                <div class="discount-item-picker-title">Select applicable items</div>
+                                <div id="statutoryItemList"></div>
                             </div>
                         </div>
+
 
                         <!-- National Authority for Child Care (NAAC) -->
                         <div class="discount-form-section" id="naacDiscountFields" hidden>
@@ -339,8 +354,7 @@
                                 <div class="discount-field">
                                     <label for="naacAppliesTo">Applies To</label>
                                     <select id="naacAppliesTo">
-                                        <option value="selected">Per Item</option>
-                                        <option value="total">Total Bill</option>
+                                        <option value="PER_ITEM">Per Item</option>
                                     </select>
                                 </div>
                             </div>
@@ -387,8 +401,8 @@
                                 <div class="discount-field">
                                     <label for="soloParentAppliesTo">Applies To</label>
                                     <select id="soloParentAppliesTo">
-                                        <option value="selected">Per Item</option>
-                                        <option value="total">Total Bill</option>
+                                        <option value="PER_ITEM">Per Item</option>
+                                        <option value="TOTAL_BILL">Total Bill</option>
                                     </select>
                                 </div>
                             </div>

@@ -1486,6 +1486,11 @@ body {
     transition: all .2s ease;
 }
 
+.discount-trigger {
+    height: 42px;
+    min-height: 42px;
+}
+
 .payment-method {
     flex: 1;
     white-space: nowrap;
@@ -1788,6 +1793,12 @@ body {
 .discount-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+}
+
+.discount-fields-three-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px 12px;
 }
 
@@ -3264,4 +3275,104 @@ body {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
+}
+
+#bnpcFourKindsField .bnpc-verification-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+#bnpcFourKindsVerified {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: #164b32;
+}
+
+.modern-popup {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-sizing: border-box;
+}
+
+.modern-popup-message {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.modern-popup-overlay {
+    overflow-y: auto;
+}
+
+/* POPUP MESSAGE */
+.modern-popup-message {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    /*padding: 12px 20px;*/
+    box-sizing: border-box;
+
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+
+    overflow: visible;
+}
+
+/* POPUP OK BUTTON */
+.popup-btn.popup-btn-ok {
+    background: #164b32 !important;
+    background-color: #164b32 !important;
+    color: #ffffff !important;
+
+    border: 1px solid #164b32 !important;
+    border-radius: 8px;
+
+    min-width: 110px;
+    padding: 11px 28px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.popup-btn.popup-btn-ok:hover {
+    background: #102f22 !important;
+    background-color: #102f22 !important;
+    border-color: #102f22 !important;
+    color: #ffffff !important;
+}
+
+.popup-btn.popup-btn-ok:active {
+    background: #0b2419 !important;
+    color: #ffffff !important;
+}
+
+.modern-popup-message {
+    max-height: none !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    height: auto !important;
 }

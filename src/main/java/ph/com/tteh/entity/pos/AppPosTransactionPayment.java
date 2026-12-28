@@ -18,10 +18,6 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class AppPosTransactionPayment extends BaseEntity {
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "transaction_id", nullable = false)
-    private AppPosTransaction transaction;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "payment_method", nullable = false, length = 40)
     private PaymentMethod paymentMethod;
@@ -40,4 +36,9 @@ public class AppPosTransactionPayment extends BaseEntity {
 
     @Column(name = "reference_number", length = 150)
     private String referenceNumber;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "transaction_id", nullable = false)
+    private AppPosTransaction transaction;
+
 }

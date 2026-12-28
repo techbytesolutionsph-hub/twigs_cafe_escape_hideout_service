@@ -17,14 +17,14 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class AppPosTransactionDiscountItem extends BaseEntity {
 
+    @Column(name = "product_id", nullable = false)
+    private Long productId;
+
+    @Column(name = "discount_amount", precision = 15, scale = 2, nullable = false)
+    private BigDecimal discountAmount = BigDecimal.ZERO;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "discount_id", nullable = false)
     private AppPosTransactionDiscount discount;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "transaction_item_id", nullable = false)
-    private AppPosTransactionItem transactionItem;
-
-    @Column(name = "discount_amount", precision = 15, scale = 2, nullable = false)
-    private BigDecimal discountAmount = BigDecimal.ZERO;
 }

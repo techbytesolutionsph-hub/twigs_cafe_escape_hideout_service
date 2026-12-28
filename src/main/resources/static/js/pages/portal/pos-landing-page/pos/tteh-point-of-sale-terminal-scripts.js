@@ -153,6 +153,18 @@ $(document).ready(function () {
         const key = `${product.id}-${variantName}`;
         const existing = cart.find((item) => item.key === key);
 
+        const naacEligible = Boolean(
+            variant && variant.naacEligible !== undefined
+                ? variant.naacEligible
+                : product.naacEligible
+        );
+
+        const soloParentEligible = Boolean(
+            variant && variant.soloParentEligible !== undefined
+                ? variant.soloParentEligible
+                : product.soloParentEligible
+        );
+
         if (existing) {
             existing.quantity++;
         } else {
@@ -164,6 +176,8 @@ $(document).ready(function () {
                 price: price,
                 quantity: 1,
                 taxType: taxType,
+                naacEligible: naacEligible,
+                soloParentEligible: soloParentEligible
             });
 
             console.log(cart);
@@ -171,8 +185,7 @@ $(document).ready(function () {
 
         renderCart();
 
-        showToast(
-            `${product.name}${variantName ? " · " + variantName : ""} added to cart`,
+        showToast(`${product.name}${variantName ? " · " + variantName : ""} added to cart`,
         );
     }
 
@@ -348,7 +361,6 @@ $(document).ready(function () {
         );
     });
 
-
     /* =========== DISCOUNT VARIABLES ========== */
     let selectedDiscountPreset = "Store Discount";
     let selectedDiscountItems = [];
@@ -375,12 +387,13 @@ $(document).ready(function () {
             `;
             }).join("");
 
-        $("#discountItemList, #soloParentItemList").html(
+        $("#discountItemList, #soloParentItemList, #statutoryItemList").html(
             itemHtml || '<p class="muted-row">No cart items available.</p>',
         );
     }
 
     function showDiscountFields(preset) {
+
         $(".discount-form-section").prop("hidden", true);
 
         if (preset === "Store Discount") {
@@ -392,6 +405,9 @@ $(document).ready(function () {
                 "placeholder",
                 preset === "PWD" ? "PWD ID" : "Senior Citizen ID",
             );
+
+            toggleStatutoryDiscountFields();
+
         } else if (preset === "NAAC") {
             $("#naacDiscountFields").prop("hidden", false);
         } else if (preset === "Solo Parent") {
@@ -401,6 +417,19 @@ $(document).ready(function () {
         renderDiscountItems();
     }
 
+    /* =========== STATUTORY DISCOUNT CATEGORY FIELDS ========== */
+    function toggleStatutoryDiscountFields() {
+
+        const isBNPC = $("#statutoryDiscountCategory").val() === "BN_PC_5";
+
+        $("#bnpcWeeklyPurchasesField").toggle(isBNPC);
+        $("#bnpcFourKindsField").toggle(isBNPC);
+    }
+
+    $("#statutoryDiscountCategory").on("change", function () {
+        toggleStatutoryDiscountFields();
+    });
+
     $(document).on("click", ".discount-preset", function () {
         selectedDiscountPreset = $(this).data("discount");
 
@@ -409,7 +438,6 @@ $(document).ready(function () {
 
         showDiscountFields(selectedDiscountPreset);
     });
-
 
     /* =========== SELECT CART ITEMS FOR DISCOUNT ========== */
     $(document).on("click", "[data-discount-item]", function () {
@@ -428,11 +456,12 @@ $(document).ready(function () {
 
     /* =========== UPDATE DISCOUNT SUFFIX ========== */
     $("#discountType").on("change", function () {
-        $("#discountSuffix").text($(this).val() === "percentage" ? "%" : "₱");
+        $("#discountSuffix").text($(this).val() === "PERCENTAGE" ? "%" : "₱");
     });
 
     /* =========== INITIAL DISCOUNT FORM ========== */
     showDiscountFields("Store Discount");
+    toggleStatutoryDiscountFields();
 
     /* =========== PAYMENT VARIABLES ========== */
     let selectedPaymentMethod = "Cash";
@@ -455,6 +484,106 @@ $(document).ready(function () {
         };
 
         return discountTypes[preset] || "STORE_DISCOUNT";
+    }
+
+    /* =========== DISCOUNT CONFIGURATION ========== */
+    const discountRates = {
+        "Senior Citizen": 20,
+        "PWD": 20,
+        "NAAC": 20,
+        "Solo Parent": 10
+    };
+
+    function getDiscountFormDetails() {
+        let details = {
+            preset: selectedDiscountPreset,
+            appliesTo: "TOTAL_BILL",
+            valueType: "PERCENTAGE",
+            discountValue: 0,
+            discountCategory: null,
+            bnpcWeeklyPurchases: null,
+            bnpcFourKindsVerified: false,
+            customerName: "",
+            customerIdNumber: "",
+            customerAddress: "",
+            customerTin: "",
+            childName: null,
+            childBirthDate: null,
+            verifiedAnnualIncome: null
+        };
+
+        if (selectedDiscountPreset === "Store Discount") {
+            details.appliesTo = $("#discountAppliesTo").val();
+
+            details.valueType = $("#discountType").val() === "PERCENTAGE"
+                ? "PERCENTAGE"
+                : "FIXED_AMOUNT";
+
+            details.discountValue = Number($("#discountValue").val());
+
+        } else if (
+            selectedDiscountPreset === "Senior Citizen" ||
+            selectedDiscountPreset === "PWD"
+        ) {
+            details.appliesTo = $("#statutoryAppliesTo").val();
+            details.discountCategory = $("#statutoryDiscountCategory").val();
+            details.discountValue = details.discountCategory === "BN_PC_5" ? 5 : 20;
+            details.bnpcWeeklyPurchases = Number($("#bnpcWeeklyPurchases").val() || 0);
+            details.bnpcFourKindsVerified = $("#bnpcFourKindsVerified").is(":checked");
+
+            details.customerName = $("#discountCustomerName").val().trim();
+            details.customerIdNumber = $("#discountCustomerId").val().trim();
+            details.customerAddress = $("#discountCustomerAddress").val().trim();
+            details.customerTin = $("#discountCustomerTin").val().trim();
+        } else if (selectedDiscountPreset === "NAAC") {
+            details.appliesTo = $("#naacAppliesTo").val();
+            details.discountValue = discountRates.NAAC;
+            details.customerName = $("#naacCustomerName").val().trim();
+            details.customerIdNumber = $("#naacCustomerId").val().trim();
+            details.customerAddress = $("#naacCustomerAddress").val().trim();
+
+        } else if (selectedDiscountPreset === "Solo Parent") {
+            details.appliesTo = $("#soloParentAppliesTo").val();
+            details.discountValue = discountRates["Solo Parent"];
+
+            details.customerName = $("#soloParentName").val().trim();
+            details.customerIdNumber = $("#soloParentId").val().trim();
+            details.customerAddress = $("#soloParentAddress").val().trim();
+
+            details.childName = $("#soloParentChildName").val().trim();
+            details.childBirthDate = $("#soloParentBirthDate").val();
+
+            details.verifiedAnnualIncome = $("#soloParentIncome").val()
+                ? Number($("#soloParentIncome").val())
+                : null;
+        }
+
+        return details;
+    }
+
+    /* =========== GET ELIGIBLE CART ITEMS ========== */
+    function getApplicableDiscountItems(details) {
+        return details.appliesTo === "PER_ITEM"
+            ? cart.filter((item) => selectedDiscountItems.includes(item.key))
+            : cart;
+    }
+
+    function isChildSixOrUnder(birthDate) {
+        if (!birthDate) return false;
+
+        const birth = new Date(birthDate + "T00:00:00");
+
+        if (Number.isNaN(birth.getTime())) return false;
+
+        const today = new Date();
+        let age = today.getFullYear() - birth.getFullYear();
+        const monthDifference = today.getMonth() - birth.getMonth();
+
+        if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birth.getDate())) {
+            age--;
+        }
+
+        return age >= 0 && age <= 6;
     }
 
     function getPaymentMethod() {
@@ -495,19 +624,54 @@ $(document).ready(function () {
             return [];
         }
 
-        return [{
-            discountType: getDiscountType(selectedDiscountPreset),
-            valueType: appliedDiscountDetails.valueType,
-            discountValue: appliedDiscountDetails.discountValue,
-            discountAmount: roundMoney(paymentDiscount),
-            customerName: appliedDiscountDetails.customerName,
-            customerIdNumber: appliedDiscountDetails.customerIdNumber,
+        const discount = appliedDiscountDetails;
 
-            items: appliedDiscountDetails.items.map((item) => ({
+        const request = {
+            discountType: getDiscountType(discount.preset),
+            valueType: discount.valueType,
+            discountValue: discount.discountValue,
+            discountAmount: roundMoney(paymentDiscount),
+            appliesTo: discount.appliesTo,
+
+            items: discount.items.map((item) => ({
                 productId: Number(item.productId),
                 discountAmount: roundMoney(item.discountAmount)
             }))
-        }];
+        };
+
+        if (
+            discount.preset === "Senior Citizen" ||
+            discount.preset === "PWD"
+        ) {
+            request.discountCategory = discount.discountCategory;
+
+            request.customerName = discount.customerName;
+            request.customerIdNumber = discount.customerIdNumber;
+            request.customerAddress = discount.customerAddress || null;
+            request.customerTin = discount.customerTin || null;
+
+            if (discount.discountCategory === "BN_PC_5") {
+                request.bnpcWeeklyPurchases = discount.bnpcWeeklyPurchases;
+                request.bnpcFourKindsVerified = discount.bnpcFourKindsVerified;
+            }
+
+        } else if (discount.preset === "NAAC") {
+
+            request.customerName = discount.customerName;
+            request.customerIdNumber = discount.customerIdNumber;
+            request.customerAddress = discount.customerAddress || null;
+
+        } else if (discount.preset === "Solo Parent") {
+
+            request.customerName = discount.customerName;
+            request.customerIdNumber = discount.customerIdNumber;
+            request.customerAddress = discount.customerAddress || null;
+            request.childName = discount.childName;
+            request.childBirthDate = discount.childBirthDate;
+            request.verifiedAnnualIncome = discount.verifiedAnnualIncome;
+        }
+
+        return [request];
     }
 
     function buildPaymentRequest(transaction) {
@@ -544,16 +708,31 @@ $(document).ready(function () {
             paymentMethod: transaction.paymentMethod,
             deviceDetails: transaction.deviceDetails,
 
-            items: transaction.items.map((item, index) => ({
-                productId: Number(item.productId),
-                name: item.name,
-                variantName: item.variant || "",
-                quantity: Number(item.quantity),
-                unitPrice: roundMoney(item.price),
-                taxType: normalizeTaxType(item.taxType)
-            })),
+            items: transaction.items.map((item) => {
 
-            discounts: buildDiscountRequest(transaction),
+                let taxType = normalizeTaxType(item.taxType);
+
+                if (
+                    appliedDiscountDetails &&
+                    appliedDiscountDetails.preset === "Solo Parent" &&
+                    appliedDiscountDetails.items.some(
+                        (discountItem) => discountItem.key === item.key
+                    )
+                ) {
+                    taxType = "VAT_EXEMPT";
+                }
+
+                return {
+                    productId: Number(item.productId),
+                    name: item.name,
+                    variantName: item.variant || "",
+                    quantity: Number(item.quantity),
+                    unitPrice: roundMoney(item.price),
+                    taxType: taxType
+                };
+            }),
+
+            discounts: buildDiscountRequest(),
             payments: buildPaymentRequest(transaction),
 
             subtotal: roundMoney(transaction.subtotal),
@@ -647,14 +826,6 @@ $(document).ready(function () {
 
     /* =========== BIR VAT BREAKDOWN CALCULATION ========== */
     function calculateVatBreakdown(items, discount) {
-        const subtotal = roundMoney(
-            items.reduce(
-                (sum, item) => sum + Number(item.price) * Number(item.quantity),
-                0,
-            ),
-        );
-
-        const totalDiscount = Math.min(roundMoney(discount), subtotal);
 
         const breakdown = {
             vatableGross: 0,
@@ -662,61 +833,84 @@ $(document).ready(function () {
             vatAmount: 0,
             vatExemptSales: 0,
             zeroRatedSales: 0,
-            totalDiscount: totalDiscount,
+            totalDiscount: roundMoney(discount)
         };
 
-        if (subtotal <= 0) {
+        if (!items.length) {
             return breakdown;
         }
 
-        let allocatedDiscount = 0;
+        const discountPreset = appliedDiscountDetails
+            ? appliedDiscountDetails.preset
+            : null;
 
-        items.forEach((item, index) => {
-            const lineGross = roundMoney(Number(item.price) * Number(item.quantity));
+        items.forEach((item) => {
 
-            let lineDiscount;
+            const lineGross = roundMoney(
+                Number(item.price) * Number(item.quantity)
+            );
 
-            if (index === items.length - 1) {
-                lineDiscount = roundMoney(totalDiscount - allocatedDiscount);
-            } else {
-                lineDiscount = roundMoney(totalDiscount * (lineGross / subtotal));
-                allocatedDiscount = roundMoney(allocatedDiscount + lineDiscount);
+            const discountItem = appliedDiscountDetails &&
+            appliedDiscountDetails.items
+                ? appliedDiscountDetails.items.find(
+                    (discountItem) => discountItem.key === item.key
+                )
+                : null;
+
+            const lineDiscount = discountItem
+                ? roundMoney(discountItem.discountAmount)
+                : 0;
+
+            let taxType = normalizeTaxType(item.taxType);
+
+            if (discountPreset === "Solo Parent" && discountItem) {
+                taxType = "VAT_EXEMPT";
             }
 
-            lineDiscount = Math.max(0, Math.min(lineDiscount, lineGross));
-            const discountedGross = roundMoney(lineGross - lineDiscount);
-
-            const taxType = normalizeTaxType(item.taxType);
+            /*
+             * NAAC discount is calculated on VAT-exclusive sales.
+             */
+            const discountedGross = discountPreset === "NAAC"
+                ? lineGross
+                : roundMoney(Math.max(0, lineGross - lineDiscount));
 
             if (taxType === "VATABLE") {
+
                 breakdown.vatableGross = roundMoney(
-                    breakdown.vatableGross + discountedGross,
+                    breakdown.vatableGross + discountedGross
                 );
+
             } else if (taxType === "VAT_EXEMPT") {
+
                 breakdown.vatExemptSales = roundMoney(
-                    breakdown.vatExemptSales + discountedGross,
+                    breakdown.vatExemptSales + discountedGross
                 );
+
             } else if (taxType === "ZERO_RATED") {
+
                 breakdown.zeroRatedSales = roundMoney(
-                    breakdown.zeroRatedSales + discountedGross,
+                    breakdown.zeroRatedSales + discountedGross
                 );
             }
         });
 
-        breakdown.vatableSales = roundMoney(breakdown.vatableGross / 1.12);
+        breakdown.vatableSales = roundMoney(
+            breakdown.vatableGross / 1.12
+        );
+
         breakdown.vatAmount = roundMoney(
-            breakdown.vatableGross - breakdown.vatableSales,
+            breakdown.vatableGross - breakdown.vatableSales
         );
 
         return breakdown;
     }
-
 
     /* =========== PAYMENT SUMMARY ========== */
     function renderPaymentSummary() {
         const subtotal = roundMoney(getCartSubtotal());
         const discount = Math.min(roundMoney(paymentDiscount), subtotal);
         const discountedSubtotal = roundMoney(subtotal - discount);
+
         const withholdingTax = withholdingTaxEnabled
             ? roundMoney(discountedSubtotal * 0.02)
             : 0;
@@ -733,7 +927,6 @@ $(document).ready(function () {
         $("#paymentWithholdingTax").text(peso(withholdingTax));
         $("#paymentAmountDue").text(peso(amountDue));
 
-        /* Update Cash Received and Change */
         updateCashPaymentDetails(amountDue);
 
         return {
@@ -744,7 +937,6 @@ $(document).ready(function () {
             vatBreakdown: vatBreakdown,
         };
     }
-
 
     /* =========== OPEN PAYMENT MODAL ========== */
     function openPaymentModal() {
@@ -761,7 +953,6 @@ $(document).ready(function () {
 
         $("#withholdingTax").prop("checked", false);
 
-        /* Reset cash payment details */
         $("#cashReceived").val("");
         $("#paymentChange").text(peso(0));
         $("#paymentModal").addClass("active");
@@ -821,80 +1012,295 @@ $(document).ready(function () {
 
     /* =========== APPLY DISCOUNT ========== */
     $("#applyDiscount").on("click", function () {
-        const discountType = $("#discountType").val();
-        const discountValue = Number($("#discountValue").val());
 
-        if (!Number.isFinite(discountValue) || discountValue <= 0) {
-            showToast("Please enter a valid discount.");
+        /* ZERO RATED */
+        if (selectedDiscountPreset === "Zero Rated") {
+
+            cart.forEach((item) => {
+                item.appliedTaxType = "ZERO_RATED";
+                item.appliedVatRate = 0;
+            });
+
+            paymentDiscount = 0;
+            appliedDiscountDetails = null;
+
+            $("#discountModal").removeClass("active");
+
+            renderPaymentSummary();
+
+            // showToast("Zero-Rated VAT treatment applied successfully.");
+
             return;
         }
 
-        if (discountType === "percentage" && discountValue > 100) {
-            showToast("Percentage discount cannot exceed 100%.");
-            return;
+        const details = getDiscountFormDetails();
+
+        /* STORE DISCOUNT VALIDATION */
+        if (details.preset === "Store Discount") {
+
+            if (!Number.isFinite(details.discountValue) || details.discountValue <= 0) {
+                showInfoPopup("Info", "Please enter a valid discount.");
+                return;
+            }
+
+            if (details.valueType === "PERCENTAGE" && details.discountValue > 100) {
+                showInfoPopup("Info", "Percentage discount cannot exceed 100%.");
+                return;
+            }
         }
 
-        const applicableItems = selectedDiscountItems.length
-            ? cart.filter((item) => selectedDiscountItems.includes(item.key))
-            : cart;
+        /* SENIOR CITIZEN / PWD VALIDATION */
+        if (details.preset === "Senior Citizen" || details.preset === "PWD") {
+
+            if (!details.customerName || !details.customerIdNumber) {
+                showInfoPopup("Info", "Please enter the customer name and ID number.");
+                return;
+            }
+
+            if (details.discountCategory === "BN_PC_5") {
+
+                if (!Number.isFinite(details.bnpcWeeklyPurchases) ||
+                    details.bnpcWeeklyPurchases < 0 || details.bnpcWeeklyPurchases > 2500) {
+                    showInfoPopup("Info", "Weekly purchases must be between ₱0 and ₱2,500.");
+                    return;
+                }
+
+            } else if (details.discountCategory !== "STATUTORY_DISCOUNT_20") {
+                showInfoPopup("Info", "Please select a valid statutory discount category.");
+                return;
+            }
+        }
+
+        /* NAAC VALIDATION */
+        if (details.preset === "NAAC") {
+
+            if (!details.customerName || !details.customerIdNumber) {
+                showInfoPopup("Info", "Please enter the NAAC customer name and PNSTM ID number.");
+                return;
+            }
+
+            if (details.discountValue !== 20) {
+                showInfoPopup("Info", 'Invalid NAAC discount rate.');
+                return;
+            }
+        }
+
+        /* SOLO PARENT VALIDATION */
+        if (details.preset === "Solo Parent") {
+
+            if (!details.customerName ||
+                !details.customerIdNumber ||
+                !details.childName ||
+                !details.childBirthDate ||
+                details.verifiedAnnualIncome === null) {
+                showInfoPopup("Info", "Please complete the Solo Parent information.");
+                return;
+            }
+
+            if (!isChildSixOrUnder(details.childBirthDate)) {
+                showInfoPopup("Info", "The qualified child must be six years old or under.");
+                return;
+            }
+
+            if (!Number.isFinite(details.verifiedAnnualIncome) ||
+                details.verifiedAnnualIncome < 0 ||
+                details.verifiedAnnualIncome >= 250000) {
+                showInfoPopup("Info", "Solo Parent annual income must be below ₱250,000.");
+                return;
+            }
+        }
+
+        /* GET ELIGIBLE CART ITEMS */
+        const applicableItems = getApplicableDiscountItems(details);
 
         if (!applicableItems.length) {
-            showToast("Please select at least one item for the discount.");
+
+            console.log(details.preset);
+
+            if (details.preset === "NAAC") {
+                showInfoPopup("Info", "No eligible NAAC items found in the cart.");
+            } else if (details.preset === "Solo Parent") {
+                showInfoPopup("Info", "No eligible Solo Parent products found in the cart.");
+            } else {
+                showInfoPopup("Info", "Please select at least one item for the discount.");
+            }
+
             return;
         }
 
         const applicableSubtotal = roundMoney(
             applicableItems.reduce(
                 (sum, item) => sum + item.price * item.quantity,
-                0,
-            ),
+                0
+            )
         );
 
-        paymentDiscount =
-            discountType === "percentage"
-                ? roundMoney(applicableSubtotal * (discountValue / 100))
-                : Math.min(roundMoney(discountValue), applicableSubtotal);
+        if (applicableSubtotal <= 0) {
+            showInfoPopup("Info", "Invalid discount amount.");
+            return;
+        }
 
+        /* =========== BNPC WEEKLY ALLOWANCE ========== */
+        let bnpcEligibleAmounts = {};
+
+        if (
+            (details.preset === "Senior Citizen" || details.preset === "PWD") &&
+            details.discountCategory === "BN_PC_5"
+        ) {
+            const weeklyAllowance = 2500;
+            const remainingAllowance = roundMoney(
+                weeklyAllowance - details.bnpcWeeklyPurchases
+            );
+
+            if (remainingAllowance <= 0) {
+                showInfoPopup("Info", "The ₱2,500 weekly BNPC allowance has already been used.");
+                return;
+            }
+
+            let remainingAmount = remainingAllowance;
+
+            applicableItems.forEach((item) => {
+                const lineGross = roundMoney(item.price * item.quantity);
+                const eligibleAmount = roundMoney(
+                    Math.min(lineGross, remainingAmount)
+                );
+
+                bnpcEligibleAmounts[item.key] = eligibleAmount;
+
+                remainingAmount = roundMoney(
+                    remainingAmount - eligibleAmount
+                );
+            });
+
+            const eligibleSubtotal = roundMoney(
+                Object.values(bnpcEligibleAmounts).reduce(
+                    (sum, amount) => sum + amount,
+                    0
+                )
+            );
+
+            if (eligibleSubtotal <= 0) {
+                showInfoPopup("Info", "No remaining BNPC allowance is available.");
+                return;
+            }
+
+            const usesFullAllowance = eligibleSubtotal >= remainingAllowance;
+
+            if (usesFullAllowance && !details.bnpcFourKindsVerified) {
+                showInfoPopup("Info", "Please verify the four kinds of eligible BNPC goods.");
+                return;
+            }
+
+            paymentDiscount = roundMoney(eligibleSubtotal * 0.05);
+        }
+
+        /* =========== CALCULATE DISCOUNT ========== */
+        else if (details.preset === "NAAC") {
+
+            const vatExclusiveSubtotal = applicableItems.reduce(
+                (sum, item) => {
+
+                    const lineGross = item.price * item.quantity;
+
+                    return sum + (
+                        normalizeTaxType(item.taxType) === "VATABLE"
+                            ? lineGross / 1.12
+                            : lineGross
+                    );
+                },
+                0
+            );
+
+            paymentDiscount = roundMoney(vatExclusiveSubtotal * 0.20);
+
+        } else {
+
+            paymentDiscount =
+                details.valueType === "PERCENTAGE"
+                    ? roundMoney(
+                        applicableSubtotal * (details.discountValue / 100)
+                    )
+                    : Math.min(
+                        roundMoney(details.discountValue),
+                        applicableSubtotal
+                    );
+        }
+
+        /* =========== ALLOCATE DISCOUNT PER ITEM ========== */
         let allocatedDiscount = 0;
 
+        const isBnpcDiscount =
+            (details.preset === "Senior Citizen" || details.preset === "PWD") &&
+            details.discountCategory === "BN_PC_5";
+
+        const totalAllocationBase = isBnpcDiscount
+            ? Object.values(bnpcEligibleAmounts).reduce(
+                (sum, amount) => sum + amount,
+                0
+            )
+            : details.preset === "NAAC"
+                ? applicableItems.reduce((sum, item) => {
+
+                    const lineGross = item.price * item.quantity;
+
+                    return sum + (
+                        normalizeTaxType(item.taxType) === "VATABLE"
+                            ? lineGross / 1.12
+                            : lineGross
+                    );
+                }, 0)
+                : applicableSubtotal;
+
         const discountItems = applicableItems.map((item, index) => {
+
             const lineGross = roundMoney(item.price * item.quantity);
+
+            const allocationBase = isBnpcDiscount
+                ? Number(bnpcEligibleAmounts[item.key] || 0)
+                : details.preset === "NAAC"
+                    ? (
+                        normalizeTaxType(item.taxType) === "VATABLE"
+                            ? lineGross / 1.12
+                            : lineGross
+                    )
+                    : lineGross;
 
             let itemDiscount;
 
             if (index === applicableItems.length - 1) {
+
                 itemDiscount = roundMoney(
-                    paymentDiscount - allocatedDiscount,
+                    paymentDiscount - allocatedDiscount
                 );
-            } else {
+
+            } else if (totalAllocationBase > 0) {
+
                 itemDiscount = roundMoney(
-                    paymentDiscount * (lineGross / applicableSubtotal),
+                    paymentDiscount * (allocationBase / totalAllocationBase)
                 );
 
                 allocatedDiscount = roundMoney(
-                    allocatedDiscount + itemDiscount,
+                    allocatedDiscount + itemDiscount
                 );
+
+            } else {
+                itemDiscount = 0;
             }
 
-            itemDiscount = Math.min(itemDiscount, lineGross);
-
             return {
+                key: item.key,
                 productId: Number(item.productId),
-                discountAmount: itemDiscount,
+                discountAmount: itemDiscount
             };
         });
 
         appliedDiscountDetails = {
-            valueType: discountType === "percentage"
-                ? "PERCENTAGE"
-                : "FIXED_AMOUNT",
-            discountValue: discountValue,
-            customerName: $("#discountCustomerName").val() || "",
-            customerIdNumber: $("#discountCustomerId").val() || "",
-            items: discountItems,
+            ...details,
+            items: discountItems
         };
 
         $("#discountModal").removeClass("active");
+
         renderPaymentSummary();
 
         showToast("Discount applied successfully.");
@@ -914,6 +1320,7 @@ $(document).ready(function () {
 
     /* =========== CONFIRM PAYMENT ========== */
     $("#confirmPayment").on("click", function () {
+
         if (!cart.length) return;
 
         const payment = renderPaymentSummary();
@@ -925,8 +1332,9 @@ $(document).ready(function () {
 
         const cashPayment = getCashPaymentDetails(payment.amountDue);
 
-        /* Validate cash payment */
+        /* VALIDATE CASH PAYMENT */
         if (selectedPaymentMethod === "CASH") {
+
             if (cashPayment.cashReceived <= 0) {
                 showToast("Please enter the cash received.");
 
@@ -943,8 +1351,6 @@ $(document).ready(function () {
         }
 
         /* =========== ORIGINAL POS TRANSACTION ========== */
-
-        /* =========== SAMPLE TRANSACTION RESPONSE FOR RECEIPT ========== */
         const transaction = {
             invoiceNumber: "INV-" + Date.now(),
             branchCode: $("#branchCode").val(),
@@ -953,7 +1359,8 @@ $(document).ready(function () {
                 : null,
             deviceDetails: getDeviceDetails(),
             transactionDate: new Date().toLocaleString("sv-SE", {
-                timeZone: "Asia/Manila"}).replace(" ", "T"),
+                timeZone: "Asia/Manila"
+            }).replace(" ", "T"),
             paymentMethod: selectedPaymentMethod,
 
             items: cart.map((item) => ({
@@ -984,22 +1391,12 @@ $(document).ready(function () {
             JSON.stringify(transactionRequest, null, 4),
         );
 
-        submitTransaction(transactionRequest);
-
-        // console.log(
-        //     "Transaction Response for Receipt:",
-        //     JSON.stringify(transaction, null, 4),
-        // );
-
-        /* DISPLAY RECEIPT */
-        // displayReceipt(transaction);
-        // closePaymentModal();
-
-        $("#receiptModal").addClass("active");
+        // submitTransaction(transactionRequest);
     });
 
     /* =========== DISPLAY RECEIPT ========== */
     function displayReceipt(transaction) {
+
         const date = transaction.transactionDate instanceof Date
             ? transaction.transactionDate
             : new Date(transaction.transactionDate);
@@ -1070,7 +1467,6 @@ $(document).ready(function () {
         $("#receiptChange").text(peso(transaction.change));
     }
 
-
     /* =========== PRINT RECEIPT ========== */
     $("#printReceipt").on("click", function () {
         console.log("Printing...");
@@ -1090,6 +1486,7 @@ $(document).ready(function () {
 
         renderCart();
         renderPaymentSummary();
+
         showToast("Transaction completed.");
     });
 
@@ -1102,6 +1499,7 @@ $(document).ready(function () {
 
     /* =========== CLOSE VARIANT MODAL ========== */
     $("#closeVariant").on("click", closeVariantModal);
+
     $variantModal.on("click", function (event) {
         if (event.target === this) {
             closeVariantModal();
@@ -1125,7 +1523,6 @@ $(document).ready(function () {
     renderProducts();
     renderCart();
 
-
     /* =========== EXIT POS ========== */
     let posExitUrl = "/app/portal/pos-dashboard";
 
@@ -1148,9 +1545,10 @@ $(document).ready(function () {
         }
     });
 
+    /* =========== SUBMIT TRANSACTION ========== */
     function submitTransaction(transaction) {
 
-        const $confirmButton = $("#confirmPaymentBtn");
+        const $confirmButton = $("#confirmPayment");
 
         $confirmButton.prop("disabled", true);
 
@@ -1161,25 +1559,59 @@ $(document).ready(function () {
             dataType: "json",
             data: JSON.stringify(transaction),
 
-            success: function(response) {
+            success: function (response) {
+
                 console.log("Transaction created:", response);
-
-                // Use the backend response for the receipt
-                const transactionResponse = response.data || response;
-
-                displayReceipt(transactionResponse);
 
                 closePaymentModal();
 
-                $("#receiptModal").addClass("active");
+                /*
+                 * Do not depend on the backend response containing
+                 * receipt items. Use the original transaction data.
+                 */
+                const receiptTransaction = {
+                    invoiceNumber: response.data?.invoiceNumber ||
+                        response.invoiceNumber ||
+                        transaction.invoiceNumber,
 
-                // Clear cart only after successful transaction
+                    transactionDate: response.data?.transactionDate ||
+                        response.transactionDate ||
+                        transaction.transactionDate,
+
+                    paymentMethod: response.data?.paymentMethod ||
+                        response.paymentMethod ||
+                        transaction.paymentMethod,
+
+                    items: transaction.items.map((item) => ({
+                        name: item.name,
+                        variantName: item.variantName,
+                        price: item.unitPrice,
+                        quantity: item.quantity
+                    })),
+
+                    subtotal: transaction.subtotal,
+                    discount: transaction.discount,
+                    withholdingTax: transaction.withholdingTax,
+                    total: transaction.total,
+                    cashReceived: transaction.cashReceived,
+                    change: transaction.change,
+                    vatBreakdown: transaction.vatBreakdown
+                };
+
+                // displayReceipt(receiptTransaction);
+
+                // $("#receiptModal").addClass("active");
+
                 cart = [];
+                paymentDiscount = 0;
+                appliedDiscountDetails = null;
+                withholdingTaxEnabled = false;
+                selectedDiscountItems = [];
 
                 renderCart();
             },
 
-            error: function(xhr) {
+            error: function (xhr) {
 
                 console.error("Transaction creation failed:", xhr);
 
@@ -1192,7 +1624,7 @@ $(document).ready(function () {
                 alert(message);
             },
 
-            complete: function() {
+            complete: function () {
                 $confirmButton.prop("disabled", false);
             }
         });

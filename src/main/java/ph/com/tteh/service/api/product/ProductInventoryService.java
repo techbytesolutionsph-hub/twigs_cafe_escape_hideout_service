@@ -464,6 +464,15 @@ public class ProductInventoryService {
         return appProduct;
     }
 
+    public AppProduct findProductByProductId(String uuid, Long id) throws ServiceException {
+
+        return appProductRepository.findById(id)
+                .orElseThrow(() -> {
+                    loggingService.error(uuid, getClass().getName(), "Product not found with product ID: " + id, HttpStatus.NOT_FOUND.value());
+                    return new ServiceException(HttpStatus.NOT_FOUND.value(), "Product not found.");
+                });
+    }
+
     public AppInventoryItem findInventoryItemBySku(String uuid, String sku) throws ServiceException {
         AppInventoryItem appInventoryItem = appInventoryItemRepository.findBySku(sku);
 
@@ -473,6 +482,15 @@ public class ProductInventoryService {
             throw new ServiceException(HttpStatus.NOT_FOUND.value(), "Inventory item not found.");
         }
         return appInventoryItem;
+    }
+
+    public AppInventoryItem findInventoryItemById(String uuid, Long id) throws ServiceException {
+
+        return appInventoryItemRepository.findById(id)
+                .orElseThrow(() -> {
+                    loggingService.error(uuid, getClass().getName(), "Inventory item not found with  product ID: " + id, HttpStatus.NOT_FOUND.value());
+                    return new ServiceException(HttpStatus.NOT_FOUND.value(), "Inventory item not found.");
+                });
     }
 
     public long countAllProducts(){

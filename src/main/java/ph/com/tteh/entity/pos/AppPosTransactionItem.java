@@ -24,10 +24,6 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class AppPosTransactionItem extends BaseEntity {
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "transaction_id", nullable = false)
-    private AppPosTransaction transaction;
-
     @Column(name = "transaction_item_id")
     private Long transactionItemId;
 
@@ -58,4 +54,8 @@ public class AppPosTransactionItem extends BaseEntity {
 
     @Column(name = "net_amount", precision = 15, scale = 2)
     private BigDecimal netAmount = BigDecimal.ZERO;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "transaction_id", nullable = false)
+    private AppPosTransaction transaction;
 }

@@ -9,6 +9,7 @@ import ph.com.tteh.dto.product.*;
 import ph.com.tteh.dto.response.CommonResponse;
 import ph.com.tteh.entity.product.*;
 import ph.com.tteh.entity.user.AppBranch;
+import ph.com.tteh.enums.product.InventoryUnit;
 import ph.com.tteh.enums.product.ItemStatus;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.repository.product.*;
@@ -19,6 +20,7 @@ import ph.com.tteh.utils.LocalDateUtils;
 import ph.com.tteh.utils.ObjectUtils;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
@@ -76,6 +78,8 @@ public class InventoryItemService {
             item.setConversionUnit(request.getConversionUnit());
             item.setConversionQuantity(request.getConversionQuantity());
             item.setConversionUnitCost(request.getConversionUnitCost());
+
+            item.setTotalStock(request.getPurchaseQuantity().multiply(request.getConversionQuantity()));
         } else {
             item.setPreferredSupplier(null);
             item.setPurchaseUnit(null);
@@ -173,6 +177,8 @@ public class InventoryItemService {
             item.setConversionUnit(request.getConversionUnit());
             item.setConversionQuantity(request.getConversionQuantity());
             item.setConversionUnitCost(request.getConversionUnitCost());
+
+            item.setTotalStock(request.getPurchaseQuantity().multiply(request.getConversionQuantity()));
         }
 
         item.setTrackExpiration(request.getExpirationDate() != null);
@@ -476,6 +482,45 @@ public class InventoryItemService {
         });
 
         return responses;
+    }
+
+    @Transactional
+    public void deductInventoryStock(String uuid, AppInventoryItem item, BigDecimal quantity, InventoryUnit soldUnit) throws ServiceException {
+
+        BigDecimal deduction;
+
+        // Same inventory unit
+        if (item.getInventoryUnit() == soldUnit) {
+            deduction = quantity;
+        } else if (item.getConversionUnit() == soldUnit) {
+            // Sold using conversion unit
+            BigDecimal purchaseQuantity = item.getPurchaseQuantity();
+            BigDecimal conversionQuantity = item.getConversionQuantity();
+
+            if (purchaseQuantity == null || conversionQuantity == null || conversionQuantity.compareTo(BigDecimal.ZERO) <= 0) {
+                throw new ServiceException(HttpStatus.BAD_REQUEST.value(), "Invalid inventory conversion.");
+            }
+
+            deduction = quantity;
+        } else {
+            throw new ServiceException(
+                    HttpStatus.BAD_REQUEST.value(),
+                    "Unsupported inventory unit."
+            );
+        }
+
+        BigDecimal remainingStock = item.getTotalStock().subtract(deduction);
+
+        if (remainingStock.compareTo(BigDecimal.ZERO) < 0) {
+            throw new ServiceException(
+                    HttpStatus.BAD_REQUEST.value(),
+                    "Insufficient stock for " + item.getItemName() + "."
+            );
+        }
+
+        item.setTotalStock(remainingStock);
+
+        appInventoryItemRepository.save(item);
     }
 
     private AppInventoryWeeklyStock getAppInventoryWeeklyStock(InventoryItemRequest request, AppInventoryItem item) {

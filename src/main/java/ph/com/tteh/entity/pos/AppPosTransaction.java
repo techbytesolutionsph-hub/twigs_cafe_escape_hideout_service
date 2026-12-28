@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import ph.com.tteh.entity.common.AuditableEntity;
+import ph.com.tteh.entity.user.AppBranch;
 import ph.com.tteh.enums.pos.PaymentMethod;
 import ph.com.tteh.enums.pos.TransactionStatus;
 
@@ -26,9 +27,7 @@ import java.util.List;
                 )
         },
         indexes = {
-                @Index(name = "idx_pos_transaction_date", columnList = "transaction_date"),
-                @Index(name = "idx_pos_transaction_branch", columnList = "branch_code"),
-                @Index(name = "idx_pos_transaction_terminal", columnList = "terminal_id")
+                @Index(name = "idx_pos_transaction_date", columnList = "transaction_date")
         }
 )
 @NoArgsConstructor
@@ -38,11 +37,9 @@ public class AppPosTransaction extends AuditableEntity {
     @Column(name = "invoice_number", nullable = false, unique = true, length = 50)
     private String invoiceNumber;
 
-    @Column(name = "branch_code", nullable = false, length = 100)
-    private String branchCode;
-
-    @Column(name = "terminal_id")
-    private Long terminalId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "branch_id")
+    private AppBranch branch;
 
     @Column(name = "customer_id")
     private Long customerId;
@@ -54,33 +51,18 @@ public class AppPosTransaction extends AuditableEntity {
     @Column(name = "payment_method", length = 30)
     private PaymentMethod paymentMethod;
 
-    @OneToMany(
-            mappedBy = "transaction",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "device_details_id")
+    private AppPosDeviceDetails deviceDetails;
+
+    @OneToMany(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AppPosTransactionItem> items = new ArrayList<>();
 
-    @OneToMany(
-            mappedBy = "transaction",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
+    @OneToMany(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AppPosTransactionDiscount> discounts = new ArrayList<>();
 
-    @OneToMany(
-            mappedBy = "transaction",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
+    @OneToMany(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AppPosTransactionPayment> payments = new ArrayList<>();
-
-    @OneToOne(
-            mappedBy = "transaction",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
-    private AppPosTransactionVatBreakdown vatBreakdown;
 
     @Column(name = "subtotal", precision = 15, scale = 2, nullable = false)
     private BigDecimal subtotal = BigDecimal.ZERO;
@@ -90,6 +72,9 @@ public class AppPosTransaction extends AuditableEntity {
 
     @Column(name = "withholding_tax", precision = 15, scale = 2)
     private BigDecimal withholdingTax = BigDecimal.ZERO;
+
+    @OneToOne(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
+    private AppPosTransactionVatBreakdown vatBreakdown;
 
     @Column(name = "total", precision = 15, scale = 2, nullable = false)
     private BigDecimal total = BigDecimal.ZERO;
