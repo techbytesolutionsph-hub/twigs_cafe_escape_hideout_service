@@ -1,5 +1,6 @@
 package ph.com.tteh.entity.pos;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,9 +24,6 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AppPosTransactionItem extends BaseEntity {
-
-    @Column(name = "transaction_item_id")
-    private Long transactionItemId;
 
     @Column(name = "product_id", nullable = false)
     private Long productId;
@@ -55,6 +53,7 @@ public class AppPosTransactionItem extends BaseEntity {
     @Column(name = "net_amount", precision = 15, scale = 2)
     private BigDecimal netAmount = BigDecimal.ZERO;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "transaction_id", nullable = false)
     private AppPosTransaction transaction;

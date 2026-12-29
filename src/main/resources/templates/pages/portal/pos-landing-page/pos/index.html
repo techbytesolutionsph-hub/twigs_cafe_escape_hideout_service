@@ -9,6 +9,573 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
         <link rel="stylesheet" th:href="@{/css/base/tteh-modern-popup-styles.css}"/>
         <link th:href="@{/css/pages/portal/pos-landing-page/pos/tteh-point-of-sale-terminal-styles.css}" rel="stylesheet" type="text/css">
+        <style>
+
+            /* ========================================
+               ORDERS VIEW
+            ======================================== */
+
+            .orders-view {
+                width: 100%;
+                height: 100%;
+                padding: 32px 40px;
+                overflow-y: auto;
+                overflow-x: hidden;
+                background: #f8f7e9;
+                color: #102f22;
+                font-family: 'DM Sans', sans-serif;
+                box-sizing: border-box;
+            }
+
+            .orders-view[hidden] {
+                display: none !important;
+            }
+
+            /* HEADER */
+
+            .orders-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 28px;
+            }
+
+            .orders-header h1 {
+                margin: 0;
+                font-size: 30px;
+                font-weight: 800;
+                color: #102f22;
+            }
+
+            .orders-close-btn {
+                width: 44px;
+                height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: none;
+                border-radius: 10px;
+                background: transparent;
+                color: #102f22;
+                font-size: 27px;
+                cursor: pointer;
+                transition: .2s ease;
+            }
+
+            .orders-close-btn:hover {
+                background: #e8eee6;
+            }
+
+            /* TOOLBAR */
+
+            .orders-toolbar {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+            }
+
+            .orders-search {
+                position: relative;
+                flex: 1;
+                max-width: 390px;
+            }
+
+            .orders-search i {
+                position: absolute;
+                left: 16px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #718477;
+                pointer-events: none;
+            }
+
+            .orders-search input {
+                width: 100%;
+                height: 50px;
+                padding: 0 16px 0 45px;
+                border: 1px solid #d8dfd5;
+                border-radius: 13px;
+                outline: none;
+                background: #ffffff;
+                color: #102f22;
+                font-family: inherit;
+                font-size: 14px;
+                box-sizing: border-box;
+                transition: .2s ease;
+            }
+
+            .orders-search input:focus {
+                border-color: #008f69;
+                box-shadow: 0 0 0 3px rgba(0, 143, 105, .10);
+            }
+
+            .orders-search input::placeholder {
+                color: #9aa69c;
+            }
+
+            .orders-status-filter {
+                height: 50px;
+                min-width: 170px;
+                padding: 0 16px;
+                border: 1px solid #d8dfd5;
+                border-radius: 13px;
+                outline: none;
+                background: #ffffff;
+                color: #102f22;
+                font-family: inherit;
+                font-size: 14px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .orders-reset-btn {
+                height: 50px;
+                padding: 0 24px;
+                border: 1px solid #d8dfd5;
+                border-radius: 13px;
+                background: transparent;
+                color: #315541;
+                font-family: inherit;
+                font-size: 14px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: .2s ease;
+            }
+
+            .orders-reset-btn:hover {
+                background: #e8eee6;
+                border-color: #a7b9a9;
+            }
+
+            /* MAIN TABLE */
+
+            .orders-table-container {
+                width: 100%;
+                overflow-x: auto;
+                border-top: 1px solid #dce4db;
+            }
+
+            .orders-table {
+                width: 100%;
+                border-collapse: collapse;
+                text-align: left;
+                white-space: nowrap;
+            }
+
+            .orders-table thead th {
+                padding: 16px 18px;
+                color: #718477;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 1.5px;
+                border-bottom: 1px solid #dce4db;
+            }
+
+            .orders-table tbody tr.order-row {
+                transition: background .2s ease;
+            }
+
+            .orders-table tbody tr.order-row:hover {
+                background: #edf2e9;
+            }
+
+            .orders-table tbody td {
+                padding: 19px 18px;
+                color: #183d2b;
+                font-size: 15px;
+                font-weight: 600;
+                border-bottom: 1px solid #e1e7de;
+            }
+
+            .orders-table tbody td strong {
+                font-weight: 800;
+            }
+
+            .orders-table tbody tr.order-row {
+                cursor: pointer;
+            }
+
+            .orders-table tbody tr.order-row button {
+                cursor: pointer;
+            }
+
+            .orders-table tbody tr.order-row:hover {
+                background: #edf2e9;
+            }
+
+            .order-total {
+                font-weight: 800 !important;
+            }
+
+
+            /* STATUS BADGES */
+
+            .order-status {
+                display: inline-flex;
+                align-items: center;
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 800;
+            }
+
+            .order-status.pending {
+                background: #fff3c4;
+                color: #a87800;
+            }
+
+            .order-status.preparing {
+                background: #e0edff;
+                color: #2864a8;
+            }
+
+            .order-status.ready {
+                background: #dff5e8;
+                color: #167a48;
+            }
+
+            .order-status.completed {
+                background: #dcefe5;
+                color: #12623c;
+            }
+
+            .order-status.cancelled {
+                background: #ffe1e1;
+                color: #c13e3e;
+            }
+
+            /* ITEMS TOGGLE */
+
+            .order-items-toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 0;
+                border: none;
+                background: transparent;
+                color: #183d2b;
+                font-family: inherit;
+                font-size: 15px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .order-items-toggle:hover {
+                text-decoration: underline;
+            }
+
+            .order-items-toggle i {
+                font-size: 12px;
+                transition: transform .2s ease;
+            }
+
+            .order-items-toggle.expanded i {
+                transform: rotate(180deg);
+            }
+
+            /* EXPANDED ROW */
+
+            .order-items-row td {
+                padding: 0 18px 12px !important;
+                background: #edf2e9;
+            }
+
+            .order-items-details {
+                width: 100%;
+                padding: 0;
+                overflow-x: auto;
+            }
+
+            /* NESTED TABLE */
+
+            .order-items-table {
+                width: 100%;
+                border-collapse: collapse;
+                text-align: left;
+                white-space: nowrap;
+            }
+
+            .order-items-table thead th {
+                padding: 12px 18px;
+                color: #718477;
+                font-size: 11px;
+                font-weight: 800;
+                letter-spacing: 1.5px;
+                border-bottom: 1px solid #dce4db;
+            }
+
+            .order-items-table tbody td {
+                padding: 13px 18px !important;
+                color: #315541 !important;
+                font-size: 14px !important;
+                font-weight: 600 !important;
+                border-bottom: 1px solid #dce4db;
+            }
+
+            .order-items-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+            .order-items-table th:first-child,
+            .order-items-table td:first-child {
+                width: 60%;
+                text-align: left;
+            }
+
+            .order-items-table th:not(:first-child),
+            .order-items-table td:not(:first-child) {
+                text-align: right;
+            }
+
+            .order-items-table tbody td:first-child {
+                color: #102f22 !important;
+                font-weight: 800 !important;
+            }
+
+            /* CANCEL BUTTON */
+
+            .order-cancel-btn {
+                padding: 0;
+                border: none;
+                background: transparent;
+                color: #d75b5b;
+                font-family: inherit;
+                font-size: 14px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .order-cancel-btn:hover {
+                color: #a52d2d;
+                text-decoration: underline;
+            }
+
+            /* EMPTY STATE */
+
+            .orders-empty-state {
+                padding: 65px 20px;
+                text-align: center;
+                color: #819087;
+            }
+
+            .orders-empty-state:not([hidden]) {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .orders-empty-state i {
+                font-size: 38px;
+                margin-bottom: 8px;
+                color: #a7b9a9;
+            }
+
+            .orders-empty-state strong {
+                color: #315541;
+                font-size: 17px;
+            }
+
+            .orders-empty-state span {
+                font-size: 13px;
+            }
+
+            /* MAIN CONTENT WHEN ORDERS IS OPEN */
+
+            .main.show-orders {
+                display: block;
+                overflow: hidden;
+            }
+
+            .main.show-orders > :not(#ordersView) {
+                display: none !important;
+            }
+
+            /* RESPONSIVE */
+
+            @media (max-width: 768px) {
+
+                .orders-view {
+                    padding: 22px 16px;
+                }
+
+                .orders-header h1 {
+                    font-size: 25px;
+                }
+
+                .orders-toolbar {
+                    align-items: stretch;
+                }
+
+                .orders-search {
+                    flex-basis: 100%;
+                    max-width: none;
+                }
+
+                .orders-status-filter {
+                    flex: 1;
+                    min-width: 0;
+                }
+
+                .orders-table {
+                    min-width: 850px;
+                }
+
+            }
+
+
+
+            /* =========== CREATE ORDER MODAL ========== */
+
+            .create-order-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 10000;
+
+                display: none;
+                align-items: center;
+                justify-content: center;
+
+                padding: 20px;
+
+                background: rgba(0, 0, 0, 0.55);
+            }
+
+            .create-order-overlay.show {
+                display: flex;
+            }
+
+            .create-order-dialog {
+                width: 100%;
+                max-width: 420px;
+
+                background: #ffffff;
+                border-radius: 14px;
+
+                box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+
+                overflow: hidden;
+
+                animation: createOrderModalShow .2s ease;
+            }
+
+            @keyframes createOrderModalShow {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px) scale(.98);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            .create-order-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                padding: 18px 20px;
+
+                border-bottom: 1px solid #eeeeee;
+            }
+
+            .create-order-header h5 {
+                margin: 0;
+                font-size: 18px;
+                font-weight: 800;
+                color: #102f22;
+            }
+
+            .create-order-close {
+                width: 32px;
+                height: 32px;
+
+                border: none;
+                border-radius: 8px;
+
+                background: transparent;
+                color: #718477;
+
+                font-size: 24px;
+                cursor: pointer;
+            }
+
+            .create-order-close:hover {
+                background: #edf2e9;
+                color: #102f22;
+            }
+
+            .create-order-body {
+                padding: 20px;
+            }
+
+            .create-order-body label {
+                display: block;
+                margin-bottom: 8px;
+
+                font-size: 14px;
+                font-weight: 700;
+                color: #315541;
+            }
+
+            .create-order-body input {
+                width: 100%;
+                height: 48px;
+
+                padding: 0 14px;
+
+                border: 1px solid #d8dfd5;
+                border-radius: 10px;
+
+                outline: none;
+
+                background: #ffffff;
+                color: #102f22;
+
+                font-family: 'DM Sans', sans-serif;
+                font-size: 15px;
+
+                box-sizing: border-box;
+            }
+
+            .create-order-body input:focus {
+                border-color: #008f69;
+                box-shadow: 0 0 0 3px rgba(0, 143, 105, .10);
+            }
+
+            .create-order-save-btn {
+                width: 100%;
+                height: 48px;
+
+                margin-top: 18px;
+
+                border: none;
+                border-radius: 10px;
+
+                background: #164b32;
+                color: #ffffff;
+
+                font-family: 'DM Sans', sans-serif;
+                font-size: 14px;
+                font-weight: 800;
+
+                cursor: pointer;
+                transition: .2s ease;
+            }
+
+            .create-order-save-btn:hover:not(:disabled) {
+                background: #102f22;
+            }
+
+            .create-order-save-btn:disabled {
+                opacity: .5;
+                cursor: not-allowed;
+            }
+        </style>
     </head>
     <body>
         <div class="pos-shell">
@@ -30,6 +597,7 @@
             </header>
 
             <main class="main">
+                <!-- START POS VIEW -->
                 <aside class="category-panel">
                     <div class="category-list" id="categoryList"></div>
                     <div class="category-note">
@@ -81,10 +649,89 @@
                         </div>
                     </div>
                 </aside>
+                <!-- END POS VIEW -->
+
+
+
+                <!-- START ORDERS VIEW -->
+                <section class="orders-view" id="ordersView" hidden>
+
+                    <!-- HEADER -->
+                    <div class="orders-header">
+                        <div>
+                            <h1>Orders</h1>
+                        </div>
+
+                        <button type="button" class="orders-close-btn" id="closeOrders">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- FILTERS -->
+                    <div class="orders-toolbar">
+                        <div class="orders-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search"
+                                   id="orderSearch"
+                                   placeholder="Name, contact, or order #"
+                                   autocomplete="off">
+                        </div>
+
+                        <select id="orderStatusFilter" class="orders-status-filter">
+                            <option value="PENDING">Pending</option>
+                            <option value="PREPARING">Preparing</option>
+                            <option value="READY">Ready</option>
+                            <option value="COMPLETED">Completed</option>
+                            <option value="CANCELLED">Cancelled</option>
+                            <option value="ALL">All Orders</option>
+                        </select>
+
+                        <button type="button" class="orders-reset-btn" id="resetOrders">
+                            Reset
+                        </button>
+                    </div>
+
+                    <!-- ORDERS TABLE -->
+                    <div class="orders-table-container">
+                        <table class="orders-table">
+                            <thead>
+                            <tr>
+                                <th>ORDER #</th>
+                                <th>DATE</th>
+                                <th>TABLE NO.</th>
+                                <th>STATUS</th>
+                                <th>ITEMS</th>
+                                <th>TOTAL</th>
+                                <th>ACTION</th>
+                            </tr>
+                            </thead>
+
+                            <!-- DYNAMICALLY POPULATED BY JAVASCRIPT -->
+                            <tbody id="ordersTableBody">
+                            </tbody>
+                        </table>
+
+                        <!-- LOADING STATE -->
+                        <div class="orders-empty-state" id="ordersLoadingState" hidden>
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <strong>Loading orders...</strong>
+                            <span>Please wait while orders are being retrieved.</span>
+                        </div>
+
+                        <!-- EMPTY STATE -->
+                        <div class="orders-empty-state" id="ordersEmptyState" hidden>
+                            <i class="fa-solid fa-receipt"></i>
+                            <strong>No orders found</strong>
+                            <span>There are no orders matching your search.</span>
+                        </div>
+                    </div>
+                </section>
+                <!-- END ORDERS VIEW -->
             </main>
+
             <nav class="bottom-nav">
-                <button class="nav-btn active" data-nav="Customer">
-                    <i class="fa-solid fa-users"></i><span>Customer</span>
+                <button class="nav-btn active" data-nav="POS">
+                    <i class="fa-solid fa-cash-register"></i><span>POS</span>
                 </button>
                 <button class="nav-btn" data-nav="Orders">
                     <i class="fa-solid fa-receipt"></i><span>Orders</span>
@@ -110,6 +757,30 @@
                 <button type="button" class="variant-modal-cancel" id="closeVariant">
                     Cancel
                 </button>
+            </div>
+        </div>
+
+        <!-- CREATE ORDER MODAL -->
+        <div id="createOrderModal" class="create-order-overlay">
+            <div class="create-order-dialog">
+                <div class="create-order-header">
+                    <h5>Create Order</h5>
+
+                    <button type="button" class="create-order-close" id="closeCreateOrderModal">
+                        &times;
+                    </button>
+                </div>
+
+                <div class="create-order-body">
+                    <label for="orderTableNumber">
+                        Table Name / Number
+                    </label>
+
+                    <input type="text" id="orderTableNumber" placeholder="Enter table name or number" autocomplete="off">
+                    <button type="button" id="confirmSaveOrder" class="create-order-save-btn" disabled>
+                        SAVE ORDER
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -566,7 +1237,7 @@
 
                         <p class="receipt-provider">
                             <strong>TechByte Solutions</strong><br>
-                            Blk 2 Lot 12 UC2 Brgy. Citrus Area G<br>
+                            Blk 2 Lot 12 UC2 Brgy. Citrus Area G
                             City of San Jose Del Monte Bulacan
                         </p>
 
@@ -575,7 +1246,7 @@
                         </p>
 
                         <strong>Thank you for visiting The Twigs!</strong>
-                        <p>Good Food. Good Mood.</p>
+                        <p>Great Food. Better Memories.</p>
 
                     </div>
 
@@ -616,5 +1287,419 @@
 
         <th:block th:insert="~{fragments/common/html-fragment-common-js-scripts :: login-common-js}"></th:block>
         <script th:src="@{/js/pages/portal/pos-landing-page/pos/tteh-point-of-sale-terminal-scripts.js}" type="text/javascript"></script>
+        <script>
+            /* =========== ORDERS VIEW ========== */
+            const $ordersView = $('#ordersView');
+            const $closeOrders = $('#closeOrders');
+            const $orderSearch = $('#orderSearch');
+            const $orderStatusFilter = $('#orderStatusFilter');
+            const $resetOrders = $('#resetOrders');
+            const $ordersTableBody = $('#ordersTableBody');
+            const $ordersEmptyState = $('#ordersEmptyState');
+            const $navButtons = $('.nav-btn');
+            const $mainContent = $('main');
+
+            let orders = [];
+            let ordersLoading = false;
+
+            /* =========== POS PENDING ORDER REFERENCE ========== */
+            window.currentOrderId = null;
+            window.currentOrderNo = null;
+
+            /* =========== API CONFIGURATION ========== */
+            const ORDERS_API = '/api/v1/pos/get-orders';
+            const SAVE_ORDER_API = '/api/v1/pos/save-order';
+
+            /* =========== HELPERS ========== */
+            function escapeOrderHtml(value) {
+                return String(value ?? '').replace(/[&<>"']/g, char => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                })[char]);
+            }
+
+            function formatOrderCurrency(value) {
+                return new Intl.NumberFormat('en-PH', {
+                    style: 'currency',
+                    currency: 'PHP',
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(Number(value) || 0);
+            }
+
+            function formatOrderDate(value) {
+                if (!value) return '-';
+
+                const date = new Date(value);
+
+                if (Number.isNaN(date.getTime())) return '-';
+
+                return date.toLocaleString('en-PH', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true
+                });
+            }
+
+            function formatOrderStatus(status) {
+                return String(status || 'PENDING')
+                    .toLowerCase()
+                    .replace(/_/g, ' ')
+                    .replace(/\b\w/g, char => char.toUpperCase());
+            }
+
+            function getOrderStatusClass(status) {
+                return String(status || 'PENDING').toLowerCase();
+            }
+
+            function showOrdersMessage(message) {
+                if (typeof showToast === 'function') {
+                    showToast(message);
+                } else {
+                    alert(message);
+                }
+            }
+
+            /* =========== SHOW / HIDE ORDERS ========== */
+            function showOrdersView(show) {
+                $ordersView.prop('hidden', !show);
+                $mainContent.toggleClass('show-orders', show);
+
+                $navButtons.removeClass('active')
+                    .filter(`[data-nav="${show ? 'Orders' : 'POS'}"]`)
+                    .addClass('active');
+
+                if (show) {
+                    loadOrders();
+                }
+            }
+
+            /* =========== BOTTOM NAVIGATION ========== */
+            $navButtons.on('click', function () {
+                const nav = $(this).data('nav');
+
+                if (nav === 'Orders') {
+                    showOrdersView(true);
+                    return;
+                }
+
+                $ordersView.prop('hidden', true);
+                $mainContent.removeClass('show-orders');
+
+                $navButtons.removeClass('active');
+                $(this).addClass('active');
+            });
+
+            /* =========== CLOSE ORDERS ========== */
+            $closeOrders.on('click', function () {
+                showOrdersView(false);
+            });
+
+            /* =========== GET ORDERS ========== */
+            function loadOrders() {
+
+                if (ordersLoading) return;
+
+                ordersLoading = true;
+                $ordersTableBody.html(`
+                        <tr>
+                            <td colspan="7" style="text-align:center;padding:40px;">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                Loading orders...
+                            </td>
+                        </tr>
+                    `);
+
+                $.ajax({
+                    url: ORDERS_API,
+                    type: 'GET',
+                    data: {
+                        branchCode: $("#branchCode").val()
+                    },
+                    dataType: 'json',
+                    success: function (response) {
+
+                        if (!Array.isArray(response)) {
+                            orders = [];
+                            renderOrders();
+                            showOrdersMessage('Unable to retrieve orders.');
+                            return;
+                        }
+
+                        orders = response;
+                        renderOrders();
+                    },
+
+                    error: function (xhr) {
+                        orders = [];
+                        renderOrders();
+                        console.error(
+                            'GET ORDERS ERROR:',
+                            xhr.responseJSON || xhr.responseText
+                        );
+
+                        showOrdersMessage(
+                            xhr.responseJSON?.message || 'Failed to load orders.'
+                        );
+                    },
+
+                    complete: function () {
+
+                        ordersLoading = false;
+
+                    }
+
+                });
+
+            }
+
+            /* =========== RENDER ORDERS ========== */
+            function renderOrders() {
+                const searchValue = $orderSearch.val().trim().toLowerCase();
+                const filteredOrders = orders.filter(order => {
+                    const searchText = [
+                        order.orderNo,
+                        order.customerName,
+                        order.customerContact,
+                        order.tableNumber,
+                        ...(order.items || []).map(item => item.name),
+                        ...(order.items || []).map(item => item.variantName)
+                    ].join(' ').toLowerCase();
+
+                    return searchText.includes(searchValue);
+                });
+
+                if (!filteredOrders.length) {
+                    $ordersTableBody.empty();
+                    $ordersEmptyState.prop('hidden', false);
+                    return;
+                }
+
+                $ordersEmptyState.prop('hidden', true);
+
+                const html = filteredOrders.map(order => {
+                    const itemCount = Number(
+                        order.itemCount ?? order.items?.length ?? 0
+                    );
+
+                    const items = order.items || [];
+                    const detailsHtml = items.map(item => {
+                        const quantity = Number(item.quantity) || 0;
+                        const unitPrice = Number(item.unitPrice) || 0;
+                        const total = Number(
+                            item.total ?? quantity * unitPrice
+                        );
+
+                        const itemName = escapeOrderHtml(item.name);
+                        const variantName = escapeOrderHtml(item.variantName);
+                        return `
+                            <tr>
+                                <td>
+                                    ${itemName}
+                                    ${variantName ? `<small> (${variantName})</small>` : ''}
+                                </td>
+                                <td>${quantity}</td>
+                                <td>${formatOrderCurrency(unitPrice)}</td>
+                                <td>${formatOrderCurrency(total)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    const statusClass = getOrderStatusClass(order.status);
+
+                    return `
+                        <tr class="order-row"
+                            data-order-id="${escapeOrderHtml(order.orderId)}"
+                            data-status="${escapeOrderHtml(order.status)}"
+                            title="Click to load this order into POS">
+
+                            <td>
+                                <strong>#${escapeOrderHtml(order.orderNo)}</strong>
+                            </td>
+
+                            <td>${escapeOrderHtml(formatOrderDate(order.createdAt))}</td>
+
+                            <td>${escapeOrderHtml(
+                                    order.tableNumber || order.customerName || '-'
+                                )}</td>
+
+                            <td>
+                                <span class="order-status ${statusClass}">
+                                    ${escapeOrderHtml(formatOrderStatus(order.status))}
+                                </span>
+                            </td>
+
+                            <td>
+                                <button type="button"
+                                        class="order-items-toggle"
+                                        aria-expanded="false">
+                                    ${itemCount} ${itemCount === 1 ? 'item' : 'items'}
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                            </td>
+
+                            <td class="order-total">
+                                ${formatOrderCurrency(order.total)}
+                            </td>
+
+                            <td>
+                                <button type="button"
+                                        class="order-cancel-btn"
+                                        data-order-id="${escapeOrderHtml(order.orderId)}">
+                                    Cancel
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="order-items-row" hidden>
+                            <td colspan="7">
+                                <div class="order-items-details">
+                                    <table class="order-items-table">
+                                        <thead>
+                                            <tr>
+                                                <th>NAME</th>
+                                                <th>QTY</th>
+                                                <th>PRICE</th>
+                                                <th>TOTAL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${detailsHtml}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                $ordersTableBody.html(html);
+            }
+
+            /* =========== SEARCH ========== */
+            $orderSearch.on('input', function () {
+                renderOrders();
+            });
+
+            /* =========== STATUS FILTER ========== */
+            $orderStatusFilter.on('change', function () {
+                loadOrders();
+            });
+
+            /* =========== RESET FILTERS ========== */
+            $resetOrders.on('click', function () {
+                $orderSearch.val('');
+                $orderStatusFilter.val('PENDING');
+                loadOrders();
+            });
+
+            /* =========== EXPAND / COLLAPSE ORDER ITEMS ========== */
+            $ordersTableBody.on('click', '.order-items-toggle', function (event) {
+                event.stopPropagation();
+
+                const $toggle = $(this);
+                const $row = $toggle.closest('.order-row');
+                const $detailsRow = $row.next('.order-items-row');
+
+                if (!$detailsRow.length) return;
+
+                const expanded = $toggle.attr('aria-expanded') === 'true';
+
+                $detailsRow.prop('hidden', expanded);
+
+                $toggle.toggleClass('expanded', !expanded)
+                    .attr('aria-expanded', String(!expanded));
+            });
+
+            /* =========== SELECT ORDER / LOAD INTO POS ========== */
+            $ordersTableBody.on('click', '.order-row', function (event) {
+
+                if ($(event.target).closest('button').length) return;
+
+                const orderId = $(this).data('order-id');
+
+                if (!orderId) return;
+
+                loadPendingOrder(orderId);
+            });
+
+            /* =========== GET PENDING ORDER DETAILS ========== */
+            function loadPendingOrder(orderId) {
+
+                $.ajax({
+                    url: `${ORDERS_API}/${encodeURIComponent(orderId)}`,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (response) {
+
+                        if (!response || response.success !== true) {
+                            showOrdersMessage(
+                                response?.message || 'Unable to retrieve order details.'
+                            );
+                            return;
+                        }
+
+                        const order = response.data?.order || response.data;
+
+                        if (!order || !Array.isArray(order.items)) {
+                            showOrdersMessage('Invalid order details received.');
+                            return;
+                        }
+
+                        if (order.status !== 'PENDING') {
+                            showOrdersMessage('Only pending orders can be loaded into POS.');
+                            return;
+                        }
+
+                        /* =========== RESTORE EXISTING ORDER REFERENCE ========== */
+                        window.currentOrderId = order.id ?? order.orderId;
+                        window.currentOrderNo = order.orderNo;
+
+                        /* =========== POPULATE EXISTING POS CART ========== */
+                        cart = order.items.map(item => {
+
+                            const variant = item.variantName || '';
+
+                            return {
+                                key: `${item.productId}-${variant}`,
+                                productId: item.productId,
+                                name: item.name,
+                                variant: variant,
+                                price: Number(item.unitPrice) || 0,
+                                quantity: Number(item.quantity) || 0
+                            };
+
+                        });
+
+                        /* REFRESH EXISTING POS UI */
+
+                        // renderCart();
+
+                        /* CLOSE ORDERS VIEW */
+
+                        showOrdersView(false);
+                        showOrdersMessage(
+                            `Order #${order.orderNo} loaded successfully.`
+                        );
+                    },
+                    error: function (xhr) {
+
+                        console.error(
+                            'LOAD PENDING ORDER ERROR:',
+                            xhr.responseJSON || xhr.responseText
+                        );
+
+                        showOrdersMessage(
+                            xhr.responseJSON?.message || 'Failed to load pending order.'
+                        );
+                    }
+                });
+            }
+        </script>
     </body>
 </html>

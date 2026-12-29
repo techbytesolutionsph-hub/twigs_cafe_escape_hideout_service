@@ -3099,28 +3099,39 @@ body {
     }
 }
 
+
+
+
+
 /* ========================================
    PRINT RECEIPT - 58MM THERMAL PRINTER
+   KEEP UI DISPLAY UNCHANGED
 ======================================== */
 
 @media print {
 
     @page {
-        size: 58mm 200mm;
+        size: 58mm 300mm;
         margin: 0;
     }
 
     html,
     body {
-        width: 58mm !important;
-        min-width: 58mm !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
     }
 
     body * {
-        display: none !important;
+        visibility: hidden !important;
+    }
+
+    #receiptModal,
+    #receiptModal * {
+        visibility: visible !important;
     }
 
     #receiptModal {
@@ -3128,13 +3139,14 @@ body {
         position: absolute !important;
         top: 0 !important;
         left: 0 !important;
-        width: 58mm !important;
+        width: 100% !important;
         height: auto !important;
+        min-height: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: visible !important;
         background: #fff !important;
-        visibility: visible !important;
+        transform: none !important;
     }
 
     #receiptModal .receipt-modal {
@@ -3144,138 +3156,243 @@ body {
         max-width: 58mm !important;
         height: auto !important;
         max-height: none !important;
-        margin: 0 !important;
+        margin: 0 auto !important;
         padding: 0 !important;
         overflow: visible !important;
         background: #fff !important;
         box-shadow: none !important;
-        visibility: visible !important;
-    }
-
-    #receiptContent,
-    #receiptContent * {
-        display: revert !important;
-        visibility: visible !important;
+        transform: none !important;
     }
 
     #receiptContent {
+        display: block !important;
         position: static !important;
         width: 58mm !important;
         max-width: 58mm !important;
         height: auto !important;
-        margin: 0 !important;
+        max-height: none !important;
+        margin: 0 auto !important;
         padding: 3mm !important;
         box-sizing: border-box !important;
         overflow: visible !important;
         background: #fff !important;
-        color: #000 !important;
+        color: #000000 !important;
         box-shadow: none !important;
-        font-family: "Courier New", monospace !important;
-        font-size: 9px !important;
-        line-height: 1.3 !important;
     }
 
-    .receipt-header,
-    .receipt-actions {
+    #receiptContent,
+    #receiptModal .receipt-paper {
+        width: 58mm !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    /* HIDE PAYMENT SUCCESS HEADER AND MODAL BUTTONS */
+
+    #receiptModal .receipt-header,
+    #receiptModal .receipt-actions {
         display: none !important;
+        visibility: hidden !important;
     }
 
-    .receipt-paper {
+    /* HIDE PAYMENT SUCCESS NOTIFICATION */
+
+    #receiptModal .payment-success,
+    #receiptModal .payment-success-message,
+    #receiptModal .toast,
+    #receiptModal .toast-container,
+    #receiptModal .alert-success,
+    #receiptModal .swal2-container {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* RECEIPT PAPER */
+
+    #receiptModal .receipt-paper {
         display: block !important;
+        position: static !important;
         width: 100% !important;
         max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
         padding: 0 !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
         background: #fff !important;
-        color: #000 !important;
+        color: #000000 !important;
         box-shadow: none !important;
     }
 
-    .receipt-business,
-    .receipt-business p,
-    .receipt-business-details p,
-    .receipt-footer,
-    .receipt-footer p,
-    .receipt-provider,
-    .receipt-invoice-notice {
+    /* RECEIPT FONT SIZE */
+
+    #receiptModal .receipt-paper,
+    #receiptModal .receipt-paper * {
         font-size: 9px !important;
-        line-height: 1.3 !important;
-        color: #000 !important;
+        line-height: 1.2 !important;
+        transform: none !important;
     }
 
-    .receipt-business img {
-        max-width: 35mm !important;
-        height: auto !important;
+    /* BUSINESS AND LOGO */
+
+    #receiptModal .receipt-business {
+        width: 100% !important;
+        text-align: center !important;
     }
 
-    .receipt-business h2 {
+    #receiptModal .receipt-business img {
+        display: block !important;
+        margin: 5mm auto 0 !important;
+    }
+
+    #receiptModal .receipt-business h2 {
         font-size: 12px !important;
         font-weight: 800 !important;
     }
 
-    .receipt-title {
+    /* RECEIPT TITLE */
+
+    #receiptModal .receipt-title {
         font-size: 10px !important;
         font-weight: 800 !important;
         text-align: center !important;
     }
 
-    .receipt-details,
-    .receipt-totals,
-    .receipt-vat-breakdown,
-    .receipt-item-summary {
-        display: block !important;
-        font-size: 9px !important;
+    /* BUSINESS AND FOOTER ADDRESSES */
+
+    #receiptModal .receipt-address {
+        width: 100% !important;
+        text-align: center !important;
+        text-align-last: center !important;
     }
 
-    .receipt-details div,
-    .receipt-totals div,
-    .receipt-vat-breakdown div {
+    /* TRANSACTION DETAILS */
+
+    #receiptModal .receipt-details,
+    #receiptModal .receipt-totals,
+    #receiptModal .receipt-vat-breakdown {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #receiptModal .receipt-details div,
+    #receiptModal .receipt-totals div,
+    #receiptModal .receipt-vat-breakdown div {
         display: flex !important;
         justify-content: space-between !important;
+        align-items: baseline !important;
+        width: 100% !important;
+        gap: 3px !important;
     }
 
-    .receipt-items {
+    /* ITEM TABLE */
+
+    #receiptModal .receipt-items {
         display: table !important;
         width: 100% !important;
+        max-width: 100% !important;
         table-layout: fixed !important;
         border-collapse: collapse !important;
-        font-size: 9px !important;
+        margin: 0 !important;
     }
 
-    .receipt-items thead {
+    #receiptModal .receipt-items thead {
         display: table-header-group !important;
     }
 
-    .receipt-items tbody {
+    #receiptModal .receipt-items tbody {
         display: table-row-group !important;
     }
 
-    .receipt-items tr {
+    #receiptModal .receipt-items tr {
         display: table-row !important;
     }
 
-    .receipt-items th,
-    .receipt-items td {
+    #receiptModal .receipt-items th,
+    #receiptModal .receipt-items td {
         display: table-cell !important;
-        padding: 2px 0 !important;
-        color: #000 !important;
+        vertical-align: top !important;
         overflow-wrap: anywhere !important;
+        word-break: normal !important;
+        box-sizing: border-box !important;
     }
 
-    .receipt-divider {
+    #receiptModal .receipt-items th:first-child,
+    #receiptModal .receipt-items td:first-child {
+        text-align: left !important;
+    }
+
+    #receiptModal .receipt-items th:not(:first-child),
+    #receiptModal .receipt-items td:not(:first-child) {
+        text-align: right !important;
+    }
+
+    /* DIVIDERS */
+
+    #receiptModal .receipt-divider {
         display: block !important;
+        width: 100% !important;
         border-color: #000 !important;
     }
 
-    .receipt-item-summary {
+    /* ITEM SUMMARY */
+
+    #receiptModal .receipt-item-summary {
         display: flex !important;
         justify-content: space-between !important;
+        align-items: baseline !important;
+        width: 100% !important;
     }
+
+    /* GRAND TOTAL */
+
+    #receiptModal .receipt-grand-total {
+        font-size: 11px !important;
+        font-weight: 800 !important;
+    }
+
+    /* FOOTER */
+
+    #receiptModal .receipt-footer {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        overflow: visible !important;
+        text-align: center !important;
+    }
+
+    #receiptModal .receipt-provider {
+        width: 100% !important;
+        text-align: center !important;
+        text-align-last: center !important;
+    }
+
+    /* PREVENT CONTENT FROM BEING CLIPPED */
+
+    #receiptModal .receipt-paper,
+    #receiptModal #receiptContent,
+    #receiptModal .receipt-footer,
+    #receiptModal .receipt-items {
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    /* PRINT COLORS */
 
     * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
 }
+
+
+
 
 #bnpcFourKindsField .bnpc-verification-label {
     display: flex;

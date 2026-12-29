@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class VatBreakdownResponse {
 
+    private Long id;
     private BigDecimal vatableGross;
     private BigDecimal vatableSales;
     private BigDecimal vatAmount;

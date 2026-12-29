@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import ph.com.tteh.entity.common.AuditableEntity;
-import ph.com.tteh.entity.user.AppBranch;
 import ph.com.tteh.enums.pos.PaymentMethod;
 import ph.com.tteh.enums.pos.TransactionStatus;
 
@@ -37,9 +36,11 @@ public class AppPosTransaction extends AuditableEntity {
     @Column(name = "invoice_number", nullable = false, unique = true, length = 50)
     private String invoiceNumber;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "branch_id")
-    private AppBranch branch;
+    @Column(name = "branch_name")
+    private String branchName;
+
+    @Column(name = "branch_address")
+    private String branchAddress;
 
     @Column(name = "customer_id")
     private Long customerId;
@@ -51,8 +52,7 @@ public class AppPosTransaction extends AuditableEntity {
     @Column(name = "payment_method", length = 30)
     private PaymentMethod paymentMethod;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "device_details_id")
+    @OneToOne(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
     private AppPosDeviceDetails deviceDetails;
 
     @OneToMany(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -88,6 +88,14 @@ public class AppPosTransaction extends AuditableEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 30)
     private TransactionStatus status = TransactionStatus.COMPLETED;
+
+    public void setDeviceDetails(AppPosDeviceDetails deviceDetails) {
+        this.deviceDetails = deviceDetails;
+
+        if (deviceDetails != null) {
+            deviceDetails.setTransaction(this);
+        }
+    }
 
     public void addItem(AppPosTransactionItem item) {
         items.add(item);

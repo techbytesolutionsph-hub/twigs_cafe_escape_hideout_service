@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import ph.com.tteh.enums.pos.PaymentMethod;
+import ph.com.tteh.enums.pos.TransactionStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -38,4 +39,5 @@ public class TransactionRequest {
     private BigDecimal total;
     private BigDecimal cashReceived;
     private BigDecimal change;
+    private TransactionStatus status;
 }

@@ -22,4 +22,7 @@ public class TransactionItemRequest {
     private BigDecimal quantity;
     private BigDecimal unitPrice;
     private TaxType taxType;
+    private BigDecimal grossAmount;
+    private BigDecimal discountAmount;
+    private BigDecimal netAmount;
 }

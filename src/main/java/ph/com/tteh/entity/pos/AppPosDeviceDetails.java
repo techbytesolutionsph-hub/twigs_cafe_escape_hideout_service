@@ -1,8 +1,7 @@
 package ph.com.tteh.entity.pos;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -46,4 +45,9 @@ public class AppPosDeviceDetails extends BaseEntity {
 
     @Column(name = "time_zone")
     private String timeZone;
+
+    @JsonIgnore
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "transaction_id", nullable = false, unique = true)
+    private AppPosTransaction transaction;
 }

@@ -215,30 +215,35 @@ $(document).ready(function () {
 
         $cartItems.html(cart.map(
             (item) => `
-                        <div class="cart-item">
-                            <div>
-                                <div class="cart-item-name">${item.name}</div>
-                                <div class="cart-item-meta">
-                                    ${item.variant || "Regular"} · ${peso(item.price)} each
-                                </div>
-                                <div class="qty-controls">
-                                    <button data-action="decrease" data-key="${item.key}" aria-label="Decrease quantity">−</button>
-                                    <span>${item.quantity}</span>
-                                    <button data-action="increase" data-key="${item.key}" aria-label="Increase quantity">+</button>
-                                </div>
-                            </div>
-
-                            <div class="cart-item-price">
-                                ${peso(item.price * item.quantity)}
-                                <button class="icon-btn" data-action="remove" data-key="${item.key}" aria-label="Remove item">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
-                            </div>
-
+                <div class="cart-item">
+                    <div>
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-meta">
+                            ${item.variant || "Regular"} · ${peso(item.price)} each
                         </div>
-                    `,).join(""),
+                        <div class="qty-controls">
+                            <button data-action="decrease" data-key="${item.key}" aria-label="Decrease quantity">−</button>
+                            <span>${item.quantity}</span>
+                            <button data-action="increase" data-key="${item.key}" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+
+                    <div class="cart-item-price">
+                        ${peso(item.price * item.quantity)}
+                        <button class="icon-btn" data-action="remove" data-key="${item.key}" aria-label="Remove item">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                </div>
+            `,).join(""),
         );
     }
+
+    /* =========== UPDATE CART BUTTONS ========== */
+    const hasItems = cart.length > 0;
+
+    $("#checkout, #saveOrder").prop("disabled", !hasItems);
 
     /* =========== TOAST ========== */
     function showToast(message) {
@@ -712,15 +717,30 @@ $(document).ready(function () {
 
                 let taxType = normalizeTaxType(item.taxType);
 
-                if (
-                    appliedDiscountDetails &&
+                if (appliedDiscountDetails &&
                     appliedDiscountDetails.preset === "Solo Parent" &&
                     appliedDiscountDetails.items.some(
                         (discountItem) => discountItem.key === item.key
-                    )
-                ) {
+                    )) {
                     taxType = "VAT_EXEMPT";
                 }
+
+                const grossAmount = roundMoney(
+                    Number(item.price) * Number(item.quantity)
+                );
+
+                const discountItem = appliedDiscountDetails &&
+                appliedDiscountDetails.items
+                    ? appliedDiscountDetails.items.find(
+                        (discountItem) => discountItem.key === item.key
+                    )
+                    : null;
+
+                const discountAmount = discountItem
+                    ? roundMoney(discountItem.discountAmount)
+                    : 0;
+
+                const netAmount = roundMoney(grossAmount - discountAmount);
 
                 return {
                     productId: Number(item.productId),
@@ -728,7 +748,10 @@ $(document).ready(function () {
                     variantName: item.variant || "",
                     quantity: Number(item.quantity),
                     unitPrice: roundMoney(item.price),
-                    taxType: taxType
+                    taxType: taxType,
+                    grossAmount: grossAmount,
+                    discountAmount: discountAmount,
+                    netAmount: netAmount
                 };
             }),
 
@@ -743,7 +766,8 @@ $(document).ready(function () {
 
             total: roundMoney(transaction.total),
             cashReceived: roundMoney(transaction.cashReceived),
-            change: roundMoney(transaction.change)
+            change: roundMoney(transaction.change),
+            status: transaction.status,
         };
     }
 
@@ -1352,15 +1376,12 @@ $(document).ready(function () {
 
         /* =========== ORIGINAL POS TRANSACTION ========== */
         const transaction = {
-            invoiceNumber: "INV-" + Date.now(),
             branchCode: $("#branchCode").val(),
             customerId: $("#customerId").val()
                 ? Number($("#customerId").val())
                 : null,
             deviceDetails: getDeviceDetails(),
-            transactionDate: new Date().toLocaleString("sv-SE", {
-                timeZone: "Asia/Manila"
-            }).replace(" ", "T"),
+            transactionDate: new Date().toLocaleString("sv-SE", {timeZone: "Asia/Manila"}).replace(" ", "T"),
             paymentMethod: selectedPaymentMethod,
 
             items: cart.map((item) => ({
@@ -1381,6 +1402,7 @@ $(document).ready(function () {
             total: payment.amountDue,
             cashReceived: cashPayment.cashReceived,
             change: cashPayment.change,
+            status: 'COMPLETED'
         };
 
         /* =========== BUILD BACKEND TRANSACTION REQUEST ========== */
@@ -1391,7 +1413,17 @@ $(document).ready(function () {
             JSON.stringify(transactionRequest, null, 4),
         );
 
-        // submitTransaction(transactionRequest);
+        submitTransaction(transactionRequest);
+
+        console.log(transaction);
+
+
+
+        /* DISPLAY RECEIPT */
+        // displayReceipt(transactionRequest);
+        // closePaymentModal();
+        //
+        // $("#receiptModal").addClass("active");
     });
 
     /* =========== DISPLAY RECEIPT ========== */
@@ -1434,7 +1466,7 @@ $(document).ready(function () {
                                 ${item.variantName ? `<br><small>${item.variantName}</small>` : ""}
                             </td>
                             <td>${item.quantity}</td>
-                            <td>${peso(item.price * item.quantity)}</td>
+                            <td>${peso(item.unitPrice * item.quantity)}</td>
                         </tr>
                     `,
                 ).join(""),
@@ -1492,10 +1524,93 @@ $(document).ready(function () {
 
     /* =========== SAVE ORDER ========== */
     $("#saveOrder").on("click", function () {
-        if (!cart.length) return;
 
-        showToast("Demo: connect this button to your order API.");
+        if (!cart.length) {
+            showToast("Please add items to the cart.");
+            return;
+        }
+
+        $("#orderTableNumber").val("");
+
+        $("#confirmSaveOrder").prop("disabled", true);
+
+        $("#createOrderModal").addClass("show");
+
+        setTimeout(function () {
+            $("#orderTableNumber").trigger("focus");
+        }, 200);
+
     });
+
+    /* =========== VALIDATE TABLE NUMBER ========== */
+    $("#orderTableNumber").on("input", function () {
+
+        const tableNumber = $(this).val().trim();
+
+        $("#confirmSaveOrder").prop(
+            "disabled",
+            !tableNumber || !cart.length
+        );
+
+    });
+
+    /* =========== CONFIRM SAVE ORDER ========== */
+    $("#confirmSaveOrder").on("click", function () {
+
+        const tableNumber = $("#orderTableNumber").val().trim();
+
+        if (!tableNumber) {
+            showToast("Please enter the Table Name/Number.");
+            return;
+        }
+
+        if (!cart.length) {
+            showToast("Please add items to the cart.");
+            return;
+        }
+
+        const orderRequest = {
+
+            branchCode: $("#branchCode").val(),
+
+            customerName: tableNumber,
+
+            tableNumber: tableNumber,
+
+            items: cart.map(item => ({
+                productId: Number(item.productId),
+                variantName: item.variant || "",
+                quantity: Number(item.quantity)
+            }))
+
+        };
+
+        console.log(
+            "Save Order Request:",
+            JSON.stringify(orderRequest, null, 4)
+        );
+
+        submitOrder(orderRequest);
+
+    });
+
+    /* =========== CLOSE CREATE ORDER MODAL ========== */
+    $("#closeCreateOrderModal").on("click", function () {
+
+        $("#createOrderModal").removeClass("show");
+
+    });
+
+
+    /* =========== CLOSE CREATE ORDER ON BACKDROP ========== */
+    $("#createOrderModal").on("click", function (event) {
+
+        if (event.target === this) {
+            $(this).removeClass("show");
+        }
+
+    });
+
 
     /* =========== CLOSE VARIANT MODAL ========== */
     $("#closeVariant").on("click", closeVariantModal);
@@ -1513,9 +1628,60 @@ $(document).ready(function () {
         $(".nav-btn").removeClass("active");
         $(this).addClass("active");
 
-        if (nav !== "Customer") {
+        if (nav !== "POS") {
             showToast(`${nav} screen · connect your page or modal.`);
         }
+    });
+
+    /* =========== INITIAL STATE ========== */
+    $ordersView.prop('hidden', true);
+
+    /* =========== VALIDATE TABLE NUMBER ========== */
+    $("#orderTableNumber").on("input", function () {
+        const tableNumber = $(this).val().trim();
+
+        $("#confirmSaveOrder").prop(
+            "disabled",
+            !tableNumber || !cart.length
+        );
+
+    });
+
+
+    /* =========== CONFIRM SAVE ORDER ========== */
+    $("#confirmSaveOrder").on("click", function () {
+        const tableNumber = $("#orderTableNumber").val().trim();
+
+        if (!tableNumber) {
+            showToast("Please enter the Table Name/Number.");
+            return;
+        }
+
+        if (!cart.length) {
+            showToast("Please add items to the cart.");
+            return;
+        }
+
+        const orderRequest = {
+            branchCode: $("#branchCode").val(),
+            customerName: tableNumber,
+            tableNumber: tableNumber,
+            items: cart.map(item => ({
+                productId: Number(item.productId),
+                variantName: item.variant || "",
+                quantity: Number(item.quantity)
+            }))
+        };
+
+        console.log(orderRequest);
+
+        // submitOrder(orderRequest);
+    });
+
+
+    /* =========== CLOSE CREATE ORDER MODAL ========== */
+    $("#closeCreateOrderModal").on("click", function () {
+        $("#createOrderModal").fadeOut(200);
     });
 
     /* =========== INITIALIZE POS ========== */
@@ -1561,46 +1727,16 @@ $(document).ready(function () {
 
             success: function (response) {
 
-                console.log("Transaction created:", response);
+                console.log(
+                    "Transaction created:",
+                    JSON.stringify(response, null, 4),
+                );
 
                 closePaymentModal();
 
-                /*
-                 * Do not depend on the backend response containing
-                 * receipt items. Use the original transaction data.
-                 */
-                const receiptTransaction = {
-                    invoiceNumber: response.data?.invoiceNumber ||
-                        response.invoiceNumber ||
-                        transaction.invoiceNumber,
+                displayReceipt(response);
 
-                    transactionDate: response.data?.transactionDate ||
-                        response.transactionDate ||
-                        transaction.transactionDate,
-
-                    paymentMethod: response.data?.paymentMethod ||
-                        response.paymentMethod ||
-                        transaction.paymentMethod,
-
-                    items: transaction.items.map((item) => ({
-                        name: item.name,
-                        variantName: item.variantName,
-                        price: item.unitPrice,
-                        quantity: item.quantity
-                    })),
-
-                    subtotal: transaction.subtotal,
-                    discount: transaction.discount,
-                    withholdingTax: transaction.withholdingTax,
-                    total: transaction.total,
-                    cashReceived: transaction.cashReceived,
-                    change: transaction.change,
-                    vatBreakdown: transaction.vatBreakdown
-                };
-
-                // displayReceipt(receiptTransaction);
-
-                // $("#receiptModal").addClass("active");
+                $("#receiptModal").addClass("active");
 
                 cart = [];
                 paymentDiscount = 0;
@@ -1628,5 +1764,69 @@ $(document).ready(function () {
                 $confirmButton.prop("disabled", false);
             }
         });
+    }
+
+    /* =========== SUBMIT ORDER ========== */
+    function submitOrder(orderRequest) {
+
+        const $button = $("#confirmSaveOrder");
+
+        $button.prop("disabled", true)
+            .text("SAVING...");
+
+        $.ajax({
+            url: "/api/v1/pos/save-order",
+            type: "POST",
+            contentType: "application/json",
+            dataType: "json",
+            data: JSON.stringify(orderRequest),
+
+            success: function (response) {
+                console.log(
+                    "Order saved:",
+                    JSON.stringify(response, null, 4)
+                );
+
+                $("#createOrderModal").removeClass("show");
+
+                cart = [];
+
+                paymentDiscount = 0;
+                appliedDiscountDetails = null;
+                withholdingTaxEnabled = false;
+                selectedDiscountItems = [];
+
+                renderCart();
+
+                showToast("Order saved successfully.");
+
+                /*
+                 * Refresh the Orders view if it is currently open.
+                 */
+                if ($("#ordersView").is(":visible")) {
+                    loadOrders();
+                }
+            },
+
+            error: function (xhr) {
+                console.error(
+                    "ORDER SAVING ERROR:",
+                    xhr.responseJSON || xhr.responseText
+                );
+
+                const message =
+                    xhr.responseJSON?.message ||
+                    "Unable to save order.";
+
+                showToast(message);
+            },
+
+            complete: function () {
+                $button.prop("disabled", false)
+                    .text("SAVE ORDER");
+            }
+
+        });
+
     }
 });

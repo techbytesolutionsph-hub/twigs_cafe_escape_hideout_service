@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class TransactionDiscountItemResponse {
 
-    private Long transactionItemId;
+    private Long id;
+    private Long productId;
     private BigDecimal discountAmount;
 }

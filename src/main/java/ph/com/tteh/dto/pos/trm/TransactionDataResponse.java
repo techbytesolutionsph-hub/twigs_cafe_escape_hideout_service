@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import ph.com.tteh.enums.pos.PaymentMethod;
+import ph.com.tteh.enums.pos.TransactionStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -17,13 +19,13 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class TransactionDataResponse {
 
-    private Long transactionId;
+    private Long id;
     private String invoiceNumber;
-    private String branchCode;
-    private Long terminalId;
+    private String branchName;
+    private String branchAddress;
     private Long customerId;
     private LocalDateTime transactionDate;
-    private String paymentMethod;
+    private PaymentMethod paymentMethod;
 
     private List<TransactionItemResponse> items;
     private List<TransactionDiscountResponse> discounts;
@@ -39,6 +41,7 @@ public class TransactionDataResponse {
     private BigDecimal cashReceived;
     private BigDecimal change;
 
-    private String status;
+    private TransactionStatus status;
     private LocalDateTime createdAt;
+    private String createdBy;
 }

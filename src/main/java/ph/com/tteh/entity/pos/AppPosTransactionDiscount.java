@@ -1,5 +1,6 @@
 package ph.com.tteh.entity.pos;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -73,6 +74,7 @@ public class AppPosTransactionDiscount extends BaseEntity {
     @OneToMany(mappedBy = "discount", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AppPosTransactionDiscountItem> items = new ArrayList<>();
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "transaction_id", nullable = false)
     private AppPosTransaction transaction;

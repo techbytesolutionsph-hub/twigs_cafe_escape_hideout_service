@@ -1,5 +1,6 @@
 package ph.com.tteh.entity.pos;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -37,6 +38,7 @@ public class AppPosTransactionPayment extends BaseEntity {
     @Column(name = "reference_number", length = 150)
     private String referenceNumber;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "transaction_id", nullable = false)
     private AppPosTransaction transaction;

@@ -1,5 +1,6 @@
 package ph.com.tteh.entity.pos;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,10 +17,6 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AppPosTransactionVatBreakdown extends BaseEntity {
-
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "transaction_id", nullable = false, unique = true)
-    private AppPosTransaction transaction;
 
     @Column(name = "vatable_gross", precision = 15, scale = 2)
     private BigDecimal vatableGross = BigDecimal.ZERO;
@@ -38,4 +35,9 @@ public class AppPosTransactionVatBreakdown extends BaseEntity {
 
     @Column(name = "total_discount", precision = 15, scale = 2)
     private BigDecimal totalDiscount = BigDecimal.ZERO;
+
+    @JsonIgnore
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "transaction_id", nullable = false, unique = true)
+    private AppPosTransaction transaction;
 }

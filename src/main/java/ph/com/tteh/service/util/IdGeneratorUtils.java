@@ -68,4 +68,8 @@ public final class IdGeneratorUtils {
                 runningCode
         );
     }
+
+    public String invoiceNumberId() {
+        return "INV-" + System.currentTimeMillis();
+    }
 }
