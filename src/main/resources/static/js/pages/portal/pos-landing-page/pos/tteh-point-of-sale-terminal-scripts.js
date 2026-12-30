@@ -82,6 +82,68 @@ $(document).ready(function () {
         return normalizeTaxType(value);
     }
 
+    /* =========== LOAD SAVED ORDER INTO POS CART ========== */
+    window.loadOrderIntoPos = function (order) {
+
+        if (!order || !Array.isArray(order.items)) {
+            return false;
+        }
+
+        cart = order.items.map(item => {
+
+            const product = products.find(
+                product => Number(product.id) === Number(item.productId)
+            );
+
+            const variantName = item.variantName || "";
+
+            const selectedVariant = product?.variants?.find(
+                variant =>
+                    String(variant.name || "").toLowerCase() ===
+                    variantName.toLowerCase()
+            );
+
+            const price = Number(
+                item.unitPrice ??
+                item.price ??
+                selectedVariant?.price ??
+                product?.price ??
+                0
+            );
+
+            return {
+                key: `${item.productId}-${variantName}`,
+                productId: Number(item.productId),
+
+                name: item.name || product?.name || "Unknown Product",
+
+                variant: variantName,
+
+                price: price,
+
+                quantity: Number(item.quantity) || 0,
+
+                taxType: product
+                    ? getProductTaxType(product, selectedVariant || null)
+                    : normalizeTaxType(item.taxType),
+
+                naacEligible: selectedVariant &&
+                selectedVariant.naacEligible !== undefined
+                    ? Boolean(selectedVariant.naacEligible)
+                    : Boolean(product?.naacEligible),
+
+                soloParentEligible: selectedVariant &&
+                selectedVariant.soloParentEligible !== undefined
+                    ? Boolean(selectedVariant.soloParentEligible)
+                    : Boolean(product?.soloParentEligible)
+            };
+        });
+
+        renderCart();
+
+        return true;
+    };
+
     /* =========== CATEGORY RENDERING ========== */
     function renderCategories() {
         $categoryList.html(
@@ -1570,11 +1632,8 @@ $(document).ready(function () {
         }
 
         const orderRequest = {
-
             branchCode: $("#branchCode").val(),
-
-            customerName: tableNumber,
-
+            customerName: "Table " + tableNumber,
             tableNumber: tableNumber,
 
             items: cart.map(item => ({

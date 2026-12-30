@@ -8,10 +8,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ph.com.tteh.dto.pos.CategoryResponse;
 import ph.com.tteh.dto.pos.ProductResponse;
+import ph.com.tteh.dto.pos.order.AppPosOrderResponse;
 import ph.com.tteh.dto.pos.order.SaveOrderRequest;
 import ph.com.tteh.dto.pos.trm.TransactionDataResponse;
 import ph.com.tteh.dto.pos.trm.TransactionRequest;
-import ph.com.tteh.entity.pos.AppPosOrder;
 import ph.com.tteh.exception.ServiceException;
 import ph.com.tteh.service.api.pos.PointOfSaleTerminalService;
 import ph.com.tteh.service.api.pos.PosOrderService;
@@ -45,7 +45,7 @@ public class PointOfSaleTerminalController {
 
     @Operation(summary = "Save Order")
     @PostMapping("/save-order")
-    public ResponseEntity<AppPosOrder> saveOrder(@RequestBody SaveOrderRequest request) throws ServiceException {
+    public ResponseEntity<AppPosOrderResponse> saveOrder(@RequestBody SaveOrderRequest request) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "SaveOrderRequest : " + request.toString());
         return ResponseEntity.status(HttpStatus.CREATED).body(posOrderService.saveOrder(uuid, request));
@@ -53,9 +53,15 @@ public class PointOfSaleTerminalController {
 
     @Operation(summary = "Get Orders")
     @GetMapping("/get-orders")
-    public ResponseEntity<?> getOrders(@RequestParam String branchCode) {
-        List<AppPosOrder> response = posOrderService.getOrders(branchCode);
+    public ResponseEntity<List<AppPosOrderResponse>> getOrders(@RequestParam String branchCode) {
+        List<AppPosOrderResponse> response = posOrderService.getOrders(branchCode);
         return ResponseEntity.ok(response);
+    }
+
+    @Operation(summary = "Get Order By ID")
+    @GetMapping("/get-orders/{orderId}")
+    public ResponseEntity<AppPosOrderResponse> getOrderById(@PathVariable Long orderId, @RequestParam String branchCode) throws ServiceException {
+        return ResponseEntity.ok(posOrderService.getOrderById(orderId, branchCode));
     }
 
     @Operation(summary = "Create Transaction")

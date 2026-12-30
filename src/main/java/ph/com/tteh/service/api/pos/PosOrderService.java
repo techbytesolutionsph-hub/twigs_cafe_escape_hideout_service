@@ -9,6 +9,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 
+import ph.com.tteh.dto.pos.order.AppPosOrderItemResponse;
+import ph.com.tteh.dto.pos.order.AppPosOrderResponse;
 import ph.com.tteh.dto.pos.order.SaveOrderItemRequest;
 import ph.com.tteh.dto.pos.order.SaveOrderRequest;
 import ph.com.tteh.entity.pos.AppPosOrder;
@@ -22,6 +24,7 @@ import ph.com.tteh.repository.pos.AppPosOrderRepository;
 import ph.com.tteh.repository.pos.AppProductVariantRepository;
 import ph.com.tteh.repository.product.AppProductRepository;
 import ph.com.tteh.service.api.product.ProductInventoryService;
+import ph.com.tteh.service.util.pos.AppPosOrderMapper;
 
 @Service
 @RequiredArgsConstructor
@@ -31,9 +34,10 @@ public class PosOrderService {
     private final AppProductRepository productRepository;
     private final AppProductVariantRepository productVariantRepository;
     private final ProductInventoryService productInventoryService;
+    private final AppPosOrderMapper orderMapper;
 
     @Transactional
-    public AppPosOrder saveOrder(String uuid, SaveOrderRequest request) throws ServiceException {
+    public AppPosOrderResponse saveOrder(String uuid, SaveOrderRequest request) throws ServiceException {
 
         if (request.getItems() == null || request.getItems().isEmpty()) {
             throw new ServiceException(HttpStatus.BAD_REQUEST.value(), "Please add items to the order.");
@@ -54,11 +58,11 @@ public class PosOrderService {
         for (SaveOrderItemRequest itemRequest : request.getItems()) {
 
             if (itemRequest.getQuantity() == null || itemRequest.getQuantity() <= 0) {
-                throw new IllegalArgumentException("Item quantity must be greater than zero.");
+                throw new ServiceException(HttpStatus.BAD_REQUEST.value(), "Item quantity must be greater than zero.");
             }
 
             AppProduct product = productRepository.findById(itemRequest.getProductId())
-                    .orElseThrow(() -> new IllegalArgumentException(
+                    .orElseThrow(() -> new ServiceException(HttpStatus.BAD_REQUEST.value(),
                             "Product not found: " + itemRequest.getProductId()
                     ));
 
@@ -82,7 +86,6 @@ public class PosOrderService {
             );
 
             AppPosOrderItem orderItem = new AppPosOrderItem();
-
             orderItem.setProduct(product);
             orderItem.setProductVariant(variant);
             orderItem.setName(product.getProductName());
@@ -104,12 +107,54 @@ public class PosOrderService {
 
         savedOrder.setOrderNo(savedOrder.getId());
 
-        return orderPosRepository.save(savedOrder);
+        return orderMapper.toResponse(savedOrder);
     }
 
     @Transactional(readOnly = true)
-    public List<AppPosOrder> getOrders(String branchCode) {
-        return orderPosRepository.findByBranch_BranchCodeOrderByCreatedAtDesc(branchCode);
+    public List<AppPosOrderResponse> getOrders(String branchCode) {
+        List<AppPosOrder> orders = orderPosRepository.findByBranch_BranchCodeAndStatusOrderByCreatedAtDesc(branchCode, OrderStatus.PENDING);
+        return orderMapper.toResponseList(orders);
+    }
+
+    @Transactional(readOnly = true)
+    public AppPosOrderResponse getOrderById(Long orderId, String branchCode)
+            throws ServiceException {
+
+        AppPosOrder order = orderPosRepository
+                .findByIdAndBranch_BranchCode(orderId, branchCode)
+                .orElseThrow(() ->
+                        new ServiceException("Order not found.")
+                );
+
+        return AppPosOrderResponse.builder()
+                .id(order.getId())
+                .orderNo(order.getOrderNo())
+                .branchId(order.getBranch().getBranchId())
+                .customerName(order.getCustomerName())
+                .customerContact(order.getCustomerContact())
+                .tableNumber(order.getTableNumber())
+                .subtotal(order.getSubtotal())
+                .discount(order.getDiscount())
+                .total(order.getTotal())
+                .orderRemarks(order.getOrderRemarks())
+                .status(order.getStatus())
+                .items(order.getItems().stream()
+                        .map(item -> AppPosOrderItemResponse.builder()
+                                .id(item.getId())
+                                .name(item.getProduct().getProductName())
+                                .variantName(item.getVariantName())
+                                .quantity(item.getQuantity())
+                                .unitPrice(item.getUnitPrice())
+                                .total(item.getTotal())
+                                .productId(item.getProduct().getId())
+                                .productVariantId(
+                                        item.getProductVariant() != null
+                                                ? item.getProductVariant().getId()
+                                                : null
+                                )
+                                .build())
+                        .toList())
+                .build();
     }
 
 }

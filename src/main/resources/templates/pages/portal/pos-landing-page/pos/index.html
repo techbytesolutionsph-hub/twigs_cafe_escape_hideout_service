@@ -1288,6 +1288,7 @@
         <th:block th:insert="~{fragments/common/html-fragment-common-js-scripts :: login-common-js}"></th:block>
         <script th:src="@{/js/pages/portal/pos-landing-page/pos/tteh-point-of-sale-terminal-scripts.js}" type="text/javascript"></script>
         <script>
+
             /* =========== ORDERS VIEW ========== */
             const $ordersView = $('#ordersView');
             const $closeOrders = $('#closeOrders');
@@ -1308,7 +1309,6 @@
 
             /* =========== API CONFIGURATION ========== */
             const ORDERS_API = '/api/v1/pos/get-orders';
-            const SAVE_ORDER_API = '/api/v1/pos/save-order';
 
             /* =========== HELPERS ========== */
             function escapeOrderHtml(value) {
@@ -1358,15 +1358,12 @@
             }
 
             function showOrdersMessage(message) {
-                if (typeof showToast === 'function') {
-                    showToast(message);
-                } else {
-                    alert(message);
-                }
+                console.log(message);
             }
 
             /* =========== SHOW / HIDE ORDERS ========== */
             function showOrdersView(show) {
+
                 $ordersView.prop('hidden', !show);
                 $mainContent.toggleClass('show-orders', show);
 
@@ -1381,6 +1378,7 @@
 
             /* =========== BOTTOM NAVIGATION ========== */
             $navButtons.on('click', function () {
+
                 const nav = $(this).data('nav');
 
                 if (nav === 'Orders') {
@@ -1406,27 +1404,33 @@
                 if (ordersLoading) return;
 
                 ordersLoading = true;
+
+                $ordersEmptyState.prop('hidden', true);
+
                 $ordersTableBody.html(`
-                        <tr>
-                            <td colspan="7" style="text-align:center;padding:40px;">
-                                <i class="fa-solid fa-spinner fa-spin"></i>
-                                Loading orders...
-                            </td>
-                        </tr>
-                    `);
+        <tr>
+            <td colspan="7" style="text-align:center;padding:40px;">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Loading orders...
+            </td>
+        </tr>
+    `);
 
                 $.ajax({
                     url: ORDERS_API,
                     type: 'GET',
                     data: {
-                        branchCode: $("#branchCode").val()
+                        branchCode: $('#branchCode').val(),
+                        status: $orderStatusFilter.val()
                     },
                     dataType: 'json',
+
                     success: function (response) {
 
                         if (!Array.isArray(response)) {
                             orders = [];
                             renderOrders();
+
                             showOrdersMessage('Unable to retrieve orders.');
                             return;
                         }
@@ -1436,8 +1440,11 @@
                     },
 
                     error: function (xhr) {
+
                         orders = [];
+
                         renderOrders();
+
                         console.error(
                             'GET ORDERS ERROR:',
                             xhr.responseJSON || xhr.responseText
@@ -1449,19 +1456,18 @@
                     },
 
                     complete: function () {
-
                         ordersLoading = false;
-
                     }
-
                 });
-
             }
 
             /* =========== RENDER ORDERS ========== */
             function renderOrders() {
+
                 const searchValue = $orderSearch.val().trim().toLowerCase();
+
                 const filteredOrders = orders.filter(order => {
+
                     const searchText = [
                         order.orderNo,
                         order.customerName,
@@ -1475,107 +1481,132 @@
                 });
 
                 if (!filteredOrders.length) {
+
                     $ordersTableBody.empty();
                     $ordersEmptyState.prop('hidden', false);
+
                     return;
                 }
 
                 $ordersEmptyState.prop('hidden', true);
 
                 const html = filteredOrders.map(order => {
-                    const itemCount = Number(
-                        order.itemCount ?? order.items?.length ?? 0
-                    );
+
+                    const orderId = order.id ?? order.orderId;
 
                     const items = order.items || [];
+
+                    const itemCount = Number(
+                        order.itemCount ?? items.length
+                    );
+
                     const detailsHtml = items.map(item => {
+
                         const quantity = Number(item.quantity) || 0;
                         const unitPrice = Number(item.unitPrice) || 0;
+
                         const total = Number(
                             item.total ?? quantity * unitPrice
                         );
 
                         const itemName = escapeOrderHtml(item.name);
                         const variantName = escapeOrderHtml(item.variantName);
+
                         return `
-                            <tr>
-                                <td>
-                                    ${itemName}
-                                    ${variantName ? `<small> (${variantName})</small>` : ''}
-                                </td>
-                                <td>${quantity}</td>
-                                <td>${formatOrderCurrency(unitPrice)}</td>
-                                <td>${formatOrderCurrency(total)}</td>
-                            </tr>
-                        `;
+                <tr>
+                    <td>
+                        ${itemName}
+                        ${variantName
+                            ? `<small> (${variantName})</small>`
+                            : ''}
+                    </td>
+                    <td>${quantity}</td>
+                    <td>${formatOrderCurrency(unitPrice)}</td>
+                    <td>${formatOrderCurrency(total)}</td>
+                </tr>
+            `;
+
                     }).join('');
 
                     const statusClass = getOrderStatusClass(order.status);
 
                     return `
-                        <tr class="order-row"
-                            data-order-id="${escapeOrderHtml(order.orderId)}"
-                            data-status="${escapeOrderHtml(order.status)}"
-                            title="Click to load this order into POS">
+            <tr class="order-row"
+                data-order-id="${escapeOrderHtml(orderId)}"
+                data-status="${escapeOrderHtml(order.status)}"
+                title="Click to load this order into POS">
 
-                            <td>
-                                <strong>#${escapeOrderHtml(order.orderNo)}</strong>
-                            </td>
+                <td>
+                    <strong>#${escapeOrderHtml(order.orderNo)}</strong>
+                </td>
 
-                            <td>${escapeOrderHtml(formatOrderDate(order.createdAt))}</td>
+                <td>
+                    ${escapeOrderHtml(formatOrderDate(order.createdAt))}
+                </td>
 
-                            <td>${escapeOrderHtml(
-                                    order.tableNumber || order.customerName || '-'
-                                )}</td>
+                <td>
+                    ${escapeOrderHtml(
+                        order.tableNumber || order.customerName || '-'
+                    )}
+                </td>
 
-                            <td>
-                                <span class="order-status ${statusClass}">
-                                    ${escapeOrderHtml(formatOrderStatus(order.status))}
-                                </span>
-                            </td>
+                <td>
+                    <span class="order-status ${statusClass}">
+                        ${escapeOrderHtml(
+                        formatOrderStatus(order.status)
+                    )}
+                    </span>
+                </td>
 
-                            <td>
-                                <button type="button"
-                                        class="order-items-toggle"
-                                        aria-expanded="false">
-                                    ${itemCount} ${itemCount === 1 ? 'item' : 'items'}
-                                    <i class="fa-solid fa-chevron-down"></i>
-                                </button>
-                            </td>
+                <td>
+                    <button type="button"
+                            class="order-items-toggle"
+                            aria-expanded="false">
 
-                            <td class="order-total">
-                                ${formatOrderCurrency(order.total)}
-                            </td>
+                        ${itemCount}
+                        ${itemCount === 1 ? 'item' : 'items'}
 
-                            <td>
-                                <button type="button"
-                                        class="order-cancel-btn"
-                                        data-order-id="${escapeOrderHtml(order.orderId)}">
-                                    Cancel
-                                </button>
-                            </td>
-                        </tr>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </td>
 
-                        <tr class="order-items-row" hidden>
-                            <td colspan="7">
-                                <div class="order-items-details">
-                                    <table class="order-items-table">
-                                        <thead>
-                                            <tr>
-                                                <th>NAME</th>
-                                                <th>QTY</th>
-                                                <th>PRICE</th>
-                                                <th>TOTAL</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            ${detailsHtml}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </td>
-                        </tr>
-                    `;
+                <td class="order-total">
+                    ${formatOrderCurrency(order.total)}
+                </td>
+
+                <td>
+                    <button type="button"
+                            class="order-cancel-btn"
+                            data-order-id="${escapeOrderHtml(orderId)}">
+                        Cancel
+                    </button>
+                </td>
+            </tr>
+
+            <tr class="order-items-row" hidden>
+                <td colspan="7">
+                    <div class="order-items-details">
+
+                        <table class="order-items-table">
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>QTY</th>
+                                    <th>PRICE</th>
+                                    <th>TOTAL</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                ${detailsHtml}
+                            </tbody>
+                        </table>
+
+                    </div>
+                </td>
+            </tr>
+        `;
+
                 }).join('');
 
                 $ordersTableBody.html(html);
@@ -1593,28 +1624,35 @@
 
             /* =========== RESET FILTERS ========== */
             $resetOrders.on('click', function () {
+
                 $orderSearch.val('');
                 $orderStatusFilter.val('PENDING');
+
                 loadOrders();
             });
 
             /* =========== EXPAND / COLLAPSE ORDER ITEMS ========== */
-            $ordersTableBody.on('click', '.order-items-toggle', function (event) {
-                event.stopPropagation();
+            $ordersTableBody.on(
+                'click',
+                '.order-items-toggle',
+                function (event) {
 
-                const $toggle = $(this);
-                const $row = $toggle.closest('.order-row');
-                const $detailsRow = $row.next('.order-items-row');
+                    event.stopPropagation();
 
-                if (!$detailsRow.length) return;
+                    const $toggle = $(this);
+                    const $row = $toggle.closest('.order-row');
+                    const $detailsRow = $row.next('.order-items-row');
 
-                const expanded = $toggle.attr('aria-expanded') === 'true';
+                    if (!$detailsRow.length) return;
 
-                $detailsRow.prop('hidden', expanded);
+                    const expanded = $toggle.attr('aria-expanded') === 'true';
 
-                $toggle.toggleClass('expanded', !expanded)
-                    .attr('aria-expanded', String(!expanded));
-            });
+                    $detailsRow.prop('hidden', expanded);
+
+                    $toggle.toggleClass('expanded', !expanded)
+                        .attr('aria-expanded', String(!expanded));
+                }
+            );
 
             /* =========== SELECT ORDER / LOAD INTO POS ========== */
             $ordersTableBody.on('click', '.order-row', function (event) {
@@ -1629,77 +1667,84 @@
             });
 
             /* =========== GET PENDING ORDER DETAILS ========== */
+
             function loadPendingOrder(orderId) {
 
                 $.ajax({
                     url: `${ORDERS_API}/${encodeURIComponent(orderId)}`,
                     type: 'GET',
+                    data: {
+                        branchCode: $("#branchCode").val()
+                    },
                     dataType: 'json',
-                    success: function (response) {
 
-                        if (!response || response.success !== true) {
+                    success: function(response) {
+
+                        const order = response?.data?.order ||
+                            response?.data ||
+                            response;
+
+                        if (
+                            !order ||
+                            !Array.isArray(order.items)
+                        ) {
+                            console.error("INVALID ORDER RESPONSE:", response);
+
                             showOrdersMessage(
-                                response?.message || 'Unable to retrieve order details.'
+                                'Invalid order details received.'
                             );
+
                             return;
                         }
 
-                        const order = response.data?.order || response.data;
+                        if (String(order.status).toUpperCase() !== 'PENDING') {
 
-                        if (!order || !Array.isArray(order.items)) {
-                            showOrdersMessage('Invalid order details received.');
+                            showOrdersMessage(
+                                'Only pending orders can be loaded into POS.'
+                            );
+
                             return;
                         }
 
-                        if (order.status !== 'PENDING') {
-                            showOrdersMessage('Only pending orders can be loaded into POS.');
-                            return;
-                        }
-
-                        /* =========== RESTORE EXISTING ORDER REFERENCE ========== */
+                        /* RESTORE EXISTING ORDER REFERENCE */
                         window.currentOrderId = order.id ?? order.orderId;
                         window.currentOrderNo = order.orderNo;
 
-                        /* =========== POPULATE EXISTING POS CART ========== */
-                        cart = order.items.map(item => {
+                        /* LOAD ITEMS INTO EXISTING POS CART */
+                        if (
+                            typeof window.loadOrderIntoPos !== 'function' ||
+                            !window.loadOrderIntoPos(order)
+                        ) {
 
-                            const variant = item.variantName || '';
+                            showOrdersMessage(
+                                'Unable to load order items into POS.'
+                            );
 
-                            return {
-                                key: `${item.productId}-${variant}`,
-                                productId: item.productId,
-                                name: item.name,
-                                variant: variant,
-                                price: Number(item.unitPrice) || 0,
-                                quantity: Number(item.quantity) || 0
-                            };
-
-                        });
-
-                        /* REFRESH EXISTING POS UI */
-
-                        // renderCart();
+                            return;
+                        }
 
                         /* CLOSE ORDERS VIEW */
-
                         showOrdersView(false);
+
                         showOrdersMessage(
                             `Order #${order.orderNo} loaded successfully.`
                         );
                     },
-                    error: function (xhr) {
 
-                        console.error(
-                            'LOAD PENDING ORDER ERROR:',
-                            xhr.responseJSON || xhr.responseText
-                        );
+                    error: function(xhr, status, error) {
 
-                        showOrdersMessage(
-                            xhr.responseJSON?.message || 'Failed to load pending order.'
-                        );
+                        console.error("LOAD PENDING ORDER ERROR");
+                        console.error("HTTP Status:", xhr.status);
+                        console.error("Status Text:", status);
+                        console.error("Error:", error);
+                        console.error("Response Text:", xhr.responseText);
+                        console.error("Response JSON:", xhr.responseJSON);
+
+                        showOrdersMessage("Failed to load pending order.");
                     }
                 });
             }
+
         </script>
     </body>
 </html>
