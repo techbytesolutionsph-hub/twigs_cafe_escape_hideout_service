@@ -1,10 +1,8 @@
-
 <!--
    Template Name: The Twigs - Escape & Hideout Portal Website
    Version: 1.0.0
    Author: Glenn Mark Anduiza
 -->
-
 <th:block th:fragment="transaction-view-main">
     <section class="transactions-view" id="transactionsView" hidden>
         <!-- HEADER -->
@@ -82,4 +80,226 @@
             </div>
         </div>
     </section>
+
+    <!-- TRANSACTION DETAILS VIEW -->
+    <section class="transaction-details-view" id="transactionDetailsView" hidden>
+        <div class="transaction-details-container">
+
+            <div class="transaction-details-header">
+                <div class="transaction-details-heading">
+                    <span class="transaction-details-label">SALE DETAILS</span>
+                    <div class="transaction-details-title-row">
+                        <h1 id="transactionDetailsTitle">Transaction #0</h1>
+                        <span class="transaction-details-status" id="transactionDetailsStatus">
+                        Complete
+                    </span>
+                    </div>
+                </div>
+
+                <button type="button"
+                        class="transaction-details-close-btn"
+                        id="closeTransactionDetails"
+                        aria-label="Close Transaction Details">
+
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="transaction-details-content">
+                <div class="transaction-details-items-card">
+                    <div class="transaction-details-table-wrapper">
+                        <table class="transaction-details-table">
+                            <thead>
+                            <tr>
+                                <th>NAME</th>
+                                <th>QTY</th>
+                                <th>PRICE</th>
+                                <th>TOTAL</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="transactionDetailsItemsBody">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="transaction-details-no-items" id="transactionDetailsNoItems" hidden>
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>No transaction items found.</span>
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT: DETAILS -->
+                <div class="transaction-details-sidebar">
+                    <div class="transaction-details-card transaction-total-card">
+                        <span class="transaction-card-label">TOTAL</span>
+                        <div class="transaction-total-row">
+                            <span>Gross</span>
+                            <strong id="transactionDetailsGross">₱0.00</strong>
+                        </div>
+
+                        <div class="transaction-total-row">
+                            <span>Discount</span>
+                            <strong id="transactionDetailsDiscount">-₱0.00</strong>
+                        </div>
+
+                        <div class="transaction-total-row">
+                            <span>VAT</span>
+                            <strong id="transactionDetailsVat">₱0.00</strong>
+                        </div>
+
+                        <div class="transaction-total-divider"></div>
+
+                        <div class="transaction-total-row transaction-final-total">
+                            <span>Final Total</span>
+                            <strong id="transactionDetailsFinalTotal">₱0.00</strong>
+                        </div>
+
+                        <div class="transaction-details-actions">
+                            <button type="button"
+                                    class="transaction-void-btn"
+                                    id="voidTransactionBtn">
+                                Void
+                            </button>
+
+                            <button type="button"
+                                    class="transaction-return-btn"
+                                    id="returnTransactionBtn">
+                                Return
+                            </button>
+                        </div>
+
+                        <button type="button"
+                                class="transaction-reprint-btn"
+                                id="reprintTransactionReceiptBtn">
+                            <i class="fa-solid fa-print"></i>
+                            Reprint Receipt
+                        </button>
+                    </div>
+
+                    <!-- CUSTOMER -->
+                    <div class="transaction-details-card transaction-customer-card">
+                        <div class="transaction-customer-column">
+                            <span class="transaction-card-label">CUSTOMER</span>
+                            <strong id="transactionDetailsCustomer">Walk-in Customer</strong>
+                        </div>
+
+                        <div class="transaction-customer-column">
+                            <span class="transaction-card-label">PHONE NUMBER</span>
+                            <strong id="transactionDetailsPhone">N/A</strong>
+                        </div>
+                    </div>
+
+                    <!-- ORDER INFORMATION -->
+                    <div class="transaction-details-card transaction-order-info-card">
+                        <span class="transaction-card-label">ORDER INFO</span>
+                        <div class="transaction-info-group">
+                            <span>Time</span>
+                            <strong id="transactionDetailsDate">-</strong>
+                        </div>
+
+                        <div class="transaction-info-group">
+                            <span>Branch</span>
+                            <strong id="transactionDetailsBranch">-</strong>
+                        </div>
+
+                        <div class="transaction-info-group">
+                            <span>Invoice</span>
+                            <div class="transaction-invoice-row">
+                                <strong id="transactionDetailsInvoice">-</strong>
+
+                                <button type="button"
+                                        id="copyTransactionInvoice"
+                                        class="transaction-copy-btn"
+                                        title="Copy Invoice Number">
+
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="transaction-info-group">
+                            <span>Payment method</span>
+                            <strong id="transactionDetailsPaymentMethod">-</strong>
+                        </div>
+
+                        <div class="transaction-info-group">
+                            <span>Sold by</span>
+                            <strong id="transactionDetailsCashier">-</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSACTION RETURN MODAL -->
+    <div class="transaction-return-modal" id="transactionReturnModal" hidden>
+        <div class="transaction-return-backdrop" id="transactionReturnBackdrop"></div>
+        <div class="transaction-return-dialog">
+            <!-- HEADER -->
+            <div class="transaction-return-header">
+                <h2>Return</h2>
+
+                <button type="button"
+                        class="transaction-return-close"
+                        id="closeTransactionReturn"
+                        aria-label="Close Return Modal">
+
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- RETURN ITEMS -->
+            <div class="transaction-return-items">
+                <div class="transaction-return-items-header">
+                    <span>ITEM</span>
+                    <span>QTY</span>
+                    <span>SELLABLE</span>
+                </div>
+                <div id="transactionReturnItemsBody"></div>
+            </div>
+
+            <!-- REFUNDABLE AMOUNT -->
+            <div class="transaction-refundable-summary">
+                <span>Refundable amount</span>
+                <strong id="transactionRefundableAmount">₱0.00</strong>
+            </div>
+
+            <!-- REFUND METHOD -->
+            <div class="transaction-return-field">
+                <label for="transactionRefundMethod">Refund method</label>
+                <select id="transactionRefundMethod">
+                    <option value="CASH">Cash</option>
+                    <option value="E_WALLET">E-Wallet</option>
+                    <option value="BANK_TRANSFER">Bank Transfer</option>
+                </select>
+
+            </div>
+
+            <!-- REASON -->
+            <div class="transaction-return-field">
+
+                <label for="transactionReturnReason">
+                    Reason <span>*</span>
+                </label>
+
+                <textarea
+                        id="transactionReturnReason"
+                        placeholder="Why is this sale being returned?"
+                        rows="3"
+                        required></textarea>
+            </div>
+
+            <!-- ACTION -->
+            <button type="button"
+                    class="transaction-complete-return-btn"
+                    id="completeTransactionReturn">
+                Complete Return
+            </button>
+        </div>
+    </div>
 </th:block>

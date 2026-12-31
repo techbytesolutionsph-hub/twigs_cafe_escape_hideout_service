@@ -21,6 +21,7 @@ public class TransactionRequest {
 
     private String branchCode;
     private Long customerId;
+    private String cashierFullName;
     private LocalDateTime transactionDate;
     private PaymentMethod paymentMethod;
 

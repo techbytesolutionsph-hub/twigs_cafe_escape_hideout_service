@@ -4348,10 +4348,102 @@ body {
     hue-rotate(95deg) brightness(85%);
 }
 
+/* THE TWIGS - POS FLATPICKR */
+.flatpickr-calendar {
+    width: 290px !important;
+    min-height: 300px !important;
+    background: #f3f7f1 !important;
+    border: 1px solid #d8e5d8 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 30px rgba(16, 47, 34, 0.13) !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
 
-/* ========================================
-   THE TWIGS CUSTOM CALENDAR
-======================================== */
+.flatpickr-months {
+    height: 44px !important;
+    border-radius: 14px 14px 0 0 !important;
+}
+
+.flatpickr-current-month,
+.flatpickr-current-month input.cur-year,
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+    color: #102f22 !important;
+    font-size: 14px;
+    font-weight: 700 !important;
+}
+
+.flatpickr-prev-month,
+.flatpickr-next-month {
+    fill: #14583e !important;
+}
+
+.flatpickr-weekdays {
+    height: 32px !important;
+}
+
+.flatpickr-weekday {
+    color: #52745d !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+}
+
+.flatpickr-innerContainer,
+.flatpickr-rContainer,
+.flatpickr-days,
+.flatpickr-day {
+    background: #ffffff !important;
+}
+
+.flatpickr-days {
+    width: 100% !important;
+}
+
+.dayContainer {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+}
+
+.flatpickr-day {
+    max-width: 36px !important;
+    height: 34px !important;
+    line-height: 32px !important;
+    color: #294b36 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    border-radius: 9px !important;
+}
+
+.flatpickr-day:hover {
+    background: #dcebdd !important;
+    border-color: #dcebdd !important;
+}
+
+.flatpickr-day.today {
+    border: 1px solid #237653 !important;
+    color: #14583e !important;
+    font-weight: 700 !important;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+    background: #237653 !important;
+    border-color: #237653 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.flatpickr-day.disabled,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: #b5c3b6 !important;
+}
+
+.flatpickr-innerContainer {
+    padding: 6px 8px 10px !important;
+}
+
 /* BUTTONS */
 .transactions-search-btn,
 .transactions-reset-btn {
@@ -4386,4 +4478,905 @@ body {
     .transactions-table {
         min-width: 650px;
     }
+}
+
+/* ========================================
+            *       TRANSACTION DETAILS VIEW
+            *======================================== */
+.transaction-details-view {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background: #f8f5e9;
+    color: #102f22;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.transaction-details-view[hidden] {
+    display: none !important;
+}
+
+.transaction-details-container {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 28px 24px 40px;
+}
+
+/* ========================================
+*                 HEADER
+*======================================== */
+.transaction-details-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.transaction-details-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.transaction-details-label {
+    color: #829187;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.transaction-details-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.transaction-details-title-row h1 {
+    margin: 0;
+    color: #102f22;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.transaction-details-status {
+    padding: 5px 11px;
+    border-radius: 7px;
+    background: #dff1e7;
+    color: #237653;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.transaction-details-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #102f22;
+    font-size: 25px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.transaction-details-close-btn:hover {
+    background: #dff1e7;
+}
+
+/* ========================================
+*                CONTENT
+*======================================== */
+.transaction-details-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(300px, 1fr);
+    align-items: stretch;
+    gap: 14px;
+}
+
+/* ========================================
+*              ITEMS SECTION
+*======================================== */
+.transaction-details-items-card {
+    min-width: 0;
+    min-height: 650px;
+    overflow: hidden;
+    border: 1px solid #e2e8df;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.transaction-details-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.transaction-details-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.transaction-details-table thead {
+    background: #f4f7f1;
+}
+
+.transaction-details-table th {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8df;
+    color: #829187;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.transaction-details-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf0e9;
+    color: #647269;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.transaction-details-table td:first-child {
+    color: #102f22;
+    font-weight: 700;
+}
+
+.transaction-details-table th:nth-child(2),
+.transaction-details-table td:nth-child(2) {
+    text-align: center;
+}
+
+.transaction-details-table th:nth-child(n+3),
+.transaction-details-table td:nth-child(n+3) {
+    text-align: right;
+}
+
+.transaction-details-table td:last-child {
+    color: #102f22;
+    font-weight: 700;
+}
+
+.transaction-details-no-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 250px;
+    color: #829187;
+    font-size: 13px;
+}
+
+.transaction-details-no-items i {
+    color: #237653;
+    font-size: 28px;
+}
+
+/* ========================================
+*              RIGHT SIDEBAR
+*======================================== */
+.transaction-details-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.transaction-details-card {
+    padding: 15px;
+    border: 1px solid #e2e8df;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.transaction-card-label {
+    display: block;
+    margin-bottom: 13px;
+    color: #829187;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+/* ========================================
+*                TOTALS
+*======================================== */
+.transaction-total-card {
+    padding: 15px;
+}
+
+.transaction-total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: #68776d;
+    font-size: 14px;
+}
+
+.transaction-total-row strong {
+    color: #102f22;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.transaction-total-divider {
+    height: 1px;
+    margin: 17px 0;
+    background: #e6ebe3;
+}
+
+.transaction-total-row.transaction-final-total {
+    margin-bottom: 20px;
+    color: #102f22;
+    font-weight: 700;
+}
+
+.transaction-total-row.transaction-final-total strong {
+    color: #14583e;
+    font-size: 17px;
+}
+
+.transaction-details-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.transaction-details-actions button {
+    height: 42px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.transaction-details-actions button:hover {
+    filter: brightness(0.96);
+}
+
+.transaction-details-actions button:active {
+    transform: scale(0.98);
+}
+
+.transaction-void-btn {
+    background: #dc4b4b;
+    color: #ffffff;
+}
+
+.transaction-return-btn {
+    background: #e9c75b;
+    color: #102f22;
+}
+
+.transaction-reprint-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    height: 43px;
+    border: 1px solid #d8e2d8;
+    border-radius: 9px;
+    background: #f4f7f1;
+    color: #14583e;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.transaction-reprint-btn:hover {
+    background: #dff1e7;
+}
+
+
+/* ========================================
+*                CUSTOMER
+*======================================== */
+.transaction-customer-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.transaction-customer-column {
+    min-width: 0;
+}
+
+.transaction-customer-column .transaction-card-label {
+    margin-bottom: 9px;
+    white-space: nowrap;
+}
+
+.transaction-customer-column strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #102f22;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* ========================================
+*              ORDER INFO
+*======================================== */
+.transaction-order-info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.transaction-order-info-card > .transaction-card-label {
+    margin-bottom: -2px;
+}
+
+.transaction-info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.transaction-info-group > span {
+    color: #829187;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.transaction-info-group > strong {
+    color: #102f22;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.transaction-invoice-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.transaction-invoice-row strong {
+    overflow-wrap: anywhere;
+    color: #102f22;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.transaction-copy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #829187;
+    cursor: pointer;
+}
+
+.transaction-copy-btn:hover {
+    background: #dff1e7;
+    color: #14583e;
+}
+
+
+/* ========================================
+*              RESPONSIVE
+*======================================== */
+@media (max-width: 900px) {
+
+    .transaction-details-container {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .transaction-details-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .transaction-details-items-card {
+        min-height: 300px;
+    }
+
+    .transaction-details-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    .transaction-total-card {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .transaction-details-container {
+        padding: 16px 12px 30px;
+    }
+
+    .transaction-details-title-row h1 {
+        font-size: 23px;
+    }
+
+    .transaction-details-sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .transaction-details-table {
+        min-width: 570px;
+    }
+}
+
+/* ========================================
+*          TRANSACTION RETURN MODAL
+*======================================== */
+.transaction-return-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.transaction-return-modal[hidden] {
+    display: none !important;
+}
+
+.transaction-return-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(16, 47, 34, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.transaction-return-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    border: 1px solid #dce7dc;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(16, 47, 34, 0.2);
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* ========================================
+*                 HEADER
+*======================================== */
+.transaction-return-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.transaction-return-header h2 {
+    margin: 0;
+    color: #102f22;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.transaction-return-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #102f22;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.transaction-return-close:hover {
+    background: #dff1e7;
+}
+
+/* ========================================
+*              RETURN ITEMS
+*======================================== */
+.transaction-return-items {
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid #e0e8df;
+    border-radius: 11px;
+    background: #ffffff;
+}
+
+.transaction-return-items-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px 130px;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border-bottom: 1px solid #e0e8df;
+    background: #f4f7f1;
+    color: #829187;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.transaction-return-items-header span:nth-child(2),
+.transaction-return-items-header span:nth-child(3) {
+    text-align: center;
+}
+
+.transaction-return-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px 130px;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border-bottom: 1px solid #edf0e9;
+}
+
+.transaction-return-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-return-item-info {
+    min-width: 0;
+}
+
+.transaction-return-item-name {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #102f22;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.transaction-return-item-quantity {
+    display: block;
+    margin-top: 3px;
+    color: #829187;
+    font-size: 12px;
+}
+
+
+/* ========================================
+*             QUANTITY CONTROL
+*======================================== */
+.transaction-return-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 37px;
+    padding: 2px 5px;
+    border: 1px solid #dce5dc;
+    border-radius: 9px;
+    background: #f8f5e9;
+}
+
+.transaction-return-quantity button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 29px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #14583e;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.transaction-return-quantity button:hover:not(:disabled) {
+    background: #dff1e7;
+}
+
+.transaction-return-quantity button:disabled {
+    color: #c4cec5;
+    cursor: not-allowed;
+}
+
+.transaction-return-quantity strong {
+    min-width: 22px;
+    color: #102f22;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* ========================================
+*              SELLABLE SELECTION
+*======================================== */
+.transaction-return-sellable {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.transaction-return-sellable button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: 1;
+    min-height: 35px;
+    padding: 6px 8px;
+    border: 1px solid #dce5dc;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #829187;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.transaction-return-sellable button i {
+    font-size: 11px;
+}
+
+.transaction-return-sellable button:hover {
+    background: #f4f7f1;
+    border-color: #b8cdbd;
+}
+
+.transaction-return-sellable button.sellable-yes.active {
+    background: #dff1e7;
+    border-color: #237653;
+    color: #14583e;
+}
+
+.transaction-return-sellable button.sellable-no.active {
+    background: #fce8e6;
+    border-color: #dc7770;
+    color: #b33b35;
+}
+
+/* ========================================
+*           REFUNDABLE SUMMARY
+*======================================== */
+.transaction-refundable-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #f0f5ed;
+}
+
+.transaction-refundable-summary span {
+    color: #68776d;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.transaction-refundable-summary strong {
+    color: #14583e;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+*              FORM FIELDS
+*======================================== */
+.transaction-return-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.transaction-return-field label {
+    color: #68776d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.transaction-return-field label span {
+    color: #dc4b4b;
+}
+
+.transaction-return-field select,
+.transaction-return-field textarea {
+    width: 100%;
+    border: 1px solid #dce5dc;
+    border-radius: 10px;
+    outline: none;
+    background: #f8f5e9;
+    color: #102f22;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-return-field select {
+    max-width: 220px;
+    height: 44px;
+    padding: 0 14px;
+    cursor: pointer;
+}
+
+.transaction-return-field textarea {
+    min-height: 82px;
+    padding: 11px 13px;
+    resize: vertical;
+}
+
+.transaction-return-field textarea::placeholder {
+    color: #9ba69c;
+}
+
+.transaction-return-field select:focus,
+.transaction-return-field textarea:focus {
+    border-color: #237653;
+    box-shadow: 0 0 0 3px rgba(35, 118, 83, 0.1);
+}
+
+
+/* ========================================
+*            COMPLETE RETURN
+*======================================== */
+.transaction-complete-return-btn {
+    width: 100%;
+    height: 48px;
+    margin-top: 2px;
+    border: none;
+    border-radius: 10px;
+    background: #14583e;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.transaction-complete-return-btn:hover {
+    background: #237653;
+}
+
+.transaction-complete-return-btn:active {
+    transform: scale(0.99);
+}
+
+/* ========================================
+   TRANSACTION RETURN MODAL - SCROLLBAR
+======================================== */
+
+.transaction-return-modal {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #237653 #edf2ed;
+    overscroll-behavior: contain;
+}
+
+.transaction-return-modal::-webkit-scrollbar {
+    width: 7px;
+}
+
+.transaction-return-modal::-webkit-scrollbar-track {
+    background: #edf2ed;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.transaction-return-modal::-webkit-scrollbar-thumb {
+    background: #9bb9a5;
+    border: 1px solid #edf2ed;
+    border-radius: 10px;
+}
+
+.transaction-return-modal::-webkit-scrollbar-thumb:hover {
+    background: #237653;
+}
+
+/* Prevent horizontal scrolling */
+.transaction-return-modal::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* ========================================
+*              RESPONSIVE
+*======================================== */
+@media (max-width: 600px) {
+
+    .transaction-return-dialog {
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .transaction-return-items-header,
+    .transaction-return-item {
+        grid-template-columns: minmax(0, 1fr) 90px 100px;
+        gap: 6px;
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .transaction-return-item-name {
+        font-size: 13px;
+    }
+
+    .transaction-return-item-quantity {
+        font-size: 11px;
+    }
+
+    .transaction-return-quantity {
+        height: 35px;
+        padding: 2px;
+    }
+
+    .transaction-return-quantity button {
+        width: 23px;
+    }
+
+    .transaction-return-sellable {
+        height: 35px;
+    }
+
+    .transaction-return-sellable button {
+        height: 27px;
+        font-size: 11px;
+    }
+
+    .transaction-refundable-summary {
+        padding: 12px;
+    }
+
+    .transaction-refundable-summary span {
+        font-size: 12px;
+    }
+
+    .transaction-refundable-summary strong {
+        font-size: 15px;
+    }
+}
+
+/* Force hidden elements to remain hidden */
+.transaction-details-no-items[hidden] {
+    display: none !important;
 }

@@ -1,10 +1,8 @@
-
 <!--
    Template Name: The Twigs - Escape & Hideout Portal Website
    Version: 1.0.0
    Author: Glenn Mark Anduiza
 -->
-
 <th:block th:fragment="pos-view-main">
     <!-- POS VIEW - START -->
     <aside class="category-panel">
@@ -17,6 +15,7 @@
 
     <section class="products-area">
         <input type="hidden" id="branchCode" name="branchCode" th:value="${#authentication.principal.branch.branchCode}">
+        <input type="hidden" id="cashierFullName" name="cashierFullName" th:value="${#authentication.principal.staffFullName}">
 
         <div class="products-heading">
             <h1>Our Menu</h1>

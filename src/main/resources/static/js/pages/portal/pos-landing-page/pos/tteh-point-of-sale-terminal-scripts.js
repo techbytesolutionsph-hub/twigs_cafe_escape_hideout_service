@@ -786,6 +786,7 @@ $(document).ready(function () {
             paymentMethod: transaction.paymentMethod,
             deviceDetails: transaction.deviceDetails,
             orderId: transaction.orderId,
+            cashierFullName: transaction.cashierFullName,
             items: transaction.items.map((item) => {
 
                 let taxType = normalizeTaxType(item.taxType);
@@ -1401,7 +1402,7 @@ $(document).ready(function () {
 
         renderPaymentSummary();
 
-        showInfoPopup("Info", "Discount applied successfully.");
+        // showInfoPopup("Info", "Discount applied successfully.");
     });
 
     /* =========== REMOVE DISCOUNT ========== */
@@ -1453,6 +1454,7 @@ $(document).ready(function () {
             customerId: $("#customerId").val()
                 ? Number($("#customerId").val())
                 : null,
+            cashierFullName: $("#cashierFullName").val(),
             deviceDetails: getDeviceDetails(),
             transactionDate: new Date().toLocaleString("sv-SE", {timeZone: "Asia/Manila"}).replace(" ", "T"),
             paymentMethod: selectedPaymentMethod,
@@ -1582,7 +1584,7 @@ $(document).ready(function () {
         renderCart();
         renderPaymentSummary();
 
-        showSuccessPopup("Transaction completed successfully.");
+        showToast("Transaction completed.");
     });
 
     /* =========== SAVE ORDER ========== */

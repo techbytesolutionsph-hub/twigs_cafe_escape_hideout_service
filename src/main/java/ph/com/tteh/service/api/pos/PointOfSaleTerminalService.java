@@ -104,6 +104,7 @@ public class PointOfSaleTerminalService {
         transaction.setBranchName(branch.getBranchName());
         transaction.setBranchAddress(branch.getAddress());
         transaction.setCustomerId(request.getCustomerId());
+        transaction.setCashierFullName(request.getCashierFullName());
         transaction.setTransactionDate(request.getTransactionDate());
         transaction.setPaymentMethod(request.getPaymentMethod());
         transaction.setStatus(request.getStatus());
@@ -192,10 +193,12 @@ public class PointOfSaleTerminalService {
         appPosTransactionRepository.save(transaction);
 
         /* Update order status */
-        AppPosOrder order = posOrderService.getOrderByIdAndBranchCode(uuid, request.getOrderId(), request.getBranchCode());
-        order.setStatus(OrderStatus.COMPLETED);
+        if (request.getOrderId() != null) {
+            AppPosOrder order = posOrderService.getOrderByIdAndBranchCode(uuid, request.getOrderId(), request.getBranchCode());
+            order.setStatus(OrderStatus.COMPLETED);
 
-        orderPosRepository.save(order);
+            orderPosRepository.save(order);
+        }
 
         return ObjectUtils.copyAs(transaction, TransactionDataResponse.class);
     }
@@ -233,6 +236,7 @@ public class PointOfSaleTerminalService {
                 .branchName(transaction.getBranchName())
                 .branchAddress(transaction.getBranchAddress())
                 .customerId(transaction.getCustomerId())
+                .cashierFullName(transaction.getCashierFullName())
                 .transactionDate(transaction.getTransactionDate())
                 .paymentMethod(transaction.getPaymentMethod())
 

@@ -24,6 +24,7 @@ public class TransactionDataResponse {
     private String branchName;
     private String branchAddress;
     private Long customerId;
+    private String cashierFullName;
     private LocalDateTime transactionDate;
     private PaymentMethod paymentMethod;
 

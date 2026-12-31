@@ -1,10 +1,7 @@
 package ph.com.tteh.entity.pos;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import ph.com.tteh.entity.common.AuditableEntity;
 import ph.com.tteh.enums.pos.PaymentMethod;
 import ph.com.tteh.enums.pos.TransactionStatus;
@@ -45,6 +42,9 @@ public class AppPosTransaction extends AuditableEntity {
     @Column(name = "customer_id")
     private Long customerId;
 
+    @Column(name = "cashier_fullname")
+    private String cashierFullName;
+
     @Column(name = "transaction_date", nullable = false)
     private LocalDateTime transactionDate;
 
@@ -63,6 +63,9 @@ public class AppPosTransaction extends AuditableEntity {
 
     @OneToMany(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AppPosTransactionPayment> payments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<AppPosTransactionReturn> returns = new ArrayList<>();
 
     @Column(name = "subtotal", precision = 15, scale = 2, nullable = false)
     private BigDecimal subtotal = BigDecimal.ZERO;
