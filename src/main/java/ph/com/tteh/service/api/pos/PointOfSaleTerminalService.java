@@ -10,20 +10,22 @@ import ph.com.tteh.dto.pos.trm.*;
 import ph.com.tteh.entity.pos.*;
 import ph.com.tteh.entity.product.AppProduct;
 import ph.com.tteh.entity.user.AppBranch;
+import ph.com.tteh.enums.pos.OrderStatus;
+import ph.com.tteh.enums.pos.TransactionStatus;
 import ph.com.tteh.enums.product.ItemStatus;
 import ph.com.tteh.exception.ServiceException;
-import ph.com.tteh.repository.pos.AppPosDeviceDetailsRepository;
+import ph.com.tteh.repository.pos.AppPosOrderRepository;
 import ph.com.tteh.repository.pos.AppPosTransactionRepository;
-import ph.com.tteh.repository.product.AppInventoryItemRepository;
-import ph.com.tteh.repository.product.AppProductCategoryRepository;
 import ph.com.tteh.repository.product.AppProductRepository;
-import ph.com.tteh.service.api.product.InventoryItemService;
 import ph.com.tteh.service.api.product.ProductInventoryService;
 import ph.com.tteh.service.util.IdGeneratorUtils;
 import ph.com.tteh.service.util.logging.LoggingService;
 import ph.com.tteh.service.util.pos.PointOfSaleTerminalHelper;
 import ph.com.tteh.utils.ObjectUtils;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,12 +34,10 @@ import java.util.List;
 public class PointOfSaleTerminalService {
 
     private final AppPosTransactionRepository appPosTransactionRepository;
-    private final AppPosDeviceDetailsRepository appPosDeviceDetailsRepository;
     private final AppProductRepository appProductRepository;
-    private final AppProductCategoryRepository appProductCategoryRepository;
-    private final AppInventoryItemRepository appInventoryItemRepository;
+    private final AppPosOrderRepository orderPosRepository;
     private final ProductInventoryService productInventoryService;
-    private final InventoryItemService inventoryItemService;
+    private final PosOrderService posOrderService;
     private final IdGeneratorUtils idGeneratorUtils;
     private final LoggingService loggingService;
 
@@ -122,9 +122,7 @@ public class PointOfSaleTerminalService {
         List<AppPosTransactionItem> items = new ArrayList<>();
 
         for (TransactionItemRequest requestItem : request.getItems()) {
-            AppPosTransactionItem item = ObjectUtils.copyAs(
-                    requestItem, AppPosTransactionItem.class
-            );
+            AppPosTransactionItem item = ObjectUtils.copyAs(requestItem, AppPosTransactionItem.class);
 
             item.setTransaction(transaction);
             items.add(item);
@@ -193,7 +191,140 @@ public class PointOfSaleTerminalService {
         /* Save Transaction */
         appPosTransactionRepository.save(transaction);
 
+        /* Update order status */
+        AppPosOrder order = posOrderService.getOrderByIdAndBranchCode(uuid, request.getOrderId(), request.getBranchCode());
+        order.setStatus(OrderStatus.COMPLETED);
+
+        orderPosRepository.save(order);
+
         return ObjectUtils.copyAs(transaction, TransactionDataResponse.class);
+    }
+
+    @Transactional(readOnly = true)
+    public List<TransactionDataResponse> getSuccessfulTransactions(LocalDate startDate, LocalDate endDate) {
+
+        ZoneId zoneId = ZoneId.of("Asia/Manila");
+
+        LocalDate resolvedStartDate = startDate != null
+                ? startDate
+                : LocalDate.now(zoneId);
+
+        LocalDate resolvedEndDate = endDate != null
+                ? endDate
+                : LocalDate.now(zoneId);
+
+        LocalDateTime startDateTime = resolvedStartDate.atStartOfDay();
+        LocalDateTime endDateTime = resolvedEndDate.plusDays(1).atStartOfDay();
+
+        List<AppPosTransaction> transactions = appPosTransactionRepository
+                .findTransactionsByDateRange(TransactionStatus.COMPLETED, startDateTime, endDateTime);
+
+        return transactions.stream()
+                .map(this::mapTransactionResponse)
+                .toList();
+    }
+
+    private TransactionDataResponse mapTransactionResponse(
+            AppPosTransaction transaction) {
+
+        return TransactionDataResponse.builder()
+                .id(transaction.getId())
+                .invoiceNumber(transaction.getInvoiceNumber())
+                .branchName(transaction.getBranchName())
+                .branchAddress(transaction.getBranchAddress())
+                .customerId(transaction.getCustomerId())
+                .transactionDate(transaction.getTransactionDate())
+                .paymentMethod(transaction.getPaymentMethod())
+
+                .items(transaction.getItems() == null
+                        ? new ArrayList<>()
+                        : transaction.getItems().stream()
+                        .map(item -> TransactionItemResponse.builder()
+                                .productId(item.getProductId())
+                                .name(item.getName())
+                                .variantName(item.getVariantName())
+                                .quantity(item.getQuantity())
+                                .unitPrice(item.getUnitPrice())
+                                .taxType(item.getTaxType())
+                                .grossAmount(item.getGrossAmount())
+                                .discountAmount(item.getDiscountAmount())
+                                .netAmount(item.getNetAmount())
+                                .build())
+                        .toList())
+
+                .discounts(transaction.getDiscounts() == null
+                        ? new ArrayList<>()
+                        : transaction.getDiscounts().stream()
+                        .map(discount ->
+                                TransactionDiscountResponse.builder()
+                                        .id(discount.getId())
+                                        .discountType(discount.getDiscountType())
+                                        .valueType(discount.getValueType())
+                                        .discountValue(discount.getDiscountValue())
+                                        .discountAmount(discount.getDiscountAmount())
+                                        .appliesTo(discount.getAppliesTo())
+                                        .discountCategory(discount.getDiscountCategory())
+                                        .customerName(discount.getCustomerName())
+                                        .customerIdNumber(discount.getCustomerIdNumber())
+                                        .customerAddress(discount.getCustomerAddress())
+                                        .customerTin(discount.getCustomerTin())
+                                        .childBirthDate(discount.getChildBirthDate())
+                                        .verifiedAnnualIncome(discount.getVerifiedAnnualIncome())
+                                        .bnpcWeeklyPurchases(discount.getBnpcWeeklyPurchases())
+                                        .bnpcFourKindsVerified(discount.getBnpcFourKindsVerified())
+
+                                        .items(discount.getItems() == null
+                                                ? new ArrayList<>()
+                                                : discount.getItems().stream()
+                                                .map(item ->
+                                                        TransactionDiscountItemResponse.builder()
+                                                                .id(item.getId())
+                                                                .productId(item.getProductId())
+                                                                .discountAmount(item.getDiscountAmount())
+                                                                .build())
+                                                .toList())
+
+                                        .build())
+                        .toList())
+
+                .payments(transaction.getPayments() == null
+                        ? new ArrayList<>()
+                        : transaction.getPayments().stream()
+                        .map(payment ->
+                                TransactionPaymentResponse.builder()
+                                        .id(payment.getId())
+                                        .paymentMethod(payment.getPaymentMethod())
+                                        .paymentProvider(payment.getPaymentProvider())
+                                        .amount(payment.getAmount())
+                                        .cashReceived(payment.getCashReceived())
+                                        .changeAmount(payment.getChangeAmount())
+                                        .referenceNumber(payment.getReferenceNumber())
+                                        .build())
+                        .toList())
+
+                .subtotal(transaction.getSubtotal())
+                .discount(transaction.getDiscount())
+                .withholdingTax(transaction.getWithholdingTax())
+
+                .vatBreakdown(transaction.getVatBreakdown() == null
+                        ? null
+                        : VatBreakdownResponse.builder()
+                        .id(transaction.getVatBreakdown().getId())
+                        .vatableGross(transaction.getVatBreakdown().getVatableGross())
+                        .vatableSales(transaction.getVatBreakdown().getVatableSales())
+                        .vatAmount(transaction.getVatBreakdown().getVatAmount())
+                        .vatExemptSales(transaction.getVatBreakdown().getVatExemptSales())
+                        .zeroRatedSales(transaction.getVatBreakdown().getZeroRatedSales())
+                        .totalDiscount(transaction.getVatBreakdown().getTotalDiscount())
+                        .build())
+
+                .total(transaction.getTotal())
+                .cashReceived(transaction.getCashReceived())
+                .change(transaction.getChange())
+                .status(transaction.getStatus())
+                .createdAt(transaction.getCreatedAt())
+                .createdBy(transaction.getCreatedBy())
+                .build();
     }
 
 }

@@ -3,6 +3,7 @@ package ph.com.tteh.controller.backend.pos;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +19,7 @@ import ph.com.tteh.service.api.pos.PosOrderService;
 import ph.com.tteh.service.util.logging.LoggingService;
 import ph.com.tteh.service.util.uuid.GenerateUUIDService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -53,8 +55,9 @@ public class PointOfSaleTerminalController {
 
     @Operation(summary = "Get Orders")
     @GetMapping("/get-orders")
-    public ResponseEntity<List<AppPosOrderResponse>> getOrders(@RequestParam String branchCode) {
-        List<AppPosOrderResponse> response = posOrderService.getOrders(branchCode);
+    public ResponseEntity<List<AppPosOrderResponse>> getOrders(@RequestParam String branchCode,
+            @RequestParam(required = false, defaultValue = "PENDING") String status) {
+        List<AppPosOrderResponse> response = posOrderService.getOrders(branchCode, status);
         return ResponseEntity.ok(response);
     }
 
@@ -64,11 +67,35 @@ public class PointOfSaleTerminalController {
         return ResponseEntity.ok(posOrderService.getOrderById(orderId, branchCode));
     }
 
+    @PutMapping("/update-order/{orderId}")
+    public ResponseEntity<AppPosOrderResponse> updateOrder(@PathVariable Long orderId, @RequestBody SaveOrderRequest request) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(), "", "SaveOrderRequest : " + request.toString());
+        return ResponseEntity.ok(posOrderService.updateOrder(uuid, orderId, request));
+    }
+
+    @Operation(summary = "Cancel Order")
+    @PutMapping("/cancel-order/{orderId}")
+    public ResponseEntity<AppPosOrderResponse> cancelOrder(@PathVariable Long orderId, @RequestParam String branchCode) throws ServiceException {
+        String uuid = generateUUIDService.generateUUID();
+        loggingService.info(uuid, this.getClass().getName(),"","Cancel Order ID : " + orderId);
+        return ResponseEntity.ok(posOrderService.cancelOrder(uuid, orderId, branchCode));
+    }
+
     @Operation(summary = "Create Transaction")
     @PostMapping("/create-transaction")
     public ResponseEntity<TransactionDataResponse> createTransaction(@RequestBody TransactionRequest request) throws ServiceException {
         String uuid = generateUUIDService.generateUUID();
         loggingService.info(uuid, this.getClass().getName(), "", "TransactionRequest : " + request.toString());
         return ResponseEntity.status(HttpStatus.CREATED).body(pointOfSaleTerminalService.createTransaction(uuid, request));
+    }
+
+    @Operation(summary = "Get Transactions")
+    @GetMapping("/get-transactions")
+    public ResponseEntity<List<TransactionDataResponse>> getSuccessfulTransactions(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
+
+        return ResponseEntity.ok(pointOfSaleTerminalService.getSuccessfulTransactions(startDate, endDate));
     }
 }

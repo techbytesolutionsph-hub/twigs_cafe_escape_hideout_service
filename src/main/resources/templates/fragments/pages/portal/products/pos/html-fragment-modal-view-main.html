@@ -1,0 +1,534 @@
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+   Email: glenmark.anduiza@gmail.com
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <div th:fragment="modal-view-main">
+        <!-- MODAL VIEW - START -->
+        <div class="modal-backdrop" id="variantModal">
+            <div class="modal">
+                <h2 id="variantTitle">Choose an option</h2>
+                <p>Select a product variant to add to the cart.</p>
+                <div class="variant-options" id="variantOptions"></div>
+                <button type="button" class="variant-modal-cancel" id="closeVariant">
+                    Cancel
+                </button>
+            </div>
+        </div>
+
+        <!-- CREATE ORDER MODAL -->
+        <div id="createOrderModal" class="create-order-overlay">
+            <div class="create-order-dialog">
+                <div class="create-order-header">
+                    <h5>Create Order</h5>
+
+                    <button type="button" class="create-order-close" id="closeCreateOrderModal">
+                        &times;
+                    </button>
+                </div>
+
+                <div class="create-order-body">
+                    <label for="orderTableNumber">
+                        Table Name / Number
+                    </label>
+
+                    <input type="text" id="orderTableNumber" placeholder="Enter table name or number" autocomplete="off">
+                    <button type="button" id="confirmSaveOrder" class="create-order-save-btn" disabled>
+                        SAVE ORDER
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAYMENT MODAL -->
+        <div class="pos-modal-overlay" id="paymentModal">
+            <div class="payment-modal">
+                <div class="payment-modal-header">
+                    <h2>Payment</h2>
+                    <button type="button" class="modal-close" id="closePaymentModal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <div class="payment-method-group">
+                        <button type="button" class="payment-method active" data-method="CASH">
+                            <i class="fa-regular fa-money-bill-1"></i>
+                            <span>Cash</span>
+                        </button>
+
+                        <button type="button" class="payment-method" data-method="E_WALLET">
+                            <i class="fa-solid fa-wallet"></i>
+                            <span>E-Wallet</span>
+                        </button>
+
+                        <button type="button" class="payment-method" data-method="BANK">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>Bank</span>
+                        </button>
+                    </div>
+
+                    <button type="button" class="discount-trigger" id="openDiscountModal">
+                        <i class="fa-solid fa-percent"></i>
+                        <span>Discount</span>
+                    </button>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="payment-summary">
+                    <div class="payment-summary-row subtotal-row">
+                        <span>Subtotal</span>
+                        <strong id="paymentSubtotal">₱0.00</strong>
+                    </div>
+
+                    <div class="payment-summary-row muted-row">
+                        <span>VATable sales</span>
+                        <strong id="vatableSales">₱0.00</strong>
+                    </div>
+
+                    <div class="payment-summary-row muted-row">
+                        <span>VAT-exempt sales</span>
+                        <strong id="vatExemptSales">₱0.00</strong>
+                    </div>
+
+                    <div class="payment-summary-row muted-row">
+                        <span>VAT (included)</span>
+                        <strong id="vatAmount">₱0.00</strong>
+                    </div>
+
+                    <div class="payment-summary-row discount-summary-row" id="discountSummaryRow" hidden>
+                        <span id="discountSummaryLabel">Discount</span>
+                        <strong id="discountAmount">-₱0.00</strong>
+                    </div>
+
+                    <label class="withholding-row">
+                <span>
+                    <input type="checkbox" id="withholdingTax">
+                    <span>Withholding Tax (2%)</span>
+                </span>
+                        <strong id="withholdingAmount">₱0.00</strong>
+                    </label>
+                </div>
+
+                <!-- Amount Due -->
+                <div class="payment-total">
+                    <h3>Amount due</h3>
+                    <strong id="paymentAmountDue">₱0.00</strong>
+                </div>
+
+                <!-- CASH PAYMENT DETAILS -->
+                <div class="payment-cash-details" id="cashPaymentDetails">
+
+                    <div class="payment-cash-field">
+                        <label for="cashReceived">Cash Received</label>
+                        <input type="number" id="cashReceived" placeholder="Enter cash amount" min="0" step="0.01" autocomplete="off">
+                    </div>
+
+                    <div class="payment-change-row">
+                        <span>Change</span>
+                        <strong id="paymentChange">₱0.00</strong>
+                    </div>
+
+                </div>
+
+                <button type="button" class="payment-confirm-btn" id="confirmPayment">
+                    Confirm
+                </button>
+            </div>
+        </div>
+
+        <!-- DISCOUNT MODAL -->
+        <div class="pos-modal-overlay discount-overlay" id="discountModal">
+            <div class="discount-modal">
+                <div class="discount-modal-header">
+                    <h2>Apply Discount</h2>
+                    <button type="button" class="modal-close" id="closeDiscountModal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="discount-modal-body">
+                    <div class="discount-modal-body">
+                        <div class="discount-presets">
+                            <button type="button" class="discount-preset active" data-discount="Store Discount">Store Discount</button>
+                            <button type="button" class="discount-preset" data-discount="Senior Citizen">Senior Citizen</button>
+                            <button type="button" class="discount-preset" data-discount="PWD">PWD</button>
+                            <button type="button" class="discount-preset" data-discount="NAAC">NAAC</button>
+                            <button type="button" class="discount-preset" data-discount="Solo Parent">Solo Parent</button>
+                            <button type="button" class="discount-preset" data-discount="Zero Rated">Zero Rated</button>
+                        </div>
+
+                        <!-- Store Discount -->
+                        <div class="discount-form-section" id="storeDiscountFields">
+                            <div class="discount-fields-three-columns">
+                                <div class="discount-field">
+                                    <label for="discountAppliesTo">Applies To</label>
+                                    <select id="discountAppliesTo">
+                                        <option value="TOTAL_BILL">Total Bill</option>
+                                        <option value="PER_ITEM">Per Item</option>
+                                    </select>
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="discountType">Type</label>
+                                    <select id="discountType">
+                                        <option value="PERCENTAGE">Percentage</option>
+                                        <option value="PESO">Peso</option>
+                                    </select>
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="discountValue">Value</label>
+                                    <div class="discount-value-input">
+                                        <input type="number" id="discountValue" min="0" step="0.01" value="10" placeholder="0">
+                                        <span id="discountSuffix">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Senior Citizen / PWD -->
+                        <div class="discount-form-section" id="statutoryDiscountFields" hidden>
+                            <div class="discount-fields">
+                                <div class="discount-field">
+                                    <label for="discountCustomerName">Name</label>
+                                    <input type="text" id="discountCustomerName" placeholder="Customer">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="discountCustomerId">ID Number</label>
+                                    <input type="text" id="discountCustomerId" placeholder="Senior Citizen / PWD ID">
+                                </div>
+
+                                <div class="discount-field full-width">
+                                    <label for="discountCustomerAddress">Address (optional)</label>
+                                    <input type="text" id="discountCustomerAddress" placeholder="Customer address">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="discountCustomerTin">TIN (if available)</label>
+                                    <input type="text" id="discountCustomerTin" placeholder="TIN">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="statutoryDiscountCategory">Discount Category</label>
+                                    <select id="statutoryDiscountCategory">
+                                        <option value="STATUTORY_DISCOUNT_20">20% Statutory Discount</option>
+                                        <option value="BN_PC_5">5% Basic Necessities / Prime Commodities</option>
+                                    </select>
+                                </div>
+
+                                <!-- BNPC WEEKLY PURCHASES -->
+                                <div class="discount-field full-width" id="bnpcWeeklyPurchasesField" hidden>
+                                    <label for="bnpcWeeklyPurchases">
+                                        Purchases this calendar week (before this transaction)
+                                    </label>
+                                    <input type="number" id="bnpcWeeklyPurchases" min="0" max="2500" step="0.01" placeholder="Enter previous purchases">
+                                </div>
+
+                                <!-- BNPC VERIFICATION -->
+                                <div class="discount-field full-width" id="bnpcFourKindsField" hidden>
+                                    <label class="bnpc-verification-label" for="bnpcFourKindsVerified">
+                                        <input type="checkbox" id="bnpcFourKindsVerified">
+                                        <span style="font-size: 11.5px">If using the full allowance, I verified at least four kinds of eligible BNPC goods.</span>
+                                    </label>
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="statutoryAppliesTo">Applies To</label>
+                                    <select id="statutoryAppliesTo">
+                                        <option value="PER_ITEM">Per Item</option>
+                                        <option value="TOTAL_BILL_20">Total Bill (20%)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- STATUTORY ITEM PICKER -->
+                            <div class="discount-item-picker">
+                                <div class="discount-item-picker-title">Select applicable items</div>
+                                <div id="statutoryItemList"></div>
+                            </div>
+                        </div>
+
+
+                        <!-- National Authority for Child Care (NAAC) -->
+                        <div class="discount-form-section" id="naacDiscountFields" hidden>
+                            <div class="discount-fields">
+                                <div class="discount-field">
+                                    <label for="naacCustomerName">Name</label>
+                                    <input type="text" id="naacCustomerName" placeholder="Customer">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="naacCustomerId">ID Number</label>
+                                    <input type="text" id="naacCustomerId" placeholder="PNSTM ID No.">
+                                </div>
+
+                                <div class="discount-field full-width">
+                                    <label for="naacCustomerAddress">Address (optional)</label>
+                                    <input type="text" id="naacCustomerAddress" placeholder="Customer address">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="naacAppliesTo">Applies To</label>
+                                    <select id="naacAppliesTo">
+                                        <option value="PER_ITEM">Per Item</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="discount-item-picker">
+                                <div class="discount-item-picker-title">Select applicable items</div>
+                                <div id="discountItemList"></div>
+                            </div>
+                        </div>
+
+                        <!-- Solo Parent -->
+                        <div class="discount-form-section" id="soloParentDiscountFields" hidden>
+                            <div class="discount-fields">
+                                <div class="discount-field full-width">
+                                    <label for="soloParentChildName">Child Name</label>
+                                    <input type="text" id="soloParentChildName">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="soloParentBirthDate">Child Birth Date</label>
+                                    <input type="date" id="soloParentBirthDate">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="soloParentIncome">Verified Annual Income</label>
+                                    <input type="number" id="soloParentIncome" min="0" step="0.01">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="soloParentName">Parent Name</label>
+                                    <input type="text" id="soloParentName" placeholder="Customer">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="soloParentId">ID Number</label>
+                                    <input type="text" id="soloParentId" placeholder="SPIC No.">
+                                </div>
+
+                                <div class="discount-field full-width">
+                                    <label for="soloParentAddress">Address (optional)</label>
+                                    <input type="text" id="soloParentAddress" placeholder="Customer address">
+                                </div>
+
+                                <div class="discount-field">
+                                    <label for="soloParentAppliesTo">Applies To</label>
+                                    <select id="soloParentAppliesTo">
+                                        <option value="PER_ITEM">Per Item</option>
+                                        <option value="TOTAL_BILL">Total Bill</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="discount-item-picker">
+                                <div class="discount-item-picker-title">Select applicable items</div>
+                                <div id="soloParentItemList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="discount-modal-footer">
+                    <button type="button" class="discount-remove-btn" id="removeDiscount">
+                        Remove
+                    </button>
+                    <button type="button" class="discount-apply-btn" id="applyDiscount">
+                        Apply Discount
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECEIPT MODAL -->
+        <div class="pos-modal-overlay" id="receiptModal">
+            <div class="receipt-modal">
+                <div class="receipt-header">
+                    <div class="receipt-success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2>Payment Successful!</h2>
+                    <p>Transaction completed successfully.</p>
+                </div>
+
+                <div class="receipt-paper" id="receiptContent">
+
+                    <!-- BUSINESS HEADER -->
+                    <div class="receipt-business">
+                        <img src="https://res.cloudinary.com/fe7zqjnd/image/upload/v1793374016/ywxwskqckq9andfqkefh.png"
+                             alt="The Twigs Logo">
+
+                        <h2>TWIG CAFE</h2>
+                        <p><strong>(The Twigs - Escape & Hideout)</strong></p>
+                        <p>Brgy. Talipan, Pagbilao, Quezon Province</p>
+
+                        <div class="receipt-business-details">
+                            <p>VAT REG TIN: XXX-XXX-XXX-XXX-XXX</p>
+                            <p>MIN: 1234567890</p>
+                            <p>S/N: PC1CRG9T</p>
+                        </div>
+                    </div>
+
+                    <div class="receipt-divider"></div>
+
+                    <!-- SALES INVOICE TITLE -->
+                    <div class="receipt-title">
+                        ##SALES INVOICE##
+                    </div>
+
+                    <!-- RECEIPT DETAILS -->
+                    <div class="receipt-details">
+                        <div>
+                            <span>Invoice No.</span>
+                            <strong id="invoiceNumber">-</strong>
+                        </div>
+                        <div>
+                            <span>Date</span>
+                            <strong id="invoiceDate">-</strong>
+                        </div>
+                        <div>
+                            <span>Cashier Name</span>
+                            <strong id="receiptCashier">-</strong>
+                        </div>
+                        <div>
+                            <span>Payment</span>
+                            <strong id="receiptPaymentMethod">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="receipt-divider"></div>
+
+                    <!-- PURCHASED ITEMS -->
+                    <table class="receipt-items">
+                        <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Amount</th>
+                        </tr>
+                        </thead>
+                        <tbody id="receiptItems"></tbody>
+                    </table>
+
+                    <!-- ITEM AND QUANTITY SUMMARY -->
+                    <div class="receipt-item-summary">
+                        <span>Item(s): <strong id="receiptItemCount">0</strong></span>
+                        <span>Qty(s): <strong id="receiptQuantityCount">0</strong></span>
+                    </div>
+
+                    <div class="receipt-divider"></div>
+
+                    <!-- VAT BREAKDOWN -->
+                    <div class="receipt-vat-breakdown">
+                        <div>
+                            <span>VATABLE SALES</span>
+                            <strong id="receiptVatableSales">₱0.00</strong>
+                        </div>
+                        <div>
+                            <span>VAT AMOUNT</span>
+                            <strong id="receiptVatAmount">₱0.00</strong>
+                        </div>
+                        <div>
+                            <span>VAT-EXEMPT SALES</span>
+                            <strong id="receiptVatExemptSales">₱0.00</strong>
+                        </div>
+                        <div>
+                            <span>ZERO-RATED SALES</span>
+                            <strong id="receiptZeroRatedSales">₱0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="receipt-divider"></div>
+
+                    <!-- TOTALS -->
+                    <div class="receipt-totals">
+                        <div>
+                            <span>Subtotal</span>
+                            <strong id="receiptSubtotal">₱0.00</strong>
+                        </div>
+                        <div>
+                            <span>Discount</span>
+                            <strong id="receiptDiscount">₱0.00</strong>
+                        </div>
+                        <div>
+                            <span>Withholding Tax</span>
+                            <strong id="receiptWithholding">₱0.00</strong>
+                        </div>
+
+                        <div class="receipt-grand-total">
+                            <span>TOTAL</span>
+                            <strong id="receiptTotal">₱0.00</strong>
+                        </div>
+
+                        <div>
+                            <span>Cash Received</span>
+                            <strong id="receiptCashReceived">₱0.00</strong>
+                        </div>
+                        <div>
+                            <span>Change</span>
+                            <strong id="receiptChange">₱0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="receipt-divider"></div>
+
+                    <!-- RECEIPT FOOTER -->
+                    <div class="receipt-footer">
+
+                        <p class="receipt-provider">
+                            <strong>TechByte Solutions</strong><br>
+                            Blk 2 Lot 12 UC2 Brgy. Citrus Area G
+                            City of San Jose Del Monte Bulacan
+                        </p>
+
+                        <p class="receipt-invoice-notice">
+                            This Serve As Your Sales Invoice
+                        </p>
+
+                        <strong>Thank you for visiting The Twigs!</strong>
+                        <p>Great Food. Better Memories.</p>
+                    </div>
+                </div>
+
+                <!-- RECEIPT ACTIONS -->
+                <div class="receipt-actions">
+                    <button type="button" id="printReceipt">
+                        <i class="fa-solid fa-print"></i> Print Receipt
+                    </button>
+
+                    <button type="button" id="closeReceipt">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="posExitModal" class="pos-exit-modal">
+            <div class="pos-exit-dialog">
+                <div class="pos-exit-icon">
+                    <lord-icon
+                            src="https://cdn.lordicon.com/kthelypq.json"
+                            trigger="loop"
+                            colors="primary:#24543e,secondary:#8FAF9B">
+                    </lord-icon>
+                </div>
+                <h2>Leave this page?</h2>
+                <p>Your unsaved POS data will be lost.</p>
+                <div class="pos-exit-actions">
+                    <button type="button" class="pos-exit-cancel">Cancel</button>
+                    <button type="button" class="pos-exit-confirm">Confirm</button>
+                </div>
+            </div>
+        </div>
+        <!-- MODAL VIEW - END -->
+    </div>
+</html>

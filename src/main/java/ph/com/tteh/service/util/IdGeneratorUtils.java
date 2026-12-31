@@ -2,7 +2,9 @@ package ph.com.tteh.service.util;
 
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.time.Year;
+import java.time.format.DateTimeFormatter;
 
 @Component
 public final class IdGeneratorUtils {
@@ -71,5 +73,11 @@ public final class IdGeneratorUtils {
 
     public String invoiceNumberId() {
         return "INV-" + System.currentTimeMillis();
+    }
+
+    public String generateOrderNumber(Long orderId) {
+        return "ORD-" +
+                LocalDate.now().format(DateTimeFormatter.ofPattern("yyMMdd")) +
+                String.format("%03d", orderId);
     }
 }

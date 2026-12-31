@@ -22,7 +22,7 @@ import java.util.List;
 public class AppPosOrder extends AuditableEntity {
 
     @Column(name = "order_no", unique = true)
-    private Long orderNo;
+    private String orderNo;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "branch_id", nullable = false)
@@ -53,11 +53,7 @@ public class AppPosOrder extends AuditableEntity {
     @Column(name = "status", length = 30, nullable = false)
     private OrderStatus status = OrderStatus.PENDING;
 
-    @OneToMany(
-            mappedBy = "order",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AppPosOrderItem> items = new ArrayList<>();
 
     public void addItem(AppPosOrderItem item) {

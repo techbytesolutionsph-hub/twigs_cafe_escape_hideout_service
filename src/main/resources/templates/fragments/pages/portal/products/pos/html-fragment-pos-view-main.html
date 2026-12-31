@@ -1,0 +1,68 @@
+
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+-->
+
+<th:block th:fragment="pos-view-main">
+    <!-- POS VIEW - START -->
+    <aside class="category-panel">
+        <div class="category-list" id="categoryList"></div>
+        <div class="category-note">
+            <i class="fa-solid fa-leaf"></i>
+            <p>Good Food.<br>Good Mood.</p>
+        </div>
+    </aside>
+
+    <section class="products-area">
+        <input type="hidden" id="branchCode" name="branchCode" th:value="${#authentication.principal.branch.branchCode}">
+
+        <div class="products-heading">
+            <h1>Our Menu</h1>
+            <span id="productCount">0 products</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <aside class="cart-panel">
+        <div class="cart-header">
+            <div class="cart-title">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart (<span id="cartCount">0</span>)
+            </div>
+
+            <button type="button" class="icon-btn" id="clearCart" title="Clear cart">
+                <i class="fa-solid fa-trash-can"></i>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <strong>Your cart is empty</strong>
+                <span>Add products to get started.</span>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span id="subtotal">₱0.00</span>
+            </div>
+
+            <div class="cart-buttons">
+                <button type="button" class="save-btn" id="saveOrder" disabled>
+                    Save Order
+                </button>
+
+                <button type="button" class="checkout-btn" id="checkout" disabled>
+                    <i class="fa-solid fa-bag-shopping"></i>&nbsp; Checkout
+                </button>
+            </div>
+        </div>
+    </aside>
+    <!-- POS VIEW - END -->
+</th:block>

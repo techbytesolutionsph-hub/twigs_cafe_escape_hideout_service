@@ -35,7 +35,7 @@ public final class AppPosOrderMapper {
         response.setTotal(order.getTotal());
         response.setOrderRemarks(order.getOrderRemarks());
         response.setStatus(order.getStatus());
-
+        response.setCreatedAt(order.getCreatedAt());
         response.setItems(
                 order.getItems() == null
                         ? Collections.emptyList()

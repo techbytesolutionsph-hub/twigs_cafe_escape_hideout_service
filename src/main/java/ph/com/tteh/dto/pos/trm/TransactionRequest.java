@@ -25,6 +25,7 @@ public class TransactionRequest {
     private PaymentMethod paymentMethod;
 
     private DeviceDetailsRequest deviceDetails;
+    private Long orderId;
 
     private List<TransactionItemRequest> items;
     private List<TransactionDiscountRequest> discounts;

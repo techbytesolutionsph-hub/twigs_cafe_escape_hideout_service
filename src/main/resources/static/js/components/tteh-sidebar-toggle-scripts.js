@@ -45,11 +45,6 @@ $(document).ready(function () {
         }
     });
 
-    $(document).on("click", "[data-action]", function() {
-        const action = $(this).data("action");
-        notify(action + ": demo action — connect this to your application route/API.");
-    });
-
     const $sidebar = $("#sidebar");
     const $overlay = $("#overlay");
 
@@ -79,6 +74,5 @@ $(document).ready(function () {
         if ($(window).width() >= 769) {
             $app.toggleClass("sidebar-collapsed");
         }
-
     });
 });

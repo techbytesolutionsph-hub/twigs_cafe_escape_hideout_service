@@ -1,0 +1,81 @@
+<!--
+    Template Name: The Twigs - Escape & Hideout Portal Website
+    Version: 1.0.0
+    Author: Glenn Mark Anduiza
+-->
+<th:block th:fragment="orders-view-main">
+    <!-- ORDERS VIEW - START -->
+    <section class="orders-view" id="ordersView" hidden>
+        <!-- HEADER -->
+        <div class="orders-header">
+            <div>
+                <h1>Orders</h1>
+            </div>
+
+            <button type="button" class="orders-close-btn"
+                    id="closeOrders"
+                    aria-label="Close Orders">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="orders-toolbar">
+            <div class="orders-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="orderSearch" placeholder="Name, contact, or order #" autocomplete="off">
+            </div>
+
+            <select id="orderStatusFilter"
+                    class="orders-status-filter">
+                <option value="PENDING">Pending</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="CANCELLED">Cancelled</option>
+                <option value="ALL">All Orders</option>
+            </select>
+
+            <button type="button" class="orders-reset-btn" id="resetOrders">
+                Reset
+            </button>
+        </div>
+
+        <!-- ORDERS TABLE -->
+        <div class="orders-table-container">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>ORDER #</th>
+                        <th>DATE</th>
+                        <th>TABLE NO.</th>
+                        <th>STATUS</th>
+                        <th>ITEMS</th>
+                        <th>TOTAL</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ordersTableBody">
+                </tbody>
+            </table>
+
+            <!-- LOADING STATE -->
+            <div class="orders-empty-state" id="ordersLoadingState" hidden>
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <strong>Loading orders...</strong>
+                <span>
+                    Please wait while orders are being retrieved.
+                </span>
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div class="orders-empty-state" id="ordersEmptyState" hidden>
+                <i class="fa-solid fa-receipt"></i>
+                <strong>No orders found</strong>
+                <span>
+                    There are no orders matching your search.
+                </span>
+            </div>
+        </div>
+    </section>
+    <!-- ORDERS VIEW - END -->
+</th:block>

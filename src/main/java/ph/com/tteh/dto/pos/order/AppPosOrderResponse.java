@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import ph.com.tteh.enums.pos.OrderStatus;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,7 +20,7 @@ import java.util.List;
 public class AppPosOrderResponse {
 
     private Long id;
-    private Long orderNo;
+    private String orderNo;
     private Long branchId;
     private String customerName;
     private String customerContact;
@@ -29,6 +30,7 @@ public class AppPosOrderResponse {
     private BigDecimal total;
     private String orderRemarks;
     private OrderStatus status;
+    private LocalDateTime createdAt;
 
     private List<AppPosOrderItemResponse> items = new ArrayList<>();
 }

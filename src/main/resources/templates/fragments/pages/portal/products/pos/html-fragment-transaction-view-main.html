@@ -1,0 +1,85 @@
+
+<!--
+   Template Name: The Twigs - Escape & Hideout Portal Website
+   Version: 1.0.0
+   Author: Glenn Mark Anduiza
+-->
+
+<th:block th:fragment="transaction-view-main">
+    <section class="transactions-view" id="transactionsView" hidden>
+        <!-- HEADER -->
+        <div class="transactions-header">
+            <h1>Transactions</h1>
+
+            <button type="button" class="transactions-close-btn" id="closeTransactions" aria-label="Close Transactions">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- DATE RANGE FILTER -->
+        <div class="transactions-toolbar">
+
+            <div class="transactions-date-filter">
+                <label for="transactionStartDate">From Date</label>
+                <input type="date"
+                       id="transactionStartDate">
+            </div>
+
+            <div class="transactions-date-filter">
+                <label for="transactionEndDate">To Date</label>
+                <input type="date"
+                       id="transactionEndDate">
+            </div>
+
+            <button type="button"
+                    class="transactions-search-btn"
+                    id="searchTransactions">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search
+            </button>
+
+            <button type="button"
+                    class="transactions-reset-btn"
+                    id="resetTransactions">
+                <i class="fa-solid fa-rotate-left"></i>
+                Reset
+            </button>
+
+        </div>
+
+        <!-- TRANSACTIONS TABLE -->
+        <div class="transactions-table-container">
+            <table class="transactions-table">
+                <thead>
+                    <tr>
+                        <th>ORDER #</th>
+                        <th>DATE</th>
+                        <th>STATUS</th>
+                        <th>ITEMS</th>
+                        <th>TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsTableBody">
+                </tbody>
+            </table>
+
+            <!-- LOADING STATE -->
+            <div class="transactions-empty-state" id="transactionsLoadingState" hidden>
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <strong>Loading transactions...</strong>
+                <span>
+                    Please wait while transactions are being retrieved.
+                </span>
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div class="transactions-empty-state" id="transactionsEmptyState" hidden>
+                <i class="fa-solid fa-receipt"></i>
+                <strong>No transactions found</strong>
+                <span>
+                    Transaction records will appear here.
+                </span>
+            </div>
+        </div>
+    </section>
+</th:block>
